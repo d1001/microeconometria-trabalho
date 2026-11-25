@@ -12,4 +12,3 @@ Uma linha por decisão: data, autor e o que foi decidido e por quê. Atualizar a
 - [LEARN] (Eduardo) O commit sai no nome do `git config` da máquina. Quem commitar do computador do outro ajusta `user.name` e `user.email` só no repositório, sem `--global`.
 - [LEARN] Ambiente checado: o token do GitHub já funciona no R (`gitcreds`/`gh` como d1001, sem `GITHUB_PAT`), o BigQuery autentica e consulta, e o LaTeX está completo. Faltam no R: pacman, here, marginaleffects, car, pwr, MatchIt, cobalt, DoubleML, mlr3, mlr3learners e ranger (todos instalam no R 4.2.2).
 - [LEARN] Nesta máquina o `BQ_BILLING_ID` está no `~/.Renviron` do usuário, não no `.Renviron` do projeto.
-- [LEARN] Os professores não recebem acesso ao Google Cloud: quem reproduz usa o próprio `BQ_BILLING_ID` (explicar no README). Para o link do repositório privado abrir, convidar os professores como colaboradores no GitHub; confirmar os usuários deles antes de 06/12.
