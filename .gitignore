@@ -22,3 +22,21 @@ tmp/
 # Credenciais (BigQuery etc.) — NUNCA commitar
 *.json
 .env
+
+# Variáveis de ambiente do R (BQ_BILLING_ID etc.)
+.Renviron
+.Ruserdata
+
+# Saídas do knit do Rmd
+*_cache/
+*_files/
+
+# LaTeX (extras)
+*.dvi
+*.xdv
+*.lof
+*.lot
+
+# Sistema
+.DS_Store
+Thumbs.db
