@@ -1,0 +1,24 @@
+# Dados (enunciado: input/ e tmp/ fora do git)
+input/
+tmp/
+
+# R / RStudio
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj.user
+
+# LaTeX auxiliares
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+
+# Credenciais (BigQuery etc.) — NUNCA commitar
+*.json
+.env

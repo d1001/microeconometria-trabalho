@@ -1,0 +1,51 @@
+# =============================================================================
+# 2_q2_rais.R — Questao 2: variavel binaria e duracao (RAIS 2019, RJ)
+# Objetivo : LPM/logit/probit (AME), Kaplan-Meier + log-rank, Cox.
+#            Questao DESCRITIVA: coeficientes = associacoes, nao efeitos causais.
+# Autores  : Henrique Tanabe Japiassú (responsavel) — revisao: Eduardo Giacomolli
+# Data     : 25/11/2026
+# Inputs   : BigQuery br_me_rais.microdados_vinculos (via basedosdados)
+# Outputs  : tmp/q2_rais.rds; output/tabelas/q2_ame.*, q2_cox.*;
+#            output/figuras/q2_km.pdf
+# =============================================================================
+
+# ---- 0. Extracao (roda uma vez; depois le o .rds) ---------------------------
+arq_rais <- file.path(TMPDIR, "q2_rais.rds")
+
+if (!file.exists(arq_rais)) {
+  # TODO: conferir nomes no dicionario do site; id_municipio do Rio = 3304557
+  # Amostra aleatoria de 20 mil vinculos de 2019, tempo de emprego <= 36 meses.
+  query <- "
+    SELECT *
+    FROM `basedosdados.br_me_rais.microdados_vinculos`
+    WHERE ano = 2019
+      AND id_municipio = '3304557'
+      AND tempo_emprego <= 36
+    ORDER BY RAND()
+    LIMIT 20000
+  "
+  # base <- read_sql(query)
+  # saveRDS(base, arq_rais)
+}
+# base <- readRDS(arq_rais)
+
+# base <- base |> mutate(meses     = tempo_emprego,
+#                        desligado = 1 - vinculo_ativo_3112,
+#                        dura12    = as.numeric(meses > 12),
+#                        log_sal   = log(valor_remuneracao_media))
+# glimpse(base)
+
+# ---- 2.1 LPM, logit, probit: AME numa tabela so, erros robustos ------------
+# logit <- glm(dura12 ~ log_sal + educ + idade + mulher + tam_estab,
+#              family = binomial("logit"), data = base)
+# avg_slopes(logit)
+# Contar predicoes do LPM fora de [0, 1]
+
+# ---- 2.2 Kaplan-Meier e log-rank -------------------------------------------
+# km <- survfit(Surv(meses, desligado) ~ mulher, data = base)
+# survdiff(Surv(meses, desligado) ~ mulher, data = base)
+
+# ---- 2.3 Cox ----------------------------------------------------------------
+# cox <- coxph(Surv(meses, desligado) ~ log_sal + educ + idade + mulher + tam_estab,
+#              data = base)
+# summary(cox)
