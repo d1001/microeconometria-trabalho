@@ -1,6 +1,6 @@
 # Microeconometria (Graduação), IE-UFRJ 2026.2: trabalho final
 
-Grupo: Eduardo Giacomolli e Henrique Tanabe Japiassú
+Grupo: Eduardo Giacomolli e Henrique Japiassú
 Professores: Vitor Pereira e Romero Rocha
 Entrega: 06/12/2026 (Classroom, por Eduardo Giacomolli). Apresentação da Q5: 07/12/2026.
 
@@ -53,7 +53,6 @@ output/
 misc/        registro do uso de IA na Q5
 ```
 
-Cada script começa com um preâmbulo curto: objetivo, autores, data, inputs e outputs.
 
 Na raiz também ficam `CLAUDE.md` e `RESEARCH_BRIEF.md`, que fazem parte do fluxo da Q5 descrito no Manual do Aluno (regras do projeto e resumo da pesquisa). Em `misc/` estão os entregáveis de IA da Q5: `prompts.md` (todos os prompts, em ordem), `REFLEXAO.md` (onde a IA errou e o que corrigimos), `MEMORY.md` (decisões tomadas ao longo do trabalho) e `quality_reports/` (saídas das revisões adversariais).
 
