@@ -29,7 +29,6 @@ Só as cinco pastas do enunciado na raiz: `code/` `input/` `tmp/` `output/` `mis
 ## Rotina de sessão
 - **Início:** leia CLAUDE.md, RESEARCH_BRIEF.md e misc/MEMORY.md e diga o que entendeu antes de agir.
 - **Durante:** as linhas marcadas com `[LEARN]` são decisões e vão para `misc/MEMORY.md`.
-- **Fim:** atualize `misc/MEMORY.md`, confira se os prompts da sessão estão em `misc/prompts.md` e faça commit + push.
 
 ## Revisão adversarial
 As saídas do /brutal-reviewer e do "Revisor 2 do inferno" vão para `misc/quality_reports/AAAA-MM-DD_<revisor>_<secao>.md`. Classifique cada falha como FATAL, MAJOR ou MINOR. O revisor só aponta problemas e não edita.

@@ -1,8 +1,10 @@
 ---
-title: "Microeconometria (Graduação), Trabalho final: Questões 1 a 4"
+title: 'Microeconometria (Graduação), Trabalho final: Questões 1 a 4'
 author: "Eduardo Giacomolli e Henrique Tanabe Japiassú"
 date: "Dezembro de 2026"
 output:
+  pdf_document:
+    toc: true
   html_document:
     toc: true
     toc_float: true
