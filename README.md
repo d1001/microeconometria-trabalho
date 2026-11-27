@@ -9,7 +9,7 @@ Entrega: 06/12/2026 (Classroom, por Eduardo Giacomolli). Apresentação da Q5: 0
 | Questão | Base | Onde conseguir |
 |---|---|---|
 | Q1 | Progresa (México, 1997 a 2000), mesma base de Schultz (2004). Salvar como `input/progresa.dta`. | Portal de Prospera (dados públicos) |
-| Q2 | RAIS Vínculos 2019, município do Rio de Janeiro, amostra aleatória de 20 mil vínculos com até 36 meses de emprego | basedosdados.org, tabela `br_me_rais.microdados_vinculos` |
+| Q2 | RAIS Vínculos 2019, município do Rio de Janeiro, amostra aleatória de 20 mil vínculos com até 36 meses de emprego. A consulta sorteia os vínculos (`ORDER BY RAND()`), então a amostra usada pelo grupo é a salva em `tmp/q2_rais.rds`; rodar a consulta de novo gera outra amostra | basedosdados.org, tabela `br_me_rais.microdados_vinculos` |
 | Q3 | PNAD Contínua 2019, visita anual (crianças de 7 a 15 anos) | basedosdados.org |
 | Q4 | SIA-SUS 2010 a 2018 (atendimentos na atenção primária por mil habitantes) e ano de adesão ao Mais Médicos por município | basedosdados.org; adesão: [completar] |
 | Q5 | [completar] | [completar] |
@@ -46,8 +46,8 @@ code/        scripts numerados na ordem de execução e o _master.R
 input/       dados originais, nunca alterados (fora do git)
 tmp/         bases intermediárias geradas pelos scripts (fora do git)
 output/
-  tabelas/   tabelas em .tex
-  figuras/   figuras em .pdf
+  tabelas/   tabelas em .tex e .md (o .md é lido pelo relatório em html)
+  figuras/   figuras em .pdf e .png (o .png é lido pelo relatório em html)
   relatorio/ texto das Q1 a Q4 (R Markdown, saída html)
   artigo/    mini-artigo da Q5 (LaTeX) e a bibliografia
 misc/        registro do uso de IA na Q5
