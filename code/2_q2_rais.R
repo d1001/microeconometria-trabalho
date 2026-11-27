@@ -3,10 +3,10 @@
 # Objetivo : LPM/logit/probit (AME), Kaplan-Meier + log-rank, Cox.
 #            Questao DESCRITIVA: coeficientes = associacoes, nao efeitos causais.
 # Autores  : Henrique Tanabe Japiassú (responsavel) — revisao: Eduardo Giacomolli
-# Data     : 25/11/2026
+# Data     : 25/11/2026 (atualizado em 27/11/2026)
 # Inputs   : BigQuery br_me_rais.microdados_vinculos (via basedosdados)
-# Outputs  : tmp/q2_rais.rds; output/tabelas/q2_ame.*, q2_cox.*;
-#            output/figuras/q2_km.pdf
+# Outputs  : tmp/q2_rais.rds; output/tabelas/q2_ame.tex e .md, q2_cox.*;
+#            output/figuras/q2_km.pdf e .png
 # =============================================================================
 
 # ---- 0. Extracao (roda uma vez; depois le o .rds) ---------------------------
@@ -75,6 +75,9 @@ modelsummary(tab_ame, stars = TRUE, gof_map = "nobs",
 modelsummary(tab_ame, stars = TRUE, gof_map = "nobs",
              coef_map = rotulos_q2, fmt = 4,
              output = file.path(TABDIR, "q2_ame.tex"))
+modelsummary(tab_ame, stars = TRUE, gof_map = "nobs",
+             coef_map = rotulos_q2, fmt = 4,
+             output = file.path(TABDIR, "q2_ame.md"))
 
 # Predicoes do LPM fora de [0, 1]
 fora_01 <- sum(fitted(lpm) < 0 | fitted(lpm) > 1)
@@ -98,6 +101,7 @@ g_km <- ggplot(km_tab, aes(x = time, y = estimate,
   theme(legend.position = "bottom")
 g_km
 ggsave(file.path(FIGDIR, "q2_km.pdf"), g_km, width = 7, height = 4.5)
+ggsave(file.path(FIGDIR, "q2_km.png"), g_km, width = 7, height = 4.5, dpi = 300)
 
 # Teste log-rank: H0 = curvas iguais para homens e mulheres
 logrank <- survdiff(Surv(meses, desligado) ~ mulher, data = base)
