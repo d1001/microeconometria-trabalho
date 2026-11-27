@@ -60,6 +60,10 @@ knitr::include_graphics(file.path(FIGDIR, "q2_km.png"))
 
 ## 2.3 Cox
 
+```{r q2-cox, results = "asis"}
+cat(readLines(file.path(TABDIR, "q2_cox.md"), encoding = "UTF-8"), sep = "\n")
+```
+
 *Uso de IA: [...]*
 
 # Questão 3: Matching, IPW e DML (Bolsa Família)
