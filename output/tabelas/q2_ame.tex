@@ -1,0 +1,29 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+hline{2}={1-4}{solid, black, 0.05em},
+hline{12}={1-4}{solid, black, 0.05em},
+hline{1}={1-4}{solid, black, 0.08em},
+hline{13}={1-4}{solid, black, 0.08em},
+column{2-4}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& LPM & Logit & Probit \\
+Log da remuneração média & \num{0.0845}*** & \num{0.0841}*** & \num{0.0839}*** \\
+& (\num{0.0067}) & (\num{0.0067}) & (\num{0.0067}) \\
+Escolaridade (1 a 11) & \num{-0.0014} & \num{-0.0015} & \num{-0.0015} \\
+& (\num{0.0028}) & (\num{0.0027}) & (\num{0.0027}) \\
+Idade & \num{0.0028}*** & \num{0.0028}*** & \num{0.0028}*** \\
+& (\num{0.0003}) & (\num{0.0003}) & (\num{0.0003}) \\
+Mulher & \num{0.0095} & \num{0.0096} & \num{0.0095} \\
+& (\num{0.0075}) & (\num{0.0075}) & (\num{0.0075}) \\
+Tamanho do estabelecimento (1 a 10) & \num{0.0057}*** & \num{0.0056}*** & \num{0.0056}*** \\
+& (\num{0.0014}) & (\num{0.0014}) & (\num{0.0014}) \\
+Num.Obs. & \num{18639} & \num{18639} & \num{18639} \\
+\end{talltblr}
+\end{table}

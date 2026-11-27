@@ -49,10 +49,36 @@ base <- base |>
 glimpse(base)
 
 # ---- 2.1 LPM, logit, probit: AME numa tabela so, erros robustos ------------
-# logit <- glm(dura12 ~ log_sal + educ + idade + mulher + tam_estab,
-#              family = binomial("logit"), data = base)
-# avg_slopes(logit)
-# Contar predicoes do LPM fora de [0, 1]
+# Mesma formula nos tres modelos (associacoes, nao efeitos causais)
+f_q2 <- dura12 ~ log_sal + educ + idade + mulher + tam_estab
+
+lpm    <- feols(f_q2, data = base, vcov = "hetero")
+logit  <- glm(f_q2, family = binomial("logit"),  data = base)
+probit <- glm(f_q2, family = binomial("probit"), data = base)
+
+# Efeitos marginais medios (AME) com erros robustos (HC1)
+ame_lpm    <- avg_slopes(lpm)
+ame_logit  <- avg_slopes(logit,  vcov = "HC1")
+ame_probit <- avg_slopes(probit, vcov = "HC1")
+
+tab_ame <- list(LPM = ame_lpm, Logit = ame_logit, Probit = ame_probit)
+
+# Rotulos legiveis para as tabelas da Q2 (reusados no Cox)
+rotulos_q2 <- c(log_sal   = "Log da remuneração média",
+                educ      = "Escolaridade (1 a 11)",
+                idade     = "Idade",
+                mulher    = "Mulher",
+                tam_estab = "Tamanho do estabelecimento (1 a 10)")
+
+modelsummary(tab_ame, stars = TRUE, gof_map = "nobs",
+             coef_map = rotulos_q2, fmt = 4)
+modelsummary(tab_ame, stars = TRUE, gof_map = "nobs",
+             coef_map = rotulos_q2, fmt = 4,
+             output = file.path(TABDIR, "q2_ame.tex"))
+
+# Predicoes do LPM fora de [0, 1]
+fora_01 <- sum(fitted(lpm) < 0 | fitted(lpm) > 1)
+fora_01
 
 # ---- 2.2 Kaplan-Meier e log-rank -------------------------------------------
 # km <- survfit(Surv(meses, desligado) ~ mulher, data = base)
