@@ -32,11 +32,21 @@ if (!file.exists(arq_rais)) {
 }
 base <- readRDS(arq_rais)
 
-# base <- base |> mutate(meses     = tempo_emprego,
-#                        desligado = 1 - vinculo_ativo_3112,
-#                        dura12    = as.numeric(meses > 12),
-#                        log_sal   = log(valor_remuneracao_media))
-# glimpse(base)
+# ---- 1. Limpeza --------------------------------------------------------------
+# Decisoes do grupo (27/11): remuneracao zero excluida (log(0) = -Inf);
+# escolaridade (1-11) e tamanho do estabelecimento (1-10) como numero ordinal.
+# Codigos conferidos no dicionario da RAIS: sexo "2" = feminino.
+base <- base |>
+  filter(valor_remuneracao_media > 0) |>
+  mutate(meses     = tempo_emprego,
+         desligado = 1 - as.numeric(vinculo_ativo_3112),
+         dura12    = as.numeric(meses > 12),
+         log_sal   = log(valor_remuneracao_media),
+         educ      = as.numeric(grau_instrucao_apos_2005),
+         idade     = as.numeric(idade),
+         mulher    = as.numeric(sexo == "2"),
+         tam_estab = as.numeric(tamanho_estabelecimento))
+glimpse(base)
 
 # ---- 2.1 LPM, logit, probit: AME numa tabela so, erros robustos ------------
 # logit <- glm(dura12 ~ log_sal + educ + idade + mulher + tam_estab,
