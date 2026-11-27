@@ -5,7 +5,7 @@
 # Autores  : Henrique Tanabe Japiassú (responsavel) — revisao: Eduardo Giacomolli
 # Data     : 25/11/2026 (atualizado em 27/11/2026)
 # Inputs   : BigQuery br_me_rais.microdados_vinculos (via basedosdados)
-# Outputs  : tmp/q2_rais.rds; output/tabelas/q2_ame.tex e .md, q2_cox.*;
+# Outputs  : tmp/q2_rais.rds; output/tabelas/q2_ame.tex e .md, q2_cox.tex e .md;
 #            output/figuras/q2_km.pdf e .png
 # =============================================================================
 
@@ -108,6 +108,17 @@ logrank <- survdiff(Surv(meses, desligado) ~ mulher, data = base)
 logrank
 
 # ---- 2.3 Cox ----------------------------------------------------------------
-# cox <- coxph(Surv(meses, desligado) ~ log_sal + educ + idade + mulher + tam_estab,
-#              data = base)
-# summary(cox)
+# Mesmos regressores do item 1; exp(beta) = hazard ratio
+cox <- coxph(Surv(meses, desligado) ~ log_sal + educ + idade + mulher + tam_estab,
+             data = base)
+summary(cox)
+
+tab_cox <- list(Cox = cox)
+modelsummary(tab_cox, exponentiate = TRUE, statistic = "conf.int",
+             stars = TRUE, gof_map = "nobs", coef_map = rotulos_q2, fmt = 4)
+modelsummary(tab_cox, exponentiate = TRUE, statistic = "conf.int",
+             stars = TRUE, gof_map = "nobs", coef_map = rotulos_q2, fmt = 4,
+             output = file.path(TABDIR, "q2_cox.tex"))
+modelsummary(tab_cox, exponentiate = TRUE, statistic = "conf.int",
+             stars = TRUE, gof_map = "nobs", coef_map = rotulos_q2, fmt = 4,
+             output = file.path(TABDIR, "q2_cox.md"))

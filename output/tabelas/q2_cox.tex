@@ -1,0 +1,29 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]},
+hline{2}={1-2}{solid, black, 0.05em},
+hline{12}={1-2}{solid, black, 0.05em},
+hline{1}={1-2}{solid, black, 0.08em},
+hline{13}={1-2}{solid, black, 0.08em},
+column{2}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& Cox \\
+Log da remuneração média & \num{0.6327}*** \\
+& [\num{0.6020}, \num{0.6649}] \\
+Escolaridade (1 a 11) & \num{1.0007} \\
+& [\num{0.9825}, \num{1.0193}] \\
+Idade & \num{0.9924}*** \\
+& [\num{0.9901}, \num{0.9948}] \\
+Mulher & \num{0.9510}* \\
+& [\num{0.9048}, \num{0.9996}] \\
+Tamanho do estabelecimento (1 a 10) & \num{0.9371}*** \\
+& [\num{0.9284}, \num{0.9459}] \\
+Num.Obs. & \num{18639} \\
+\end{talltblr}
+\end{table}
