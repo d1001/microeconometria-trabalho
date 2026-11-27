@@ -81,8 +81,27 @@ fora_01 <- sum(fitted(lpm) < 0 | fitted(lpm) > 1)
 fora_01
 
 # ---- 2.2 Kaplan-Meier e log-rank -------------------------------------------
-# km <- survfit(Surv(meses, desligado) ~ mulher, data = base)
-# survdiff(Surv(meses, desligado) ~ mulher, data = base)
+km <- survfit(Surv(meses, desligado) ~ mulher, data = base)
+
+# Curvas em formato de tabela para o ggplot (survminer nao esta na lista)
+km_tab <- broom::tidy(km) |>
+  mutate(grupo = if_else(strata == "mulher=1", "Mulheres", "Homens"))
+
+g_km <- ggplot(km_tab, aes(x = time, y = estimate,
+                           colour = grupo, linetype = grupo)) +
+  geom_step(linewidth = 0.8) +
+  scale_x_continuous(breaks = seq(0, 36, by = 6)) +
+  labs(x = "Meses de emprego",
+       y = "Probabilidade de sobrevivência do vínculo",
+       colour = NULL, linetype = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom")
+g_km
+ggsave(file.path(FIGDIR, "q2_km.pdf"), g_km, width = 7, height = 4.5)
+
+# Teste log-rank: H0 = curvas iguais para homens e mulheres
+logrank <- survdiff(Surv(meses, desligado) ~ mulher, data = base)
+logrank
 
 # ---- 2.3 Cox ----------------------------------------------------------------
 # cox <- coxph(Surv(meses, desligado) ~ log_sal + educ + idade + mulher + tam_estab,
