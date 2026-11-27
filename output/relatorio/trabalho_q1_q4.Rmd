@@ -3,12 +3,12 @@ title: 'Microeconometria (Graduação), Trabalho final: Questões 1 a 4'
 author: "Eduardo Giacomolli e Henrique Tanabe Japiassú"
 date: "Dezembro de 2026"
 output:
-  pdf_document:
-    toc: true
   html_document:
     toc: true
     toc_float: true
     number_sections: false
+  pdf_document:
+    toc: true
 ---
 
 ```{r setup, include = FALSE}
@@ -19,10 +19,12 @@ FIGDIR <- here("output", "figuras")
 # As estimações rodam em code/_master.R; aqui só lemos tabelas e figuras prontas.
 ```
 
+```{=html}
 <!--
 REGRAS (enunciado, seção 5): cada item em NO MÁXIMO um parágrafo, acompanhado da
 tabela/figura pedida. Texto escrito por nós; IA só para sintaxe e erros.
 -->
+```
 
 # Questão 1: RCT na prática (Progresa)
 
@@ -46,7 +48,15 @@ tabela/figura pedida. Texto escrito por nós; IA só para sintaxe e erros.
 
 ## 2.1 LPM, logit e probit
 
+```{r q2-ame, results = "asis"}
+cat(readLines(file.path(TABDIR, "q2_ame.md"), encoding = "UTF-8"), sep = "\n")
+```
+
 ## 2.2 Kaplan-Meier
+
+```{r q2-km, out.width = "80%", fig.cap = "Curvas de Kaplan-Meier do vínculo por sexo (RAIS 2019, município do Rio de Janeiro)."}
+knitr::include_graphics(file.path(FIGDIR, "q2_km.png"))
+```
 
 ## 2.3 Cox
 
