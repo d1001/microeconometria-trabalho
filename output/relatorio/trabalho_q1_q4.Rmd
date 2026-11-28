@@ -48,17 +48,25 @@ tabela/figura pedida. Texto escrito por nós; IA só para sintaxe e erros.
 
 ## 2.1 LPM, logit e probit
 
+**Tabela 2.1** – Efeitos marginais médios sobre a probabilidade de o vínculo durar mais de 12 meses
+
 ```{r q2-ame, results = "asis"}
 cat(readLines(file.path(TABDIR, "q2_ame.md"), encoding = "UTF-8"), sep = "\n")
 ```
 
 ## 2.2 Kaplan-Meier
 
-```{r q2-km, out.width = "80%", fig.cap = "Curvas de Kaplan-Meier do vínculo por sexo (RAIS 2019, município do Rio de Janeiro)."}
+**Figura 2.1** – Curvas de Kaplan-Meier do vínculo por sexo (RAIS 2019, município do Rio de Janeiro)
+
+```{r q2-km, out.width = "80%"}
 knitr::include_graphics(file.path(FIGDIR, "q2_km.png"))
 ```
 
+<small>Fonte: elaborado pelos autores com dados da RAIS 2019 (Base dos Dados).</small>
+
 ## 2.3 Cox
+
+**Tabela 2.2** – Razões de risco (hazard ratios) do desligamento no modelo de Cox
 
 ```{r q2-cox, results = "asis"}
 cat(readLines(file.path(TABDIR, "q2_cox.md"), encoding = "UTF-8"), sep = "\n")
