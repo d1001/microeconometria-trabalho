@@ -21,3 +21,8 @@ Uma linha por decisão: data, autor e o que foi decidido e por quê. Atualizar a
 - [LEARN] (Henrique) Relatório das Q1 a Q4 com saída em html (`html_document` em primeiro no cabeçalho do Rmd). Por isso cada tabela também sai em `.md` e cada figura em `.png`, e o Rmd lê essas versões. O html gerado só entra no git uma vez no final.
 - [LEARN] (Henrique) O clone que o Henrique usa é o de `OneDrive/Documentos/microeconometria-trabalho`; o de `Econometria & Estatística/microeconometria-trabalho/` ficou desatualizado.
 - [LEARN] (Henrique) Pendente: (1) decidir como o professor reproduz a Q2 sem o nosso `.rds`, já que a consulta sorteia. (2) Mandar o `tmp/q2_rais.rds` ao Eduardo pelo Drive. (3) A figura da Q1 precisa de versão `.png` para o html.
+
+## 2026-11-28
+- [LEARN] (Henrique) Q2, amostra reprodutível: a consulta trocou `ORDER BY RAND()` por `ORDER BY FARM_FINGERPRINT(CONCAT('20261203', TO_JSON_STRING(STRUCT(...))))` nas colunas usadas e devolve sempre os mesmos 20 mil vínculos (testado sem cache). Quem clonar o repositório reproduz a amostra rodando o `_master.R` com o próprio `BQ_BILLING_ID`. Resolve a pendência (1) de 27/11, e mandar o `.rds` pelo Drive (pendência 2) deixa de ser obrigatório.
+- [LEARN] (Henrique) Com a amostra nova, os números de 27/11 deixam de valer: saem 1.407 vínculos com remuneração zero e ficam 18.593 (6.703 desligamentos). As decisões de limpeza continuam as mesmas.
+- [LEARN] (Henrique) Tabelas e figuras no padrão ABNT, numeradas por questão (Tabela 2.1, Figura 2.1...): título em cima, como texto no Rmd (o `fig.cap` sairia embaixo no html); nota e fonte embaixo (`notes =` no `modelsummary`; `<small>Fonte: ...</small>` abaixo da figura). Combinar com o Eduardo: 1.x na Q1 e 4.x na Q4.
