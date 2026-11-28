@@ -14,7 +14,9 @@ arq_rais <- file.path(TMPDIR, "q2_rais.rds")
 
 if (!file.exists(arq_rais)) {
   # Colunas conferidas no INFORMATION_SCHEMA em 27/11; id_municipio do Rio = 3304557
-  # Amostra aleatoria de 20 mil vinculos de 2019, tempo de emprego <= 36 meses.
+  # Amostra de 20 mil vinculos de 2019, tempo de emprego <= 36 meses. Sorteio
+  # reprodutivel: ordena pelo FARM_FINGERPRINT das colunas com a semente
+  # 20261203 (ORDER BY RAND() mudaria a amostra a cada execucao).
   query <- "
     SELECT ano, id_municipio, tempo_emprego, vinculo_ativo_3112,
            valor_remuneracao_media, grau_instrucao_apos_2005,
@@ -24,7 +26,9 @@ if (!file.exists(arq_rais)) {
       AND sigla_uf = 'RJ'
       AND id_municipio = '3304557'
       AND tempo_emprego <= 36
-    ORDER BY RAND()
+    ORDER BY FARM_FINGERPRINT(CONCAT('20261203', TO_JSON_STRING(STRUCT(
+      tempo_emprego, vinculo_ativo_3112, valor_remuneracao_media,
+      grau_instrucao_apos_2005, idade, sexo, tamanho_estabelecimento))))
     LIMIT 20000
   "
   base <- read_sql(query)
