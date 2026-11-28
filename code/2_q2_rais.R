@@ -74,13 +74,18 @@ rotulos_q2 <- c(log_sal   = "Log da remuneração média",
                 mulher    = "Mulher",
                 tam_estab = "Tamanho do estabelecimento (1 a 10)")
 
+# Notas no padrao ABNT (abaixo da tabela): o que a tabela mostra e a fonte
+fonte_q2  <- "Fonte: elaborado pelos autores com dados da RAIS 2019 (Base dos Dados)."
+notas_ame <- c("Nota: efeitos marginais médios sobre a probabilidade de o vínculo durar mais de 12 meses; erros-padrão robustos (HC1) entre parênteses.",
+               fonte_q2)
+
 modelsummary(tab_ame, stars = TRUE, gof_map = "nobs",
-             coef_map = rotulos_q2, fmt = 4)
+             coef_map = rotulos_q2, fmt = 4, notes = notas_ame)
 modelsummary(tab_ame, stars = TRUE, gof_map = "nobs",
-             coef_map = rotulos_q2, fmt = 4,
+             coef_map = rotulos_q2, fmt = 4, notes = notas_ame, 
              output = file.path(TABDIR, "q2_ame.tex"))
 modelsummary(tab_ame, stars = TRUE, gof_map = "nobs",
-             coef_map = rotulos_q2, fmt = 4,
+             coef_map = rotulos_q2, fmt = 4, notes = notas_ame, 
              output = file.path(TABDIR, "q2_ame.md"))
 
 # Predicoes do LPM fora de [0, 1]
@@ -118,11 +123,13 @@ cox <- coxph(Surv(meses, desligado) ~ log_sal + educ + idade + mulher + tam_esta
 summary(cox)
 
 tab_cox <- list(Cox = cox)
+notas_cox <- c("Nota: razões de risco (hazard ratios) do desligamento; IC de 95% entre colchetes.",
+               fonte_q2)
 modelsummary(tab_cox, exponentiate = TRUE, statistic = "conf.int",
-             stars = TRUE, gof_map = "nobs", coef_map = rotulos_q2, fmt = 4)
+             stars = TRUE, gof_map = "nobs", coef_map = rotulos_q2, fmt = 4, notes = notas_cox)
 modelsummary(tab_cox, exponentiate = TRUE, statistic = "conf.int",
-             stars = TRUE, gof_map = "nobs", coef_map = rotulos_q2, fmt = 4,
+             stars = TRUE, gof_map = "nobs", coef_map = rotulos_q2, fmt = 4, notes = notas_cox, 
              output = file.path(TABDIR, "q2_cox.tex"))
 modelsummary(tab_cox, exponentiate = TRUE, statistic = "conf.int",
-             stars = TRUE, gof_map = "nobs", coef_map = rotulos_q2, fmt = 4,
+             stars = TRUE, gof_map = "nobs", coef_map = rotulos_q2, fmt = 4, notes = notas_cox, 
              output = file.path(TABDIR, "q2_cox.md"))
