@@ -9,7 +9,7 @@ Entrega: 06/12/2026 (Classroom, por Eduardo Giacomolli). Apresentação da Q5: 0
 | Questão | Base | Onde conseguir |
 |---|---|---|
 | Q1 | Progresa (México, 1997 a 2000), mesma base de Schultz (2004). Salvar como `input/progresa.dta`. | Portal de Prospera (dados públicos) |
-| Q2 | RAIS Vínculos 2019, município do Rio de Janeiro, amostra aleatória de 20 mil vínculos com até 36 meses de emprego. A consulta sorteia os vínculos (`ORDER BY RAND()`), então a amostra usada pelo grupo é a salva em `tmp/q2_rais.rds`; rodar a consulta de novo gera outra amostra | basedosdados.org, tabela `br_me_rais.microdados_vinculos` |
+| Q2 | RAIS Vínculos 2019, município do Rio de Janeiro, amostra aleatória de 20 mil vínculos com até 36 meses de emprego. O sorteio é reprodutível: a consulta ordena os vínculos pelo `FARM_FINGERPRINT` das colunas com a semente 20261203, então devolve sempre a mesma amostra, salva em `tmp/q2_rais.rds` | basedosdados.org, tabela `br_me_rais.microdados_vinculos` |
 | Q3 | PNAD Contínua 2019, visita anual (crianças de 7 a 15 anos) | basedosdados.org |
 | Q4 | SIA-SUS 2010 a 2018 (atendimentos na atenção primária por mil habitantes) e ano de adesão ao Mais Médicos por município | basedosdados.org; adesão: [completar] |
 | Q5 | [completar] | [completar] |
