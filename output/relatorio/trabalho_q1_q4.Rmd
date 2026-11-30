@@ -106,6 +106,14 @@ knitr::include_graphics(file.path(FIGDIR, "q3_loveplot.png"))
 
 ## 3.5 Comparação
 
+**Tabela 3.1** – Efeito estimado do Bolsa Família sobre a frequência escolar por cinco estimadores
+
+```{r q3-comparacao, results = "asis"}
+cat(readLines(file.path(TABDIR, "q3_comparacao.md"), encoding = "UTF-8"), sep = "\n")
+```
+
+<small>Nota: coeficiente de D (Bolsa Família no domicílio) sobre a frequência escolar (0/1) de crianças de 7 a 15 anos, na amostra com ê(x) entre 0,05 e 0,95; erros-padrão robustos (HC1) entre parênteses e, no DML, o erro do próprio estimador. O matching estima o ATT; o IPW, o ATE; o DML (PLR), um efeito médio ponderado pela variância condicional de D. Significância: + p < 0,1; \* p < 0,05; \*\* p < 0,01; \*\*\* p < 0,001.<br>Fonte: elaborado pelos autores com dados da PNAD Contínua 2019, 1ª visita (Base dos Dados).</small>
+
 *Uso de IA: [...]*
 
 # Questão 4: DiD moderno (Mais Médicos)
