@@ -6,7 +6,7 @@
 # Data     : 25/11/2026 (atualizado em 30/11/2026)
 # Inputs   : BigQuery br_ibge_pnadc.rendimentos_outras_fontes e microdados (2019, 1a visita)
 # Outputs  : tmp/q3_pnad.rds; output/figuras/q3_overlap.pdf e .png, q3_loveplot.pdf e .png;
-#            output/tabelas/q3_comparacao.*
+#            output/tabelas/q3_comparacao.tex e .md
 # =============================================================================
 
 set.seed(20261203)
@@ -187,4 +187,33 @@ dml$fit()
 dml$summary()
 
 # ---- 3.5 Comparacao ---------------------------------------------------------
-# Tabela: MQO simples | MQO c/ controles | matching | IPW | DML
+# Cinco estimativas do coeficiente de D na mesma amostra com corte
+mqo_simples  <- feols(freq ~ pbf, data = base_t, vcov = "hetero")
+mqo_controle <- feols(reformulate(c("pbf", covariados), response = "freq"),
+                      data = base_t, vcov = "hetero")
+
+# DML num formato que o modelsummary entende (coeficiente, erro, p-valor, N)
+dml_ms <- list(tidy   = data.frame(term = "pbf", estimate = dml$coef,
+                                   std.error = dml$se, p.value = dml$pval),
+               glance = data.frame(nobs = nrow(dml_df)))
+class(dml_ms) <- "modelsummary_list"
+
+tab_q3 <- list("MQO simples" = mqo_simples, "MQO com controles" = mqo_controle,
+               "Matching (ATT)" = att_match, "IPW (ATE)" = ate_ipw,
+               "DML (PLR)" = dml_ms)
+
+# Notas no padrao ABNT (no .tex; no .md elas vao no Rmd, abaixo da tabela)
+fonte_q3 <- "Fonte: elaborado pelos autores com dados da PNAD Contínua 2019, 1ª visita (Base dos Dados)."
+notas_q3 <- c("Nota: coeficiente de D (Bolsa Família no domicílio) sobre a frequência escolar (0/1) de crianças de 7 a 15 anos, na amostra com ê(x) entre 0,05 e 0,95; erros-padrão robustos (HC1) entre parênteses, e no DML o erro do próprio estimador.",
+              fonte_q3)
+
+modelsummary(tab_q3, stars = TRUE, gof_map = "nobs", fmt = 4,
+             coef_map = c(pbf = "Recebe Bolsa Família (D)"), notes = notas_q3)
+modelsummary(tab_q3, stars = TRUE, gof_map = "nobs", fmt = 4,
+             coef_map = c(pbf = "Recebe Bolsa Família (D)"), notes = notas_q3,
+             output = file.path(TABDIR, "q3_comparacao.tex"))
+op_antigas <- options(modelsummary_stars_note = FALSE)
+modelsummary(tab_q3, stars = TRUE, gof_map = "nobs", fmt = 4,
+             coef_map = c(pbf = "Recebe Bolsa Família (D)"),
+             output = file.path(TABDIR, "q3_comparacao.md"))
+options(op_antigas)

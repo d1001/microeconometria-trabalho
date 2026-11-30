@@ -1,0 +1,23 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+note{ }={Nota: coeficiente de D (Bolsa Família no domicílio) sobre a frequência escolar (0/1) de crianças de 7 a 15 anos, na amostra com ê(x) entre 0,05 e 0,95; erros-padrão robustos (HC1) entre parênteses, e no DML o erro do próprio estimador.},
+note{  }={Fonte: elaborado pelos autores com dados da PNAD Contínua 2019, 1ª visita (Base dos Dados).},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]Q[]Q[]},
+hline{2}={1-6}{solid, black, 0.05em},
+hline{4}={1-6}{solid, black, 0.05em},
+hline{1}={1-6}{solid, black, 0.08em},
+hline{5}={1-6}{solid, black, 0.08em},
+column{2-6}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& MQO simples & MQO com controles & Matching (ATT) & IPW (ATE) & DML (PLR) \\
+Recebe Bolsa Família (D) & \num{0.0052}* & \num{0.0125}*** & \num{0.0094}** & \num{0.0149}*** & \num{0.0130}*** \\
+& (\num{0.0023}) & (\num{0.0031}) & (\num{0.0035}) & (\num{0.0038}) & (\num{0.0031}) \\
+Num.Obs. & \num{11264} & \num{11264} & \num{5724} & \num{11264} & \num{11264} \\
+\end{talltblr}
+\end{table}
