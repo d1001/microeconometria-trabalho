@@ -159,7 +159,14 @@ att_match <- feols(freq ~ pbf, weights = ~ weights, data = mdata, vcov = "hetero
 summary(att_match)
 
 # ---- 3.3 IPW ----------------------------------------------------------------
-# w_i = D/e + (1 - D)/(1 - e); MQO ponderado de freq em pbf
+# Pesos w_i = D/e(x) + (1 - D)/(1 - e(x)) com o e(x) do item 1 (logit), na
+# amostra com corte; MQO ponderado de freq em pbf estima o ATE
+base_t <- base_t |>
+  mutate(w_ipw = pbf / ps + (1 - pbf) / (1 - ps))
+summary(base_t$w_ipw)
+
+ate_ipw <- feols(freq ~ pbf, weights = ~ w_ipw, data = base_t, vcov = "hetero")
+summary(ate_ipw)
 
 # ---- 3.4 DML ----------------------------------------------------------------
 # dml_data <- DoubleMLData$new(base, y_col = "freq", d_cols = "pbf", x_cols = covariados)
