@@ -5,7 +5,7 @@
 # Autores  : Henrique Tanabe Japiassú (responsavel) — revisao: Eduardo Giacomolli
 # Data     : 25/11/2026 (atualizado em 30/11/2026)
 # Inputs   : BigQuery br_ibge_pnadc.rendimentos_outras_fontes e microdados (2019, 1a visita)
-# Outputs  : tmp/q3_pnad.rds; output/figuras/q3_overlap.pdf, q3_loveplot.pdf;
+# Outputs  : tmp/q3_pnad.rds; output/figuras/q3_overlap.pdf e .png, q3_loveplot.pdf;
 #            output/tabelas/q3_comparacao.*
 # =============================================================================
 
@@ -87,8 +87,36 @@ covariados <- c("idade", "mulher", "raca", "educ_chefe", "log_renda", "renda_zer
                 "regiao", "urbano")
 
 # ---- 3.1 Propensity score e overlap ----------------------------------------
-# ps <- glm(pbf ~ ..., family = binomial("logit"), data = base)
-# densidade de e(x) por grupo; restringir a e(x) em [0.05, 0.95]
+# e(x) = P(D = 1 | X) por logit, com as mesmas covariaveis do vetor covariados
+ps_logit <- glm(pbf ~ idade + mulher + raca + educ_chefe + log_renda + renda_zero +
+                  regiao + urbano,
+                family = binomial("logit"), data = base)
+base <- base |>
+  mutate(ps = predict(ps_logit, type = "response"))
+
+# Densidade de e(x) por grupo; linhas tracejadas = limites do corte
+g_overlap <- ggplot(base, aes(x = ps, fill = factor(pbf, levels = c(0, 1),
+                                                    labels = c("Não recebe", "Recebe")))) +
+  geom_density(alpha = 0.5, colour = NA) +
+  geom_vline(xintercept = c(0.05, 0.95), linetype = "dashed") +
+  labs(x = "Propensity score estimado, ê(x)",
+       y = "Densidade",
+       fill = "Bolsa Família no domicílio") +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom")
+g_overlap
+
+ggsave(file.path(FIGDIR, "q3_overlap.pdf"), g_overlap, width = 7, height = 4.5)
+ggsave(file.path(FIGDIR, "q3_overlap.png"), g_overlap, width = 7, height = 4.5, dpi = 300)
+
+# Quantas criancas ficam dentro de [0,05; 0,95], por grupo
+base |>
+  count(pbf, dentro = ps >= 0.05 & ps <= 0.95)
+
+# Amostra com corte: usada em TODOS os itens seguintes (3.2 a 3.5)
+base_t <- base |>
+  filter(ps >= 0.05, ps <= 0.95)
+glimpse(base_t)
 
 # ---- 3.2 Matching -----------------------------------------------------------
 # mt <- matchit(pbf ~ idade + mulher + raca + educ_chefe + log_renda + regiao + urbano,
