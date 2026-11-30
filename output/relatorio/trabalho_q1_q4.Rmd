@@ -92,6 +92,14 @@ knitr::include_graphics(file.path(FIGDIR, "q3_overlap.png"))
 
 ## 3.2 Matching
 
+**Figura 3.2** – Balanceamento das covariáveis antes e depois do matching (diferença de médias padronizada, em valor absoluto)
+
+```{r q3-loveplot, out.width = "80%"}
+knitr::include_graphics(file.path(FIGDIR, "q3_loveplot.png"))
+```
+
+<small>Nota: círculos = amostra com corte antes do matching; triângulos = amostra pareada. A linha tracejada marca 0,1.<br>Fonte: elaborado pelos autores com dados da PNAD Contínua 2019, 1ª visita (Base dos Dados).</small>
+
 ## 3.3 IPW
 
 ## 3.4 Double machine learning
