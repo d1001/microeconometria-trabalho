@@ -57,9 +57,34 @@ if (!file.exists(arq_pnad)) {
 base <- readRDS(arq_pnad)
 glimpse(base)
 
-# X: idade, sexo, raca, escolaridade do chefe, log renda dom. per capita SEM o PBF,
-#    regiao, urbano/rural
-# covariados <- c("idade", "mulher", "raca", "educ_chefe", "log_renda", "regiao", "urbano")
+# ---- 1. Limpeza --------------------------------------------------------------
+# Decisoes do grupo (30/11, ver misc/MEMORY.md): D no domicilio; renda per
+# capita sem o PBF, com piso em zero; log(renda + 1) e dummy de renda zero.
+# Codigos da PNADC: V3002 '1' = frequenta escola; V2007 '2' = mulher;
+# V1022 '1' = urbana; V2010: 1 branca, 2 preta, 3 amarela, 4 parda,
+# 5 indigena; 1o digito do id_uf = regiao.
+base <- base |>
+  mutate(across(where(bit64::is.integer64), as.numeric)) |>
+  mutate(freq       = as.numeric(V3002 == "1"),
+         idade      = V2009,
+         mulher     = as.numeric(V2007 == "2"),
+         raca       = factor(V2010, levels = c("1", "2", "3", "4", "5"),
+                             labels = c("Branca", "Preta", "Amarela", "Parda", "Indigena")),
+         educ_chefe = as.numeric(educ_chefe),
+         regiao     = factor(substr(id_uf, 1, 1), levels = c("1", "2", "3", "4", "5"),
+                             labels = c("Norte", "Nordeste", "Sudeste", "Sul", "Centro-Oeste")),
+         urbano     = as.numeric(V1022 == "1"),
+         renda_pc   = pmax(renda_dom - valor_pbf_dom, 0) / VD2003,
+         renda_zero = as.numeric(renda_pc == 0),
+         log_renda  = log(renda_pc + 1)) |>
+  select(id_pessoa, freq, pbf, idade, mulher, raca, educ_chefe, regiao, urbano,
+         renda_pc, renda_zero, log_renda)
+glimpse(base)
+
+# X: idade, sexo, raca, escolaridade do chefe, log da renda per capita sem o PBF
+#    (com a dummy de renda zero), regiao e urbano/rural
+covariados <- c("idade", "mulher", "raca", "educ_chefe", "log_renda", "renda_zero",
+                "regiao", "urbano")
 
 # ---- 3.1 Propensity score e overlap ----------------------------------------
 # ps <- glm(pbf ~ ..., family = binomial("logit"), data = base)
