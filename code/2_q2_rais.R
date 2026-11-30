@@ -84,9 +84,13 @@ modelsummary(tab_ame, stars = TRUE, gof_map = "nobs",
 modelsummary(tab_ame, stars = TRUE, gof_map = "nobs",
              coef_map = rotulos_q2, fmt = 4, notes = notas_ame, 
              output = file.path(TABDIR, "q2_ame.tex"))
+# Versao .md (relatorio html): sem notas e sem legenda de estrelas dentro da
+# tabela; nota, significancia e fonte vao abaixo, como texto, no Rmd
+op_antigas <- options(modelsummary_stars_note = FALSE)
 modelsummary(tab_ame, stars = TRUE, gof_map = "nobs",
-             coef_map = rotulos_q2, fmt = 4, notes = notas_ame, 
+             coef_map = rotulos_q2, fmt = 4,
              output = file.path(TABDIR, "q2_ame.md"))
+options(op_antigas)
 
 # Predicoes do LPM fora de [0, 1]
 fora_01 <- sum(fitted(lpm) < 0 | fitted(lpm) > 1)
@@ -130,6 +134,8 @@ modelsummary(tab_cox, exponentiate = TRUE, statistic = "conf.int",
 modelsummary(tab_cox, exponentiate = TRUE, statistic = "conf.int",
              stars = TRUE, gof_map = "nobs", coef_map = rotulos_q2, fmt = 4, notes = notas_cox, 
              output = file.path(TABDIR, "q2_cox.tex"))
+op_antigas <- options(modelsummary_stars_note = FALSE)
 modelsummary(tab_cox, exponentiate = TRUE, statistic = "conf.int",
-             stars = TRUE, gof_map = "nobs", coef_map = rotulos_q2, fmt = 4, notes = notas_cox, 
+             stars = TRUE, gof_map = "nobs", coef_map = rotulos_q2, fmt = 4,
              output = file.path(TABDIR, "q2_cox.md"))
+options(op_antigas)
