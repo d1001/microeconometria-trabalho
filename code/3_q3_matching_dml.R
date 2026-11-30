@@ -169,12 +169,22 @@ ate_ipw <- feols(freq ~ pbf, weights = ~ w_ipw, data = base_t, vcov = "hetero")
 summary(ate_ipw)
 
 # ---- 3.4 DML ----------------------------------------------------------------
-# dml_data <- DoubleMLData$new(base, y_col = "freq", d_cols = "pbf", x_cols = covariados)
-# ml_l <- lrn("regr.ranger", num.trees = 300)
-# ml_m <- lrn("classif.ranger", num.trees = 300, predict_type = "prob")
-# set.seed(20261203)
-# dml <- DoubleMLPLR$new(dml_data, ml_l, ml_m, n_folds = 5)
-# dml$fit(); dml$summary()
+# PLR com random forest (ranger) nas duas funcoes auxiliares e 5 folds, na
+# amostra com corte. O DoubleMLData nao aceita fator: raca e regiao viram dummies
+x_dml  <- model.matrix(reformulate(covariados), data = base_t)[, -1]
+dml_df <- data.frame(freq = base_t$freq, pbf = base_t$pbf, x_dml)
+x_cols <- setdiff(names(dml_df), c("freq", "pbf"))
+x_cols
+
+dml_data <- DoubleMLData$new(dml_df, y_col = "freq", d_cols = "pbf", x_cols = x_cols)
+
+lgr::get_logger("mlr3")$set_threshold("warn")  # menos mensagens no Console
+ml_l <- lrn("regr.ranger", num.trees = 300)
+ml_m <- lrn("classif.ranger", num.trees = 300, predict_type = "prob")
+set.seed(20261203)
+dml <- DoubleMLPLR$new(dml_data, ml_l, ml_m, n_folds = 5)
+dml$fit()
+dml$summary()
 
 # ---- 3.5 Comparacao ---------------------------------------------------------
 # Tabela: MQO simples | MQO c/ controles | matching | IPW | DML
