@@ -54,6 +54,8 @@ tabela/figura pedida. Texto escrito por nós; IA só para sintaxe e erros.
 cat(readLines(file.path(TABDIR, "q2_ame.md"), encoding = "UTF-8"), sep = "\n")
 ```
 
+<small>Nota: efeitos marginais médios sobre a probabilidade de o vínculo durar mais de 12 meses; erros-padrão robustos (HC1) entre parênteses. Significância: + p < 0,1; \* p < 0,05; \*\* p < 0,01; \*\*\* p < 0,001.<br>Fonte: elaborado pelos autores com dados da RAIS 2019 (Base dos Dados).</small>
+
 ## 2.2 Kaplan-Meier
 
 **Figura 2.1** – Curvas de Kaplan-Meier do vínculo por sexo (RAIS 2019, município do Rio de Janeiro)
@@ -72,11 +74,21 @@ knitr::include_graphics(file.path(FIGDIR, "q2_km.png"))
 cat(readLines(file.path(TABDIR, "q2_cox.md"), encoding = "UTF-8"), sep = "\n")
 ```
 
+<small>Nota: razões de risco (hazard ratios) do desligamento; IC de 95% entre colchetes. Significância: + p < 0,1; \* p < 0,05; \*\* p < 0,01; \*\*\* p < 0,001.<br>Fonte: elaborado pelos autores com dados da RAIS 2019 (Base dos Dados).</small>
+
 *Uso de IA: [...]*
 
 # Questão 3: Matching, IPW e DML (Bolsa Família)
 
 ## 3.1 Propensity score e overlap
+
+**Figura 3.1** – Densidade do propensity score estimado, por recebimento do Bolsa Família no domicílio (PNAD Contínua 2019, crianças de 7 a 15 anos)
+
+```{r q3-overlap, out.width = "80%"}
+knitr::include_graphics(file.path(FIGDIR, "q3_overlap.png"))
+```
+
+<small>Nota: as linhas tracejadas marcam o intervalo [0,05; 0,95] usado no corte da amostra.<br>Fonte: elaborado pelos autores com dados da PNAD Contínua 2019, 1ª visita (Base dos Dados).</small>
 
 ## 3.2 Matching
 
