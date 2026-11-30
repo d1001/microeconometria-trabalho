@@ -5,7 +5,7 @@
 # Autores  : Henrique Tanabe Japiassú (responsavel) — revisao: Eduardo Giacomolli
 # Data     : 25/11/2026 (atualizado em 30/11/2026)
 # Inputs   : BigQuery br_ibge_pnadc.rendimentos_outras_fontes e microdados (2019, 1a visita)
-# Outputs  : tmp/q3_pnad.rds; output/figuras/q3_overlap.pdf e .png, q3_loveplot.pdf;
+# Outputs  : tmp/q3_pnad.rds; output/figuras/q3_overlap.pdf e .png, q3_loveplot.pdf e .png;
 #            output/tabelas/q3_comparacao.*
 # =============================================================================
 
@@ -119,11 +119,44 @@ base_t <- base |>
 glimpse(base_t)
 
 # ---- 3.2 Matching -----------------------------------------------------------
-# mt <- matchit(pbf ~ idade + mulher + raca + educ_chefe + log_renda + regiao + urbano,
-#               data = base, method = "nearest", distance = "glm", caliper = 0.05)
-# love.plot(mt)
-# mdata <- match.data(mt)
-# feols(freq ~ pbf, weights = ~ weights, data = mdata, vcov = "hetero")
+# 1:1 vizinho mais proximo no propensity score (logit), sem reposicao, caliper
+# de 0,05 desvio-padrao do ps (padrao do MatchIt); estimando = ATT
+mt <- matchit(pbf ~ idade + mulher + raca + educ_chefe + log_renda + renda_zero +
+                regiao + urbano,
+              data = base_t, method = "nearest", distance = "glm", caliper = 0.05)
+mt
+summary(mt)$nn
+
+# Balanceamento antes e depois (todas as variaveis padronizadas)
+g_love <- love.plot(mt, stats = "mean.diffs", binary = "std", abs = TRUE,
+                    thresholds = c(m = 0.1), drop.distance = TRUE,
+                    var.names = c(idade = "Idade", mulher = "Mulher",
+                                  raca_Branca = "Raça: branca", raca_Preta = "Raça: preta",
+                                  raca_Amarela = "Raça: amarela", raca_Parda = "Raça: parda",
+                                  raca_Indigena = "Raça: indígena",
+                                  educ_chefe = "Escolaridade do chefe (1 a 7)",
+                                  log_renda = "Log da renda per capita sem PBF",
+                                  renda_zero = "Renda zero sem PBF",
+                                  regiao_Norte = "Região: Norte", regiao_Nordeste = "Região: Nordeste",
+                                  regiao_Sudeste = "Região: Sudeste", regiao_Sul = "Região: Sul",
+                                  "regiao_Centro-Oeste" = "Região: Centro-Oeste",
+                                  urbano = "Urbano"),
+                    sample.names = c("Antes do matching", "Depois do matching"),
+                    shapes = c("circle", "triangle"), colors = c("#F8766D", "#00BFC4"),
+                    title = NULL) +
+  labs(x = "Diferença de médias padronizada (absoluta)", colour = NULL, shape = NULL) +
+  theme(legend.position = "bottom",
+        panel.grid.major.y = element_line(colour = "grey75", linetype = "dotted",
+                                          linewidth = 0.4))
+g_love
+
+ggsave(file.path(FIGDIR, "q3_loveplot.pdf"), g_love, width = 7, height = 5)
+ggsave(file.path(FIGDIR, "q3_loveplot.png"), g_love, width = 7, height = 5, dpi = 300)
+
+# ATT: diferenca de medias na amostra pareada, erro robusto (como no enunciado)
+mdata <- match.data(mt)
+att_match <- feols(freq ~ pbf, weights = ~ weights, data = mdata, vcov = "hetero")
+summary(att_match)
 
 # ---- 3.3 IPW ----------------------------------------------------------------
 # w_i = D/e + (1 - D)/(1 - e); MQO ponderado de freq em pbf
