@@ -2,7 +2,7 @@
 # _master.R — Grupo Eduardo Giacomolli e Henrique Tanabe Japiassú, Microeconometria (Graduação) IE-UFRJ 2026.2
 # Objetivo : definir caminhos, carregar pacotes e rodar os scripts em ordem.
 # Autores  : Eduardo Giacomolli, Henrique Tanabe Japiassú
-# Data     : 25/11/2026
+
 # Uso      : abrir microeco.Rproj e rodar este arquivo inteiro.
 # =============================================================================
 

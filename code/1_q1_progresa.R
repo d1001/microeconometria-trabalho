@@ -2,7 +2,6 @@
 # 1_q1_progresa.R — Questao 1: RCT na pratica (Progresa)
 # Objetivo : balanceamento, ITT, heterogeneidade + MHT e calculo de poder.
 # Autores  : Eduardo Giacomolli (responsavel) — revisao: Henrique Tanabe Japiassú
-# Data     : 25/11/2026
 # Inputs   : input/progresa.dta
 # Outputs  : output/tabelas/q1_balanco.*, q1_itt.*, q1_mht.*, q1_poder.*
 #            output/figuras/q1_heterogeneidade.pdf

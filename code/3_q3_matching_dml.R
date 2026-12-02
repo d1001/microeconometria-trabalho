@@ -3,7 +3,6 @@
 # Objetivo : propensity score/overlap, matching 1:1, IPW, DML e comparacao.
 #            Identificacao por selecao em observaveis (CIA).
 # Autores  : Henrique Tanabe Japiassú (responsavel) — revisao: Eduardo Giacomolli
-# Data     : 25/11/2026 (atualizado em 30/11/2026)
 # Inputs   : BigQuery br_ibge_pnadc.rendimentos_outras_fontes e microdados (2019, 1a visita)
 # Outputs  : tmp/q3_pnad.rds; output/figuras/q3_overlap.pdf e .png, q3_loveplot.pdf e .png;
 #            output/tabelas/q3_comparacao.tex e .md

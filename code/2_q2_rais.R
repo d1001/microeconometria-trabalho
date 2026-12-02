@@ -3,7 +3,6 @@
 # Objetivo : LPM/logit/probit (AME), Kaplan-Meier + log-rank, Cox.
 #            Questao DESCRITIVA: coeficientes = associacoes, nao efeitos causais.
 # Autores  : Henrique Tanabe Japiassú (responsavel) — revisao: Eduardo Giacomolli
-# Data     : 25/11/2026 (atualizado em 27/11/2026)
 # Inputs   : BigQuery br_me_rais.microdados_vinculos (via basedosdados)
 # Outputs  : tmp/q2_rais.rds; output/tabelas/q2_ame.tex e .md, q2_cox.tex e .md;
 #            output/figuras/q2_km.pdf e .png
