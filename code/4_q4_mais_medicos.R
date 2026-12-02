@@ -134,7 +134,7 @@ base <- pop |>
   left_join(sia,    by = c("id_mun6", "ano")) |>
   left_join(adesao, by = "id_mun6") |>
   mutate(atend_ab = replace_na(atend_ab, 0),
-         atend    = atend_ab / populacao * 1000,
+         atend    = atend_ab * 1000 / populacao,
          g        = replace_na(ano_adesao, 0),
          g        = if_else(g > 2018, 0, g),
          id_mun   = as.numeric(id_mun6),
@@ -146,7 +146,6 @@ base |>
   distinct(id_mun6, g) |>
   filter(g %in% 2016:2018) |>
   count(g)
-
 
 # Conferencia: quantos anos com outcome valido cada municipio tem (de 0 a 9).
 # Com o zero reposto, so falta outcome quando o municipio nao existia ainda
@@ -180,4 +179,55 @@ saveRDS(base, file.path(TMPDIR, "q4_painel.rds"))
 # Texto da fonte, repetido embaixo das tabelas e figuras da Q4
 # (padrao ABNT combinado: titulo em cima, nota e fonte embaixo)
 fonte_q4 <- "Fonte: elaborado pelos autores com dados do SIA-SUS (DATASUS/TabNet), da população municipal do IBGE (Base dos Dados) e da série histórica do Programa Mais Médicos (Ministério da Saúde)."
+
+# ---- 4.1 Event study TWFE ---------------------------------------------------
+# feols() (fixest) com:
+#   i(ano_rel, ref = c(-1, -1000)): cria uma dummy para cada valor de ano_rel
+#     (um coeficiente por ano relativo). ref tira duas categorias:
+#       -1    = ano anterior a adesao, a base de comparacao;
+#       -1000 = os nunca tratados, que entram so para ajudar a estimar os
+#               efeitos fixos de ano (servem de controle) e nao tem coeficiente.
+ev <- feols(atend ~ i(ano_rel, ref = c(-1, -1000)) | id_mun + ano,
+            cluster = ~ id_mun, data = base)
+summary(ev)
+
+# iplot() (fixest) desenha os coeficientes do event study com IC de 95%:
+# Argumentos usados:
+#   main = "": sem titulo (o titulo vai no \caption do relatorio);
+#   xlab / ylab: nomes dos eixos horizontal e vertical; "\n" quebra a linha
+#     para o rotulo do eixo vertical nao sair cortado;
+#   par(mar = c(baixo, esquerda, cima, direita)): margens em linhas de texto;
+#     a de cima fica pequena porque nao ha titulo, e a da esquerda maior por
+#     causa do rotulo em duas linhas.
+fig_twfe <- function() {
+  par(mar = c(4.5, 5.5, 1, 1))
+  iplot(ev, main = "",
+        xlab = "Anos em relação à adesão",
+        ylab = "Atendimentos na atenção básica\npor mil habitantes (IC de 95%)")
+}
+fig_twfe()
+
+pdf(file.path(FIGDIR, "q4_es_twfe.pdf"), width = 7, height = 4.5)
+fig_twfe()
+dev.off()
+png(file.path(FIGDIR, "q4_es_twfe.png"), width = 7, height = 4.5,
+    units = "in", res = 300)
+fig_twfe()
+dev.off()
+
+# Coeficientes num tibble para a tabela de comparacao do item 4.2.
+# broom::tidy(conf.int = TRUE) devolve uma linha por coeficiente com
+# estimativa, erro-padrao e IC de 95%. 
+#   str_detect() fica so com essas linhas;
+#   str_remove() tira o "ano_rel::" e parse_number() le o numero com sinal.
+# O -1 nao tem coeficiente (e a referencia): bind_rows() acrescenta uma linha
+# com zero para ele aparecer na tabela.
+twfe_tab <- broom::tidy(ev, conf.int = TRUE) |>
+  filter(str_detect(term, "^ano_rel::")) |>
+  transmute(e        = parse_number(str_remove(term, "ano_rel::")),
+            estimate, std.error, conf.low, conf.high) |>
+  bind_rows(tibble(e = -1, estimate = 0, std.error = NA_real_,
+                   conf.low = 0, conf.high = 0)) |>
+  arrange(e)
+twfe_tab
 
