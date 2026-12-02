@@ -16,7 +16,6 @@ pacman::p_load(here, haven, modelsummary, fixest, car, pwr, marginaleffects,
 set.seed(20261203)
 
 # Caminhos relativos a raiz do projeto (onde esta o microeco.Rproj):
-# funciona igual nas maquinas dos dois integrantes.
 ROOT   <- here::here()
 INPDIR <- file.path(ROOT, "input")
 OUTDIR <- file.path(ROOT, "output")
