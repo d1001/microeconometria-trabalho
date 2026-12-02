@@ -218,3 +218,33 @@ datasummary_df(tab_mht, notes = notas_mht)
 datasummary_df(tab_mht, notes = notas_mht,
                output = file.path(TABDIR, "q1_mht.tex"))
 datasummary_df(tab_mht, output = file.path(TABDIR, "q1_mht.md"))
+
+# ---- 1.5 Poder --------------------------------------------------------------
+# Quantas localidades seriam necessarias para detectar metade do ITT estimado,
+# com alfa = 0,05, poder = 0,80 e m = 50 criancas por localidade, para
+# ICC (rho) = 0,05, 0,10 e 0,15.
+tau_hat <- coef(m2)[["progresa"]]
+m       <- 50
+d       <- (tau_hat / 2) / sd(base$enroll)                       # MDE em desvios-padrao
+n       <- pwr.t.test(d = d, sig.level = 0.05, power = 0.80)$n   # por braco, sem cluster
+c(tau_hat = tau_hat, d = d, n_por_braco = n)
+
+poder <- tibble(rho = c(0.05, 0.10, 0.15)) |>
+  mutate(DE            = 1 + (m - 1) * rho,
+         n_braco       = n,
+         N_localidades = ceiling(2 * n * DE / m))
+poder
+
+tab_poder <- poder |>
+  transmute(ICC                                = sprintf("%.2f", rho),
+            `Design effect`                    = sprintf("%.2f", DE),
+            `Crianças por braço (sem cluster)` = sprintf("%.0f", ceiling(n_braco)),
+            `Localidades (total)`              = as.character(N_localidades))
+notas_poder <- c(sprintf("Nota: localidades necessárias para detectar metade do ITT com controles (MDE = %.4f; d = %.4f desvio-padrão), com alfa = 0,05, poder = 0,80 e 50 crianças por localidade. Total = 2 x n x DE / m, arredondado para cima.",
+                         tau_hat / 2, d),
+                 fonte_q1)
+
+datasummary_df(tab_poder, notes = notas_poder)
+datasummary_df(tab_poder, notes = notas_poder,
+               output = file.path(TABDIR, "q1_poder.tex"))
+datasummary_df(tab_poder, output = file.path(TABDIR, "q1_poder.md"))
