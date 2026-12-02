@@ -145,3 +145,76 @@ op_antigas <- options(modelsummary_stars_note = FALSE)
 modelsummary(tab_itt, stars = TRUE, gof_map = "nobs", coef_map = rotulos_itt,
              fmt = 4, output = file.path(TABDIR, "q1_itt.md"))
 options(op_antigas)
+
+# ---- 1.4 Heterogeneidade e testes multiplos --------------------------------
+# Seis subgrupos: sexo (2) x faixa de idade (3)
+# cut() corta a idade em faixas: breaks = c(5, 11, 14, 17) gera os
+# intervalos (5,11], (11,14] e (14,17], ou seja, 6-11, 12-14 e 15-17.
+base_het <- base |>
+  filter(!is.na(mulher)) |>
+  mutate(faixa = cut(idade, breaks = c(5, 11, 14, 17),
+                     labels = c("6 a 11", "12 a 14", "15 a 17")),
+         sexo  = if_else(mulher == 1, "Meninas", "Meninos"),
+         grupo = paste(sexo, faixa, "anos"))
+glimpse(base_het)
+
+# Tamanho de cada subgrupo 
+base_het |>
+  count(sexo, faixa)
+
+# Um ITT sem controles por subgrupo, com cluster na localidade.
+# group_by() separa a base nos 6 grupos; group_modify() roda a funcao em cada
+# pedaco e junta os resultados.
+# broom::tidy(m, conf.int = TRUE) transforma a regressao numa tabela 
+het <- base_het |>
+  group_by(sexo, faixa, grupo) |>
+  group_modify(\(d, g) {
+    m <- feols(enroll ~ progresa, cluster = ~ localidade, data = d)
+    broom::tidy(m, conf.int = TRUE) |>
+      filter(term == "progresa") |>
+      mutate(n = nobs(m))
+  }) |>
+  ungroup()
+het
+
+# Figura: 
+# geom_vline marca o zero; position_dodge separa meninas e meninos na mesma
+# faixa para os pontos nao ficarem um em cima do outro.
+g_het <- ggplot(het, aes(x = estimate, y = faixa, colour = sexo, shape = sexo)) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50") +
+  geom_pointrange(aes(xmin = conf.low, xmax = conf.high),
+                  position = position_dodge(width = 0.5)) +
+  labs(x = "ITT sobre a matrícula em 1998 (IC de 95%)",
+       y = "Faixa de idade (anos)",
+       colour = NULL, shape = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom")
+g_het
+
+ggsave(file.path(FIGDIR, "q1_heterogeneidade.pdf"), g_het, width = 7, height = 4.5)
+ggsave(file.path(FIGDIR, "q1_heterogeneidade.png"), g_het, width = 7, height = 4.5, dpi = 300)
+
+# Correcao dos 6 p-valores com p.adjust():
+# Os p-valores ajustados sao comparados direto com 0,05.
+mht <- het |>
+  transmute(Subgrupo   = grupo,
+            ITT        = estimate,
+            Original   = p.value,
+            Bonferroni = p.adjust(p.value, method = "bonferroni"),
+            Holm       = p.adjust(p.value, method = "holm"),
+            BH         = p.adjust(p.value, method = "BH"))
+mht
+
+# Contagem de p-valores abaixo de 0,05 em cada coluna 
+mht |>
+  summarise(across(Original:BH, \(p) sum(p < 0.05)))
+
+tab_mht <- mht |>
+  mutate(across(ITT:BH, \(x) sprintf("%.4f", x)))
+notas_mht <- c("Nota: ITT (MQO sem controles) por subgrupo, com erros clusterizados na localidade. Colunas 3 a 6: p-valor original e corrigido por Bonferroni, Holm e Benjamini-Hochberg (BH) para os seis testes.",
+               fonte_q1)
+
+datasummary_df(tab_mht, notes = notas_mht)
+datasummary_df(tab_mht, notes = notas_mht,
+               output = file.path(TABDIR, "q1_mht.tex"))
+datasummary_df(tab_mht, output = file.path(TABDIR, "q1_mht.md"))
