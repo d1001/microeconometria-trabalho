@@ -10,7 +10,7 @@ if (!require("pacman")) install.packages("pacman")
 # tidyverse por ultimo, para dplyr vencer os conflitos de nomes
 pacman::p_load(here, haven, modelsummary, fixest, car, pwr, marginaleffects,
                survival, MatchIt, cobalt, DoubleML, mlr3, mlr3learners, ranger,
-               did, basedosdados, tidyverse)
+               did, basedosdados, tinytable, tidyverse)
 # Pacotes da Q5: acrescentar aqui quando o metodo estiver definido.
 
 set.seed(20261203)
