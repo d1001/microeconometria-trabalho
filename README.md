@@ -8,13 +8,13 @@ Professores: Vitor Pereira e Romero Rocha
 
 | Questão | Base | Onde conseguir |
 |---|---|---|
-| Q1 | Progresa (México), base pública da avaliação do programa. | Cópia obtida em [github.com/vaibhavwalvekar/Econometric-Analysis-Progresa-Mexico](https://github.com/vaibhavwalvekar/Econometric-Analysis-Progresa-Mexico) (arquivo `progresa_sample.csv`) (Ver nota abaixo)|
+| Q1 | Progresa (México), base pública da avaliação do programa. | Cópia obtida no [Github](github.com/vaibhavwalvekar/Econometric-Analysis-Progresa-Mexico) (arquivo `progresa_sample.csv`) (Ver nota abaixo)|
 | Q2 | RAIS Vínculos 2019, município do Rio de Janeiro, amostra aleatória de 20 mil vínculos com até 36 meses de emprego. O sorteio é reprodutível: a consulta ordena os vínculos pelo `FARM_FINGERPRINT` das colunas com a semente 20261203, então devolve sempre a mesma amostra, salva em `tmp/q2_rais.rds` | basedosdados.org, tabela `br_me_rais.microdados_vinculos` |
 | Q3 | PNAD Contínua 2019, visita anual (crianças de 7 a 15 anos) | basedosdados.org |
-| Q4 | SIA-SUS 2010 a 2018 (atendimentos na atenção primária por mil habitantes) e ano de adesão ao Mais Médicos por município | basedosdados.org; adesão: [completar] |
+| Q4 | SIA-SUS 2010 a 2018: atendimentos de atenção básica (quantidade aprovada) por município e ano; população municipal do IBGE; série histórica do Programa Mais Médicos (médicos ativos por município) | SIA: [TabNet do DATASUS](https://datasus.saude.gov.br/acesso-a-informacao/producao-ambulatorial-sia-sus/) (ver nota abaixo). População: basedosdados.org, tabela `br_ibge_populacao.municipio`. Mais Médicos: [Portal de Dados Abertos do SUS](https://dadosabertos.saude.gov.br/dataset/programa-mais-medicos-pmm), arquivo `ppf_mais_medicos_serie_historica.csv` (salvo em `input/`) |
 | Q5 | [completar] | [completar] |
 
-A Q1 é a única que lê um arquivo de `input/`. Nas Q2 a Q4 os scripts baixam os dados pelo BigQuery e guardam as bases em `tmp/`. Para isso é preciso um projeto no Google Cloud com o BigQuery ativo e o id dele definido na sessão do R antes de rodar (não vai para o git):
+As Q1 e Q4 leem arquivos de `input/`. Nas Q2 a Q4 os scripts baixam dados pelo BigQuery e guardam as bases em `tmp/`. Para isso é preciso um projeto no Google Cloud com o BigQuery ativo e o id dele definido na sessão do R antes de rodar (não vai para o git):
 
 ```r
 Sys.setenv(BQ_BILLING_ID = "id-do-seu-projeto")
@@ -22,6 +22,20 @@ Sys.setenv(BQ_BILLING_ID = "id-do-seu-projeto")
 ### Nota sobre a base da Q1
 
 O portal de dados do Prospera, indicado no enunciado (Portal de Prospera, `evaluacion.prospera.gob.mx`) não está mais no ar. Usamos o `progresa_sample.csv`, uma versão pública dos dados da avaliação do Progresa que circula em cursos de econometria. 
+
+### Nota sobre as bases da Q4
+
+**SIA-SUS.** A tabela do SIA no basedosdados (`br_ms_sia.producao_ambulatorial`) só começa em novembro de 2012, e o painel da Q4 vai de 2010 a 2018. Por isso os atendimentos vêm do TabNet do DATASUS (Produção Ambulatorial do SUS, por local de atendimento, a partir de 2008), exportados um ano por vez com Linha = Município, Coluna = Não ativa, Conteúdo = Qtd.aprovada, Períodos = janeiro a dezembro do ano e Seleção Complexidade = Atenção Básica. Cada exportação foi salva como `input/SIA (DATASUS)/sia_ab_AAAA.csv`.
+
+**Mais Médicos.** O enunciado não indica fonte para o ano de adesão. Usamos a série histórica do Programa Mais Médicos, do Ministério da Saúde com o número de médicos ativos por município em cada data de referência desde novembro de 2013.
+
+**Decisões:**
+- Adesão = ano da primeira data em que o município aparece com pelo menos um médico do programa, sem contar o PROVAB.
+- As coortes de 2016 a 2018 saem da amostra; ficam as adesões de 2013 a 2015, como no enunciado.
+- Quem recebeu o primeiro médico depois de 2018 conta como nunca tratado.
+- O ano do SIA é o ano de processamento (os "Períodos" do TabNet).
+- O TabNet não lista o município que teve zero atendimento no ano. Esses casos (644 municípios em pelo menos um ano, a maioria em 2018) entram com zero atendimento.
+- Painel balanceado: só ficam os municípios com os nove anos. Saem os cinco municípios criados em 2013, que não têm população de 2010 a 2012.
 
 ## Ordem de execução
 

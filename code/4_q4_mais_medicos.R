@@ -2,28 +2,182 @@
 # 4_q4_mais_medicos.R — Questao 4: DiD moderno (Mais Medicos)
 # Objetivo : event study TWFE e Callaway-Sant'Anna (adesao escalonada 2013-2015).
 # Autores  : Eduardo Giacomolli (responsavel) — revisao: Henrique Tanabe Japiassú
-# Inputs   : SIA-SUS 2010-2018 (basedosdados); input/mais_medicos_adesao.csv
-# Outputs  : tmp/q4_painel.rds; output/figuras/q4_es_twfe.pdf, q4_es_cs.pdf
+# Inputs   : input/SIA (DATASUS)/sia_ab_2010.csv a sia_ab_2018.csv (TabNet);
+#            input/ppf_mais_medicos_serie_historica.csv (Ministerio da Saude);
+#            BigQuery br_ibge_populacao.municipio (via basedosdados)
+# Outputs  : tmp/q4_pop.rds, tmp/q4_painel.rds;
+#            output/figuras/q4_es_twfe.pdf e .png, q4_es_cs.pdf e .png;
+#            output/tabelas/q4_comparacao.tex e .md
 # =============================================================================
 
-# ---- 0. Montagem do painel municipio x ano ---------------------------------
-# Outcome: atendimentos na atencao primaria por mil habitantes, 2010-2018.
-# g = ano de adesao (0 para nunca aderiu, convencao do pacote did).
-# TODO: achar a fonte do ano de adesao por municipio (risco principal da Q4).
-# atend  <- read_sql("SELECT ... FROM `basedosdados.br_ms_sia....` ...")
-# adesao <- read_csv(file.path(INPDIR, "mais_medicos_adesao.csv"))
-# base <- atend |> left_join(adesao, by = "id_municipio") |>
-#   mutate(g = replace_na(g, 0),
-#          ano_rel = if_else(g > 0, ano - g, -1000))   # nunca tratados fora do event study
-# saveRDS(base, file.path(TMPDIR, "q4_painel.rds"))
-# glimpse(base)
+# ---- 0a. SIA-SUS: atendimentos de atencao basica (TabNet) -------------------
+# Por que TabNet: a tabela br_ms_sia.producao_ambulatorial do
+# basedosdados so comeca em nov/2012, e o painel precisa de 2010-2018.
+# Nove arquivos exportados do TabNet do DATASUS, UM POR ANO, salvos em
+# input/SIA (DATASUS)/ como sia_ab_2010.csv, ..., sia_ab_2018.csv. Em cada um:
+#   tabela "Producao Ambulatorial do SUS - Brasil - por local de atendimento"
+#   (a partir de 2008);
+#   Linha = Municipio; Coluna = Nao ativa; Conteudo = Qtd.aprovada;
+#   Periodos = Jan a Dez do ano do arquivo;
+#   Selecao: Complexidade = Atencao Basica;
+#   botao "Mostra" e depois "Copia como .CSV".
+# O arquivo do TabNet nao e uma tabela limpa.
 
-# ---- 4.1 Event study TWFE --------------------------------------------------
-# ev <- feols(atend ~ i(ano_rel, ref = c(-1, -1000)) | municipio + ano,
-#             cluster = ~ municipio, data = base)
-# iplot(ev)
+# Funcao que le UM arquivo do TabNet e devolve municipio, ano e atendimentos.
+ler_tabnet <- function(arq) {
+  linhas <- read_lines(arq, locale = locale(encoding = "latin1"))
+  dados  <- linhas[str_detect(linhas, '^"\\d{6} ')]
+  m      <- str_match(dados, '^"(\\d{6}) [^"]*";([^;]+)')
+  tibble(id_mun6  = m[, 2],
+         ano      = as.integer(str_extract(basename(arq), "\\d{4}")),
+         atend_ab = as.numeric(if_else(m[, 3] == "-", "0", m[, 3])))
+}
 
-# ---- 4.2 Callaway e Sant'Anna ----------------------------------------------
-# cs <- att_gt(yname = "atend", tname = "ano", idname = "id_mun", gname = "g",
-#              control_group = "nevertreated", data = base)
-# es <- aggte(cs, type = "dynamic"); ggdid(es)
+# list.files() acha os 9 arquivos pelo padrao do nome; map() aplica a funcao
+# em cada um e list_rbind() empilha os resultados numa tabela so.
+# "000000 Ignorado ou exterior" nao e municipio: sai no filter.
+arqs_sia <- list.files(file.path(INPDIR, "SIA (DATASUS)"),
+                       pattern = "^sia_ab_\\d{4}\\.csv$", full.names = TRUE)
+arqs_sia
+
+sia <- map(arqs_sia, ler_tabnet) |>
+  list_rbind() |>
+  filter(id_mun6 != "000000")
+glimpse(sia)
+
+# Conferencia: deve haver 9 anos (2010-2018). O numero de municipios varia
+# de ano para ano porque os que tiveram zero atendimento nao aparecem.
+# stopifnot() interrompe o script com erro se faltar algum ano.
+sia |>
+  count(ano)
+stopifnot(all(2010:2018 %in% sia$ano))
+
+# ---- 0b. Populacao municipal (IBGE, via basedosdados) -----------------------
+# Consulta pequena (a tabela tem ~5 MB). Roda uma vez e guarda em tmp/.
+# id_municipio aqui tem 7 digitos; o SIA e o Mais Medicos usam 6. O 7o digito
+# e so verificador, entao basta cortar os 6 primeiros para juntar as bases.
+arq_pop <- file.path(TMPDIR, "q4_pop.rds")
+
+if (!file.exists(arq_pop)) {
+  query <- "
+    SELECT ano, sigla_uf, id_municipio, populacao
+    FROM `basedosdados.br_ibge_populacao.municipio`
+    WHERE ano BETWEEN 2010 AND 2018
+    ORDER BY id_municipio, ano
+  "
+  pop <- read_sql(query)     # read_sql() e do pacote basedosdados
+  saveRDS(pop, arq_pop)
+}
+pop <- readRDS(arq_pop) |>
+  mutate(across(where(bit64::is.integer64), as.numeric),   # INT64 -> numero
+         id_mun6 = str_sub(id_municipio, 1, 6))
+glimpse(pop)
+
+# ---- 0c. Mais Medicos: ano de adesao (serie historica do Ministerio) --------
+# Arquivo ppf_mais_medicos_serie_historica.csv. Cada linha e um municipio
+# numa data de referencia (dt_referencia), com o numero de medicos
+# ativos por tipo. A primeira data e 29/11/2013; 
+# Colunas:
+#   ibge = codigo IBGE de 6 digitos; nos DSEI (distritos de saude indigena)
+#     o codigo tem 1 a 3 digitos e nao e municipio: saem da base.
+#   total_prof_ativos = soma de todas as colunas prof_*.
+#   prof_provab = medicos do PROVAB, programa anterior (2011) que depois foi
+#     incorporado ao Mais Medicos; nao conta como adesao ao Mais Medicos.
+pmm_bruto <- read_delim(file.path(INPDIR, "ppf_mais_medicos_serie_historica.csv"),
+                        delim = ";", col_types = cols(.default = col_character()))
+glimpse(pmm_bruto)
+
+# Limpeza:
+#   filter: so codigos de 6 digitos (municipios);
+#   data: dt_referencia vem como "29/11/2013"; dmy() (lubridate) le dia/mes/ano;
+#   across(starts_with("prof_"), total_...): colunas de contagem viram numero;
+#   medicos_pmm = total de ativos menos os do PROVAB.
+pmm <- pmm_bruto |>
+  filter(str_detect(ibge, "^\\d{6}$")) |>
+  mutate(data = dmy(dt_referencia),
+         across(c(starts_with("prof_"), total_prof_ativos), as.numeric),
+         medicos_pmm = total_prof_ativos - prof_provab)
+glimpse(pmm)
+
+# Ano de adesao = ano da PRIMEIRA data em que o municipio aparece com pelo
+# menos um medico do programa (medicos_pmm > 0).
+# Municipio que nunca teve medico do programa fica com ano_adesao = NA.
+# (Ha alguns valores negativos na base original, erros de registro; como a
+# regra e "> 0", eles nao contam como medico.)
+# if (any(...)) evita o aviso do min() quando o municipio nunca teve medico.
+adesao <- pmm |>
+  group_by(id_mun6 = ibge) |>
+  summarise(ano_adesao = if (any(medicos_pmm > 0))
+    year(min(data[medicos_pmm > 0])) else NA_real_)
+glimpse(adesao)
+
+# Quantos municipios em cada ano de adesao (NA = nunca teve medico)
+adesao |>
+  count(ano_adesao)
+
+# ---- 1. Painel municipio x ano ----------------------------------------------
+# Junta as tres bases pelo codigo de 6 digitos 
+#   pop (todos os municipios x anos) + SIA (atendimentos) + adesao (g).
+# Passo a passo do mutate():
+#   atend_ab NA vira 0: o municipio existe (tem populacao), mas nao aparece
+#             no TabNet naquele ano, ou seja, teve zero atendimento aprovado
+#             de atencao basica no SIA
+#   atend   = atendimentos da atencao basica por mil habitantes (outcome).
+#   g       = ano de adesao; 0 para quem nunca aderiu. 
+#   g > 2018 vira 0: quem recebeu o primeiro medico depois do fim do painel
+#             nunca aparece tratado entre 2010 e 2018 e entra como controle.
+#   id_mun  = codigo como numero, porque o att_gt exige idname numerico.
+#   ano_rel = tempo relativo a adesao (ano - g): -1 e o ano anterior a adesao,
+#             0 o ano da adesao, 1 o seguinte etc. Os nunca tratados recebem
+#             -1000
+base <- pop |>
+  left_join(sia,    by = c("id_mun6", "ano")) |>
+  left_join(adesao, by = "id_mun6") |>
+  mutate(atend_ab = replace_na(atend_ab, 0),
+         atend    = atend_ab / populacao * 1000,
+         g        = replace_na(ano_adesao, 0),
+         g        = if_else(g > 2018, 0, g),
+         id_mun   = as.numeric(id_mun6),
+         ano_rel  = if_else(g > 0, ano - g, -1000))
+glimpse(base)
+
+# Coortes de 2016 a 2018 saem da amostra 
+base |>
+  distinct(id_mun6, g) |>
+  filter(g %in% 2016:2018) |>
+  count(g)
+
+
+# Conferencia: quantos anos com outcome valido cada municipio tem (de 0 a 9).
+# Com o zero reposto, so falta outcome quando o municipio nao existia ainda
+base |>
+  group_by(id_mun6) |>
+  summarise(anos = sum(!is.na(atend) & is.finite(atend))) |>
+  count(anos)
+
+# Painel balanceado: so ficam os municipios com os 9 anos (2010-2018).
+# group_by() + filter(): a condicao e avaliada dentro de cada municipio, e o
+# municipio inteiro (as 9 linhas) sai se a condicao for falsa.
+base <- base |>
+  group_by(id_mun6) |>
+  filter(sum(!is.na(atend) & is.finite(atend)) == 9) |>
+  ungroup()
+glimpse(base)
+
+# Conferencias do painel final:
+# (1) quantos municipios em cada coorte (g = 0 sao os nunca tratados);
+base |>
+  distinct(id_mun6, g) |>
+  count(g)
+# (2) quais tempos relativos existem entre os tratados e quantas observacoes
+#     ha em cada um. 
+base |>
+  filter(g > 0) |>
+  count(ano_rel)
+
+saveRDS(base, file.path(TMPDIR, "q4_painel.rds"))
+
+# Texto da fonte, repetido embaixo das tabelas e figuras da Q4
+# (padrao ABNT combinado: titulo em cima, nota e fonte embaixo)
+fonte_q4 <- "Fonte: elaborado pelos autores com dados do SIA-SUS (DATASUS/TabNet), da população municipal do IBGE (Base dos Dados) e da série histórica do Programa Mais Médicos (Ministério da Saúde)."
+
