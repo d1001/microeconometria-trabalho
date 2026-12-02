@@ -112,3 +112,36 @@ datasummary_df(tab_bal, notes = notas_bal)
 datasummary_df(tab_bal, notes = notas_bal,
                output = file.path(TABDIR, "q1_balanco.tex"))
 datasummary_df(tab_bal, output = file.path(TABDIR, "q1_balanco.md"))
+
+# ---- 1.3 ITT ---------------------------------------------------------------
+# m1: sem controles. m2: com idade, sexo e tamanho da familia 
+m1 <- feols(enroll ~ progresa, cluster = ~ localidade, data = base)
+m2 <- feols(enroll ~ progresa + idade + mulher + tam_dom, cluster = ~ localidade,
+            data = base)
+summary(m1)
+summary(m2)
+
+# coef_map escolhe quais coeficientes aparecem (e em que ordem) e da o rotulo
+rotulos_itt <- c(progresa = "Progresa",
+                 idade    = "Idade",
+                 mulher   = "Menina",
+                 tam_dom  = "Tamanho da família")
+notas_itt <- c("Nota: MQO da matrícula escolar em 1998 (0/1); erros-padrão clusterizados na localidade entre parênteses.",
+               fonte_q1)
+
+tab_itt <- list("Sem controles" = m1, "Com controles" = m2)
+
+# gof_map = "nobs": no rodape so o numero de observacoes; fmt = 4 casas decimais
+modelsummary(tab_itt, stars = TRUE, gof_map = "nobs", coef_map = rotulos_itt,
+             fmt = 4, notes = notas_itt)
+modelsummary(tab_itt, stars = TRUE, gof_map = "nobs", coef_map = rotulos_itt,
+             fmt = 4, notes = notas_itt,
+             output = file.path(TABDIR, "q1_itt.tex"))
+
+# Versao .md (relatorio html): sem notas e sem legenda de estrelas dentro da
+# tabela; nota, significancia e fonte vao abaixo, como texto, no Rmd.
+# options() devolve as opcoes antigas, que sao restauradas logo depois.
+op_antigas <- options(modelsummary_stars_note = FALSE)
+modelsummary(tab_itt, stars = TRUE, gof_map = "nobs", coef_map = rotulos_itt,
+             fmt = 4, output = file.path(TABDIR, "q1_itt.md"))
+options(op_antigas)
