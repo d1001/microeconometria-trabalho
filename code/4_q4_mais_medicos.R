@@ -10,6 +10,8 @@
 #            output/tabelas/q4_twfe.tex e .md, q4_cs.tex e .md
 # =============================================================================
 
+set.seed(20261203)
+
 # ---- 0a. SIA-SUS: atendimentos de atencao basica (TabNet) -------------------
 # Por que TabNet: a tabela br_ms_sia.producao_ambulatorial do
 # basedosdados so comeca em nov/2012, e o painel precisa de 2010-2018.
@@ -252,10 +254,16 @@ save_tt(tt_twfe_md, file.path(TABDIR, "q4_twfe.md"), overwrite = TRUE)
 
 # ---- 4.2 Callaway e Sant'Anna -----------------------------------------------
 # att_gt() estima um ATT(g, t) para cada par coorte x ano: compara a variacao
-# do outcome da coorte g (desde o ano g - 1) com a variacao dos nunca tratados
-# no mesmo periodo. 
+# do outcome da coorte g entre o ano g - 1 e o ano t com a variacao dos nunca
+# tratados no mesmo periodo.
+# base_period = "universal": todos os anos, inclusive os anteriores a adesao,
+#   sao comparados com o ano g - 1 (ano relativo -1), a mesma referencia do
+#   TWFE do item 4.1. O padrao ("varying") compararia cada ano pre-adesao com
+#   o ano imediatamente anterior, e os pre-periodos nao seriam comparaveis.
+# Os erros-padrao vem de bootstrap (sorteio): por isso o set.seed() no topo.
 cs <- att_gt(yname = "atend", tname = "ano", idname = "id_mun", gname = "g",
-             control_group = "nevertreated", data = base)
+             control_group = "nevertreated", base_period = "universal",
+             data = base)
 summary(cs)
 
 # aggte(type = "dynamic") junta os ATT(g, t) pelo tempo desde a adesao
@@ -265,9 +273,11 @@ es <- aggte(cs, type = "dynamic")
 summary(es)
 
 # Grafico no mesmo estilo do item 4.1. O iplot() so aceita modelos do fixest;
-# o coefplot() (tambem do fixest) desenha igual, mas aceita numeros soltos:
-lim_inf <- es$att.egt - es$crit.val.egt * es$se.egt
-lim_sup <- es$att.egt + es$crit.val.egt * es$se.egt
+# o coefplot() (tambem do fixest) desenha igual, mas aceita numeros soltos.
+# O ano -1 e a referencia: estimativa 0 e erro NA. replace_na(..., 0) poe o
+# intervalo dele em zero, para aparecer como um ponto no 0, como no iplot().
+lim_inf <- replace_na(es$att.egt - es$crit.val.egt * es$se.egt, 0)
+lim_sup <- replace_na(es$att.egt + es$crit.val.egt * es$se.egt, 0)
 fig_cs <- function() {
   par(mar = c(4.5, 5.5, 1, 1))
   coefplot(setNames(es$att.egt, es$egt), ci_low = lim_inf, ci_high = lim_sup,
@@ -299,11 +309,12 @@ cs_ms <- list(
   tidy = tibble(term      = c(as.character(es$egt), "Média (0 a 5)"),
                 estimate  = c(es$att.egt, es$overall.att),
                 std.error = c(es$se.egt,  es$overall.se)) |>
+    filter(!is.na(std.error)) |>   # tira o -1 (referencia), como na tabela do TWFE
     mutate(p.value = 2 * pnorm(-abs(estimate / std.error))),
   glance = tibble(nobs = nrow(base)))
 class(cs_ms) <- "modelsummary_list"
 
-notas_cs <- c("Nota: estimador de Callaway e Sant'Anna dos atendimentos na atenção básica por mil habitantes, com municípios que nunca aderiram como controle, agregado por tempo desde a adesão; a última linha é o ATT médio dos anos relativos 0 a 5. Erros-padrão clusterizados no município entre parênteses e p-valores entre colchetes.",
+notas_cs <- c("Nota: estimador de Callaway e Sant'Anna dos atendimentos na atenção básica por mil habitantes, com municípios que nunca aderiram como controle, agregado por tempo desde a adesão; referência: ano anterior à adesão (ano relativo -1); a última linha é o ATT médio dos anos relativos 0 a 5. Erros-padrão clusterizados no município entre parênteses e p-valores entre colchetes.",
               fonte_q4)
 tab_cs <- list("Callaway e Sant'Anna" = cs_ms)
 
