@@ -7,7 +7,7 @@
 #            BigQuery br_ibge_populacao.municipio (via basedosdados)
 # Outputs  : tmp/q4_pop.rds, tmp/q4_painel.rds;
 #            output/figuras/q4_es_twfe.pdf e .png, q4_es_cs.pdf e .png;
-#            output/tabelas/q4_comparacao.tex e .md
+#            output/tabelas/q4_twfe.tex e .md, q4_cs.tex e .md
 # =============================================================================
 
 # ---- 0a. SIA-SUS: atendimentos de atencao basica (TabNet) -------------------
@@ -215,19 +215,103 @@ png(file.path(FIGDIR, "q4_es_twfe.png"), width = 7, height = 4.5,
 fig_twfe()
 dev.off()
 
-# Coeficientes num tibble para a tabela de comparacao do item 4.2.
-# broom::tidy(conf.int = TRUE) devolve uma linha por coeficiente com
-# estimativa, erro-padrao e IC de 95%. 
-#   str_detect() fica so com essas linhas;
-#   str_remove() tira o "ano_rel::" e parse_number() le o numero com sinal.
-# O -1 nao tem coeficiente (e a referencia): bind_rows() acrescenta uma linha
-# com zero para ele aparecer na tabela.
-twfe_tab <- broom::tidy(ev, conf.int = TRUE) |>
-  filter(str_detect(term, "^ano_rel::")) |>
-  transmute(e        = parse_number(str_remove(term, "ano_rel::")),
-            estimate, std.error, conf.low, conf.high) |>
-  bind_rows(tibble(e = -1, estimate = 0, std.error = NA_real_,
-                   conf.low = 0, conf.high = 0)) |>
-  arrange(e)
-twfe_tab
+# Tabela do event study TWFE: coeficiente, erro-padrao e p-valor.
+# Os nomes dos coeficientes vem como "ano_rel::-5". O coef_map troca cada nome
+# so pelo numero do ano ("-5") e mantem a ordem do modelo (-5, ..., 5):
+# O -1 nao aparece porque e a referencia (nao tem coeficiente); isso vai na nota.
+termos_twfe  <- names(coef(ev))
+rotulos_twfe <- setNames(
+  as.character(parse_number(str_remove(termos_twfe, "ano_rel::"))),
+  termos_twfe)
 
+notas_twfe <- c("Nota: event study por TWFE dos atendimentos na atenção básica por mil habitantes, com efeitos fixos de município e de ano; referência: ano anterior à adesão (ano relativo -1). Erros-padrão clusterizados no município entre parênteses e p-valores entre colchetes.",
+                fonte_q4)
+tab_twfe <- list("TWFE" = ev)
+
+tt_twfe <- modelsummary(tab_twfe, statistic = c("({std.error})", "[{p.value}]"),
+                        stars = TRUE, gof_map = "nobs", coef_map = rotulos_twfe,
+                        fmt = 3, notes = notas_twfe, output = "tinytable")
+colnames(tt_twfe)[1] <- "Ano relativo"
+tt_twfe
+save_tt(tt_twfe, file.path(TABDIR, "q4_twfe.tex"), overwrite = TRUE)
+
+# Versao .md: sem notas e sem legenda de estrelas (vao no Rmd, abaixo da tabela)
+op_antigas <- options(modelsummary_stars_note = FALSE)
+tt_twfe_md <- modelsummary(tab_twfe, statistic = c("({std.error})", "[{p.value}]"),
+                           stars = TRUE, gof_map = "nobs", coef_map = rotulos_twfe,
+                           fmt = 3, output = "tinytable")
+options(op_antigas)
+colnames(tt_twfe_md)[1] <- "Ano relativo"
+save_tt(tt_twfe_md, file.path(TABDIR, "q4_twfe.md"), overwrite = TRUE)
+
+# ---- 4.2 Callaway e Sant'Anna -----------------------------------------------
+# att_gt() estima um ATT(g, t) para cada par coorte x ano: compara a variacao
+# do outcome da coorte g (desde o ano g - 1) com a variacao dos nunca tratados
+# no mesmo periodo. 
+cs <- att_gt(yname = "atend", tname = "ano", idname = "id_mun", gname = "g",
+             control_group = "nevertreated", data = base)
+summary(cs)
+
+# aggte(type = "dynamic") junta os ATT(g, t) pelo tempo desde a adesao
+# (e = t - g), fazendo a media entre as coortes ponderada pelo tamanho de
+# cada uma. O resultado tem o mesmo formato de um event study.
+es <- aggte(cs, type = "dynamic")
+summary(es)
+
+# Grafico no mesmo estilo do item 4.1. O iplot() so aceita modelos do fixest;
+# o coefplot() (tambem do fixest) desenha igual, mas aceita numeros soltos:
+lim_inf <- es$att.egt - es$crit.val.egt * es$se.egt
+lim_sup <- es$att.egt + es$crit.val.egt * es$se.egt
+fig_cs <- function() {
+  par(mar = c(4.5, 5.5, 1, 1))
+  coefplot(setNames(es$att.egt, es$egt), ci_low = lim_inf, ci_high = lim_sup,
+           x = es$egt, main = "",
+           xlab = "Anos em relação à adesão",
+           ylab = "Atendimentos na atenção básica\npor mil habitantes (IC de 95%)")
+}
+fig_cs()
+
+pdf(file.path(FIGDIR, "q4_es_cs.pdf"), width = 7, height = 4.5)
+fig_cs()
+dev.off()
+png(file.path(FIGDIR, "q4_es_cs.png"), width = 7, height = 4.5,
+    units = "in", res = 300)
+fig_cs()
+dev.off()
+
+# Tabela do Callaway-Sant'Anna. O objeto do aggte nao e um modelo que o
+# modelsummary reconheca, entao os numeros vao num "modelsummary_list":
+#   tidy   = uma linha por coeficiente (term, estimate, std.error, p.value);
+#   glance = estatisticas de rodape (aqui so o N de observacoes do painel).
+# O aggte guarda: egt = ano relativo; att.egt = estimativa; se.egt = erro.
+# A ultima linha e o ATT medio depois da adesao (overall.att / overall.se),
+# o "Overall" do summary(es). 
+# O did nao devolve p-valor por ano relativo; ele e calculado pela normal:
+#   p = 2 x P(Z > |estimativa / erro|)  ->  2 * pnorm(-abs(z)).
+# Esse p-valor e ponto a ponto, as barras do grafico sao bandas simultaneas (todos os anos juntos), por isso podem nao bater 100%.
+cs_ms <- list(
+  tidy = tibble(term      = c(as.character(es$egt), "Média (0 a 5)"),
+                estimate  = c(es$att.egt, es$overall.att),
+                std.error = c(es$se.egt,  es$overall.se)) |>
+    mutate(p.value = 2 * pnorm(-abs(estimate / std.error))),
+  glance = tibble(nobs = nrow(base)))
+class(cs_ms) <- "modelsummary_list"
+
+notas_cs <- c("Nota: estimador de Callaway e Sant'Anna dos atendimentos na atenção básica por mil habitantes, com municípios que nunca aderiram como controle, agregado por tempo desde a adesão; a última linha é o ATT médio dos anos relativos 0 a 5. Erros-padrão clusterizados no municípios entre parênteses e p-valores entre colchetes.",
+              fonte_q4)
+tab_cs <- list("Callaway e Sant'Anna" = cs_ms)
+
+tt_cs <- modelsummary(tab_cs, statistic = c("({std.error})", "[{p.value}]"),
+                      stars = TRUE, gof_map = "nobs", fmt = 3,
+                      notes = notas_cs, output = "tinytable")
+colnames(tt_cs)[1] <- "Ano relativo"
+tt_cs
+save_tt(tt_cs, file.path(TABDIR, "q4_cs.tex"), overwrite = TRUE)
+
+op_antigas <- options(modelsummary_stars_note = FALSE)
+tt_cs_md <- modelsummary(tab_cs, statistic = c("({std.error})", "[{p.value}]"),
+                         stars = TRUE, gof_map = "nobs", fmt = 3,
+                         output = "tinytable")
+options(op_antigas)
+colnames(tt_cs_md)[1] <- "Ano relativo"
+save_tt(tt_cs_md, file.path(TABDIR, "q4_cs.md"), overwrite = TRUE)

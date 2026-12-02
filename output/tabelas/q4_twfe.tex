@@ -1,0 +1,51 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={+ p < 0.1, * p < 0.05, ** p < 0.01, *** p < 0.001},
+note{ }={Nota: event study por TWFE dos atendimentos na atenção básica por mil habitantes, com efeitos fixos de município e de ano; referência: ano anterior à adesão (ano relativo -1). Erros-padrão clusterizados no município entre parênteses e p-valores entre colchetes.},
+note{  }={Fonte: elaborado pelos autores com dados do SIA-SUS (DATASUS/TabNet), da população municipal do IBGE (Base dos Dados) e da série histórica do Programa Mais Médicos (Ministério da Saúde).},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]},
+hline{2}={1-2}{solid, black, 0.05em},
+hline{32}={1-2}{solid, black, 0.05em},
+hline{1}={1-2}{solid, black, 0.08em},
+hline{33}={1-2}{solid, black, 0.08em},
+column{2}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+Ano relativo & TWFE \\
+-5 & 2477.702* \\
+& (1117.094) \\
+& [0.027] \\
+-4 & 606.415 \\
+& (706.585) \\
+& [0.391] \\
+-3 & 665.211 \\
+& (672.369) \\
+& [0.323] \\
+-2 & -132.145 \\
+& (486.352) \\
+& [0.786] \\
+0 & 406.340 \\
+& (538.827) \\
+& [0.451] \\
+1 & -86.958 \\
+& (617.257) \\
+& [0.888] \\
+2 & 927.218 \\
+& (702.903) \\
+& [0.187] \\
+3 & -244.386 \\
+& (700.331) \\
+& [0.727] \\
+4 & 30.865 \\
+& (735.305) \\
+& [0.967] \\
+5 & 1035.110 \\
+& (809.075) \\
+& [0.201] \\
+Num.Obs. & 48105 \\
+\end{talltblr}
+\end{table}
