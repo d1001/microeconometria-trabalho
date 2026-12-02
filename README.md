@@ -8,7 +8,7 @@ Professores: Vitor Pereira e Romero Rocha
 
 | Questão | Base | Onde conseguir |
 |---|---|---|
-| Q1 | Progresa (México, 1997 a 2000), mesma base de Schultz (2004). Salvar como `input/progresa.dta`. | Portal de Prospera (dados públicos) |
+| Q1 | Progresa (México), base pública da avaliação do programa. | O link do enunciado (Portal de Prospera, `evaluacion.prospera.gob.mx`) está fora do ar. Cópia obtida em [github.com/vaibhavwalvekar/Econometric-Analysis-Progresa-Mexico](https://github.com/vaibhavwalvekar/Econometric-Analysis-Progresa-Mexico) (arquivo `progresa_sample.csv`) e convertido para `.dta`. (Ver nota abaixo)|
 | Q2 | RAIS Vínculos 2019, município do Rio de Janeiro, amostra aleatória de 20 mil vínculos com até 36 meses de emprego. O sorteio é reprodutível: a consulta ordena os vínculos pelo `FARM_FINGERPRINT` das colunas com a semente 20261203, então devolve sempre a mesma amostra, salva em `tmp/q2_rais.rds` | basedosdados.org, tabela `br_me_rais.microdados_vinculos` |
 | Q3 | PNAD Contínua 2019, visita anual (crianças de 7 a 15 anos) | basedosdados.org |
 | Q4 | SIA-SUS 2010 a 2018 (atendimentos na atenção primária por mil habitantes) e ano de adesão ao Mais Médicos por município | basedosdados.org; adesão: [completar] |
@@ -19,7 +19,14 @@ A Q1 é a única que lê um arquivo de `input/`. Nas Q2 a Q4 os scripts baixam o
 ```r
 Sys.setenv(BQ_BILLING_ID = "id-do-seu-projeto")
 ```
+### Nota sobre a base da Q1
 
+O portal de dados do Prospera, indicado no enunciado, não está mais no ar. Usamos o `progresa_sample.csv`, uma versão pública dos dados da avaliação do Progresa que circula em cursos de econometria. Convertemos o arquivo para Stata sem mexer nos dados (`haven::write_dta`) e o salvamos como `input/progresa.dta`. 
+
+Para reproduzir: baixar o `progresa_sample.csv` no link acima e convertê-lo uma vez no R:
+```r
+haven::write_dta(readr::read_csv("progresa_sample.csv"), "input/progresa.dta")
+```
 ## Ordem de execução
 
 Abrir `microeco.Rproj` no RStudio e rodar `code/_master.R`. Ele carrega os pacotes, fixa `set.seed(20261203)`, define os caminhos e chama os scripts nesta ordem:
