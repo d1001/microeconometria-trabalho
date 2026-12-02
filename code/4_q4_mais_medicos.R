@@ -141,11 +141,17 @@ base <- pop |>
          ano_rel  = if_else(g > 0, ano - g, -1000))
 glimpse(base)
 
-# Coortes de 2016 a 2018 saem da amostra 
+# Coortes de 2016 a 2018 saem da amostra
+# contagem de quantos municipios saem (so mostra no Console):
 base |>
   distinct(id_mun6, g) |>
   filter(g %in% 2016:2018) |>
   count(g)
+
+# o corte de fato: "base <-" grava o resultado de volta em base
+base <- base |>
+  filter(!g %in% 2016:2018)
+glimpse(base)
 
 # Conferencia: quantos anos com outcome valido cada municipio tem (de 0 a 9).
 # Com o zero reposto, so falta outcome quando o municipio nao existia ainda
@@ -297,7 +303,7 @@ cs_ms <- list(
   glance = tibble(nobs = nrow(base)))
 class(cs_ms) <- "modelsummary_list"
 
-notas_cs <- c("Nota: estimador de Callaway e Sant'Anna dos atendimentos na atenção básica por mil habitantes, com municípios que nunca aderiram como controle, agregado por tempo desde a adesão; a última linha é o ATT médio dos anos relativos 0 a 5. Erros-padrão clusterizados no municípios entre parênteses e p-valores entre colchetes.",
+notas_cs <- c("Nota: estimador de Callaway e Sant'Anna dos atendimentos na atenção básica por mil habitantes, com municípios que nunca aderiram como controle, agregado por tempo desde a adesão; a última linha é o ATT médio dos anos relativos 0 a 5. Erros-padrão clusterizados no município entre parênteses e p-valores entre colchetes.",
               fonte_q4)
 tab_cs <- list("Callaway e Sant'Anna" = cs_ms)
 
