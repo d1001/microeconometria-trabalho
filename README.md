@@ -8,7 +8,7 @@ Professores: Vitor Pereira e Romero Rocha
 
 | Questão | Base | Onde conseguir |
 |---|---|---|
-| Q1 | Progresa (México), base pública da avaliação do programa. | Cópia obtida no [Github](github.com/vaibhavwalvekar/Econometric-Analysis-Progresa-Mexico) (arquivo `progresa_sample.csv`) (Ver nota abaixo)|
+| Q1 | Progresa (México), base pública da avaliação do programa. | Cópia obtida no [GitHub](https://github.com/vaibhavwalvekar/Econometric-Analysis-Progresa-Mexico) (arquivo `progresa_sample.csv`) (Ver nota abaixo)|
 | Q2 | RAIS Vínculos 2019, município do Rio de Janeiro, amostra aleatória de 20 mil vínculos com até 36 meses de emprego. O sorteio é reprodutível: a consulta ordena os vínculos pelo `FARM_FINGERPRINT` das colunas com a semente 20261203, então devolve sempre a mesma amostra, salva em `tmp/q2_rais.rds` | basedosdados.org, tabela `br_me_rais.microdados_vinculos` |
 | Q3 | PNAD Contínua 2019, visita anual (crianças de 7 a 15 anos) | basedosdados.org |
 | Q4 | SIA-SUS 2010 a 2018: atendimentos de atenção básica (quantidade aprovada) por município e ano; população municipal do IBGE; série histórica do Programa Mais Médicos (médicos ativos por município) | SIA: [TabNet do DATASUS](https://datasus.saude.gov.br/acesso-a-informacao/producao-ambulatorial-sia-sus/) (ver nota abaixo). População: basedosdados.org, tabela `br_ibge_populacao.municipio`. Mais Médicos: [Portal de Dados Abertos do SUS](https://dadosabertos.saude.gov.br/dataset/programa-mais-medicos-pmm), arquivo `ppf_mais_medicos_serie_historica.csv` (salvo em `input/`) |
@@ -75,7 +75,7 @@ Na raiz também ficam `CLAUDE.md` e `RESEARCH_BRIEF.md`, que fazem parte do flux
 
 ## Pacotes
 
-haven, modelsummary, fixest, car, pwr, marginaleffects, survival, MatchIt, cobalt, DoubleML, mlr3, mlr3learners, ranger, did, basedosdados, here e tidyverse (carregado por último). O `pacman` instala o que faltar.
+haven, modelsummary, fixest, car, pwr, marginaleffects, survival, MatchIt, cobalt, DoubleML, mlr3, mlr3learners, ranger, did, basedosdados, tinytable (tabelas da Q4), here e tidyverse (carregado por último). O `pacman` instala o que faltar.
 
 ## Uso de IA
 
