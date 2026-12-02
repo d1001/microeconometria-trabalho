@@ -1,8 +1,8 @@
 # Microeconometria (Graduação), IE-UFRJ 2026.2: trabalho final
 
 Grupo: Eduardo Giacomolli e Henrique Japiassú
+
 Professores: Vitor Pereira e Romero Rocha
-Entrega: 06/12/2026 (Classroom, por Eduardo Giacomolli). Apresentação da Q5: 07/12/2026.
 
 ## Bases de dados
 
