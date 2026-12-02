@@ -25,7 +25,7 @@ O portal de dados do Prospera, indicado no enunciado, não está mais no ar. Usa
 
 Para reproduzir: baixar o `progresa_sample.csv` no link acima e convertê-lo uma vez no R:
 ```r
-haven::write_dta(readr::read_csv("progresa_sample.csv"), "input/progresa.dta")
+haven::write_dta(readr::read_csv("input/progresa_sample.csv"), "input/progresa.dta")
 ```
 ## Ordem de execução
 

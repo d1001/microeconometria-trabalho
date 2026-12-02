@@ -1,17 +1,25 @@
 # =============================================================================
 # 1_q1_progresa.R — Questao 1: RCT na pratica (Progresa)
 # Objetivo : balanceamento, ITT, heterogeneidade + MHT e calculo de poder.
-# Autores  : Eduardo Giacomolli (responsavel) — revisao: Henrique Tanabe Japiassú
+# Autores  : Eduardo Giacomolli (responsável) — revisão: Henrique Tanabe Japiassú
 # Inputs   : input/progresa.dta
-# Outputs  : output/tabelas/q1_balanco.*, q1_itt.*, q1_mht.*, q1_poder.*
-#            output/figuras/q1_heterogeneidade.pdf
+# Outputs  : output/tabelas/q1_balanco.tex e .md, q1_itt.tex e .md,
+#            q1_mht.tex e .md, q1_poder.tex e .md;
+#            output/figuras/q1_heterogeneidade.pdf e .png
 # =============================================================================
 
+haven::write_dta(readr::read_csv("input/progresa_sample.csv"), "input/progresa.dta")
+
+if (!requireNamespace("car", quietly = TRUE)) try(install.packages("car"))
+
 # ---- 0. Dados ---------------------------------------------------------------
+
 # Amostra: so domicilios elegiveis (poor) e criancas de 6 a 17 anos.
 # TODO: conferir os nomes reais das variaveis no .dta (glimpse depois de ler)
 base <- read_dta(file.path(INPDIR, "progresa.dta"))
 glimpse(base)
+
+bruta <- read_dta(file.path(INPDIR, "progresa.dta"))
 
 # base <- base |> filter(...)   # elegiveis + 6 a 17 anos
 # glimpse(base)
