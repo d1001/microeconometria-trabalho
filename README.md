@@ -75,7 +75,7 @@ Na raiz também ficam `CLAUDE.md` e `RESEARCH_BRIEF.md`, que fazem parte do flux
 
 ## Pacotes
 
-haven, modelsummary, fixest, car, pwr, marginaleffects, survival, MatchIt, cobalt, DoubleML, mlr3, mlr3learners, ranger, did, basedosdados, tinytable (tabelas da Q4), here e tidyverse (carregado por último). O `pacman` instala o que faltar.
+haven, modelsummary, fixest, car, pwr, marginaleffects, survival, MatchIt, cobalt, DoubleML, mlr3, mlr3learners, ranger, did, basedosdados, tinytable, here e tidyverse (carregado por último). O `pacman` instala o que faltar.
 
 ## Uso de IA
 
