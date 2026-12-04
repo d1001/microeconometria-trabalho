@@ -4,8 +4,8 @@
 #            Identificacao por selecao em observaveis (CIA).
 # Autores  : Henrique Tanabe Japiassú (responsavel) — revisao: Eduardo Giacomolli
 # Inputs   : BigQuery br_ibge_pnadc.rendimentos_outras_fontes e microdados (2019, 1a visita)
-# Outputs  : tmp/q3_pnad.rds; output/figuras/q3_overlap.pdf e .png, q3_loveplot.pdf e .png;
-#            output/tabelas/q3_comparacao.tex e .md
+# Outputs  : tmp/q3_pnad.rds; output/figuras/q3_overlap.pdf, q3_loveplot.pdf;
+#            output/tabelas/q3_comparacao.tex
 # =============================================================================
 
 set.seed(20261203)
@@ -106,7 +106,6 @@ g_overlap <- ggplot(base, aes(x = ps, fill = factor(pbf, levels = c(0, 1),
 g_overlap
 
 ggsave(file.path(FIGDIR, "q3_overlap.pdf"), g_overlap, width = 7, height = 4.5)
-ggsave(file.path(FIGDIR, "q3_overlap.png"), g_overlap, width = 7, height = 4.5, dpi = 300)
 
 # Quantas criancas ficam dentro de [0,05; 0,95], por grupo
 base |>
@@ -150,7 +149,6 @@ g_love <- love.plot(mt, stats = "mean.diffs", binary = "std", abs = TRUE,
 g_love
 
 ggsave(file.path(FIGDIR, "q3_loveplot.pdf"), g_love, width = 7, height = 5)
-ggsave(file.path(FIGDIR, "q3_loveplot.png"), g_love, width = 7, height = 5, dpi = 300)
 
 # ATT: diferenca de medias na amostra pareada, erro robusto (como no enunciado)
 mdata <- match.data(mt)
@@ -201,7 +199,7 @@ tab_q3 <- list("MQO simples" = mqo_simples, "MQO com controles" = mqo_controle,
                "Matching (ATT)" = att_match, "IPW (ATE)" = ate_ipw,
                "DML (PLR)" = dml_ms)
 
-# Notas no padrao ABNT (no .tex; no .md elas vao no Rmd, abaixo da tabela)
+# Notas no padrao ABNT (abaixo da tabela, no .tex)
 fonte_q3 <- "Fonte: elaborado pelos autores com dados da PNAD Contínua 2019, 1ª visita (Base dos Dados)."
 notas_q3 <- c("Nota: coeficiente de D (Bolsa Família no domicílio) sobre a frequência escolar (0/1) de crianças de 7 a 15 anos, na amostra com ê(x) entre 0,05 e 0,95; erros-padrão robustos (HC1) entre parênteses, e no DML o erro do próprio estimador.",
               fonte_q3)
@@ -211,8 +209,3 @@ modelsummary(tab_q3, stars = TRUE, gof_map = "nobs", fmt = 4,
 modelsummary(tab_q3, stars = TRUE, gof_map = "nobs", fmt = 4,
              coef_map = c(pbf = "Recebe Bolsa Família (D)"), notes = notas_q3,
              output = file.path(TABDIR, "q3_comparacao.tex"))
-op_antigas <- options(modelsummary_stars_note = FALSE)
-modelsummary(tab_q3, stars = TRUE, gof_map = "nobs", fmt = 4,
-             coef_map = c(pbf = "Recebe Bolsa Família (D)"),
-             output = file.path(TABDIR, "q3_comparacao.md"))
-options(op_antigas)

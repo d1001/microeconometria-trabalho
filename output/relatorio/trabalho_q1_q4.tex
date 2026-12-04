@@ -1,0 +1,374 @@
+% =============================================================================
+% trabalho_q1_q4.tex — Relatório das Questões 1 a 4
+% Microeconometria (Graduação), IE-UFRJ 2026.2
+% Autores: Eduardo Giacomolli e Henrique Tanabe Japiassú
+% =============================================================================
+\documentclass[12pt,a4paper]{article}
+
+% ---- Idioma, codificação e fonte (Times, como no padrão ABNT) ----------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\IfFileExists{newtxtext.sty}{\usepackage{newtxtext,newtxmath}}{\usepackage{mathptmx}}
+\usepackage{amsmath}
+
+% ---- Página: margens ABNT (3 cm sup./esq., 2 cm inf./dir.) e espaçamento 1,5 -
+\usepackage[top=3cm,left=3cm,bottom=2cm,right=2cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+% ---- Numeração de página no canto superior direito --------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ---- Tabelas, figuras e legendas ---------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tabularray}
+\IfFileExists{siunitx.sty}{\usepackage{siunitx}}{}
+\providecommand{\num}[1]{#1}
+\usepackage{xcolor}
+\usepackage{caption}
+% position=top: a legenda vem em cima 
+\captionsetup{font=small, labelsep=endash, justification=raggedright,
+              singlelinecheck=true, position=top}
+\usepackage{chngcntr}
+\counterwithin{table}{section}   % Tabela 1.1, 2.1 ... (numeração por questão)
+\counterwithin{figure}{section}  % Figura 1.1, 2.1 ...
+
+% ---- Espaçamento entre texto e tabelas/figuras -------------------------------
+\setlength{\intextsep}{-3pt}
+
+\newcommand{\TABDIR}{../tabelas}
+\graphicspath{{../figuras/}}
+
+% ---- Títulos de seção em negrito e caixa-alta, recuados (ABNT) --------------
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\bfseries}{QUESTÃO \thesection\ --}{0.4em}{\MakeUppercase}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{0.4em}{\MakeUppercase}
+\titlespacing*{\section}{\parindent}{0pt}{6pt}
+\titlespacing*{\subsection}{\parindent}{12pt}{0pt}
+% Títulos sem número (REFERÊNCIAS): centralizados, sem recuo
+\titleformat{name=\section,numberless}{\normalfont\bfseries\filcenter}{}{0pt}{\MakeUppercase}
+\titlespacing*{name=\section,numberless}{0pt}{0pt}{12pt}
+\newcommand{\questao}[1]{\clearpage\section{#1}}
+
+\usepackage[hidelinks]{hyperref}
+
+% ---- Citações e referências no padrão ABNT (abnTeX2) ------------------------
+\usepackage[alf,abnt-emphasize=bf]{abntex2cite}
+
+% ---- Comandos do relatório --------------------------------------------------
+\newcommand{\tabela}[4][]{%
+  \begin{table}[H]
+    \singlespacing
+    \caption{#2}\label{#3}
+    \centering\small
+    \begingroup
+      \renewenvironment{table}[1][]{}{}%
+      #1%
+      \input{\TABDIR/#4}\par
+    \endgroup
+  \end{table}}
+
+\newcommand{\tabelalarga}{\footnotesize\SetTblrInner[talltblr]{colsep=2pt}}
+\newcommand{\tabelalonga}{\SetTblrInner[talltblr]{rowsep=1pt}}
+
+% O tinytable grava as notas com rótulos vazios ({}, { }, {  }). Em versões
+% do tabularray como a de 2022, { } e {  } viram a mesma chave e a nota do
+% meio some. Aqui cada nota recebe uma chave única (inócuo nas versões novas).
+\ExplSyntaxOn
+\int_new:N \g_relatorio_nota_int
+\cs_set_protected:Npn \__tblr_outer_gput_note:nn #1 #2
+  {
+    \int_gincr:N \g_relatorio_nota_int
+    \tl_set:Nx \l_tmpa_tl { #1 - \int_use:N \g_relatorio_nota_int }
+    \exp_args:NnV \__tblr_prop_gput:nnn { note } \l_tmpa_tl {#2}
+  }
+% \NotaContem{palavra}{se sim}{se não}: testa o texto da nota atual
+\cs_new_protected:Npn \NotaContem #1 #2 #3
+  { \tl_if_in:NnTF \InsertTblrNoteText {#1} {#2} {#3} }
+\ExplSyntaxOff
+
+% Rodapé das tabelas. A nota de fonte gravada pelo R é trocada pela fonte da
+% questão atual (\fonteatual), que já traz as citações das bases.
+\DefTblrTemplate{note}{larga}{%
+  \noindent\makebox[\linewidth][c]{%
+    \parbox[t]{\textwidth}{\raggedright\small
+      \MapTblrNotes{\NotaContem{Fonte}{\fonteatual\par}{}}%
+      \MapTblrNotes{\NotaContem{Nota}{\InsertTblrNoteText\par}{}}%
+      \MapTblrNotes{\NotaContem{Fonte}{}{\NotaContem{Nota}{}{\InsertTblrNoteText\par}}}%
+    }}\par}
+\SetTblrTemplate{note}{larga}
+
+% \figura[corte]{título}{rótulo}{arquivo}{fonte}{nota}
+% [corte] = "esq. base dir. topo" em pt: tira a margem branca que o R deixa em
+% volta do gráfico. {nota} pode ficar vazia.
+\newcommand{\figura}[6][0 0 0 0]{%
+  \begin{figure}[H]
+    \singlespacing
+    \caption{#2}\label{#3}
+    \centering
+    \includegraphics[width=0.85\textwidth,trim=#1,clip]{#4}\par
+    \vspace{4pt}
+    {\raggedright\small #5\par
+     \if\relax\detokenize{#6}\relax\else #6\par\fi}
+  \end{figure}}
+
+% Fontes repetidas nas figuras e tabelas
+\newcommand{\fonteQum}{Fonte: elaborado pelos autores com dados da avaliação do Progresa de \citeonline{schultz2004}, em cópia pública disponível no GitHub \cite{walvekar}.}
+\newcommand{\fonteQdois}{Fonte: elaborado pelos autores com dados da RAIS 2019 \cite{bdrais}.}
+\newcommand{\fonteQtres}{Fonte: elaborado pelos autores com dados da PNAD Contínua 2019, 1ª visita \cite{bdpnad}.}
+\newcommand{\fonteQquatro}{Fonte: elaborado pelos autores com dados do SIA-SUS \cite{datasussia}, da população municipal do IBGE \cite{bdpop} e da série histórica do Programa Mais Médicos \cite{pmm}.}
+% Fonte usada no rodapé das tabelas; é trocada no início de cada questão
+\newcommand{\fonteatual}{}
+
+\begin{document}
+
+% =============================================================================
+% CAPA
+% =============================================================================
+\begin{titlepage}
+  \centering\singlespacing
+  \textbf{UNIVERSIDADE FEDERAL DO RIO DE JANEIRO}\\
+  \textbf{CENTRO DE CIÊNCIAS JURÍDICAS E ECONÔMICAS}\\
+  \textbf{INSTITUTO DE ECONOMIA}
+
+  \vspace{1.5cm}
+  Microeconometria (Graduação)\\
+  Professores: Vitor Pereira e Romero Rocha
+
+  \vspace{1.5cm}
+  Eduardo Giacomolli\\
+  Henrique Tanabe Japiassú
+
+  \vspace{3cm}
+  \textbf{TRABALHO FINAL: QUESTÕES 1 A 4}
+
+  \vfill
+  Rio de Janeiro, dezembro de 2026
+\end{titlepage}
+
+% =============================================================================
+% QUESTÃO 1
+% =============================================================================
+\questao{RCT na prática (Progresa)}
+\renewcommand{\fonteatual}{\fonteQum}
+
+\subsection{Resultados potenciais}
+
+No desenho analisado por \citeonline{schultz2004}, a unidade sorteada é a localidade onde a criança mora, e não a própria criança. Define-se $Z_i \in \{0,1\}$ como o indicador de que a localidade da criança $i$ foi sorteada para o programa (1 se sorteada, 0 caso contrário), $D_i \in \{0,1\}$ como o indicador de que sua família de fato recebeu a transferência, e $Y_i(1)$ e $Y_i(0)$ como os resultados potenciais dessa criança em 1998 (1 se matriculada, 0 caso contrário) com e sem o recebimento, respectivamente, de modo que o resultado observado é $Y_i = D_i Y_i(1) + (1 - D_i) Y_i(0)$. Como o enunciado trabalha apenas com a designação, o estimando é o ITT (\textit{intention to treat}), que compara as crianças pelo sorteio e é definido como $\text{ITT} = E[Y_i \mid Z_i = 1] - E[Y_i \mid Z_i = 0]$. A aleatorização garante que $Z_i$ é independente dos resultados potenciais e da adesão potencial, $\{Y_i(1), Y_i(0), D_i(1), D_i(0)\} \perp Z_i$, em que $D_i(1)$ e $D_i(0)$ indicam se a família receberia a transferência caso a localidade fosse sorteada e caso não fosse, de modo que a comparação por $Z_i$ não tem viés de seleção. Além disso, supondo que o sorteio só afeta a matrícula por meio do recebimento, o ITT mede o efeito causal de obter o direito à transferência, $\text{ITT} = E[Y_i(D_i(1)) - Y_i(D_i(0))]$. Por isso, o ITT só coincide com o efeito médio do tratamento, $E[Y_i(1) - Y_i(0)]$, se todas as famílias sorteadas receberem o benefício e nenhuma do controle o receber. Como, pelo desenho, as localidades de controle só foram incorporadas ao programa depois do período analisado, a não adesão só pode ocorrer no tratamento, e então vale ITT = ATT $\times$ taxa de adesão, de modo que, se parte das famílias sorteadas não recebeu a transferência, o ITT fica abaixo do ATT (ou seja, o efeito fica diluído). Tal identificação depende também da SUTVA, que exige que a matrícula de uma criança dependa apenas do tratamento da sua própria localidade. Um exemplo concreto de violação são as escolas compartilhadas entre localidades vizinhas: se o programa aumentou a matrícula nas localidades tratadas, as turmas dessas escolas ficaram mais cheias, e as crianças das localidades de controle que as frequentam passam a ter mais dificuldade para conseguir vaga. Desse modo, a matrícula de uma criança do controle passa a depender da designação de outra localidade, o que reduz $Y_i(0)$ e faz a comparação superestimar o efeito do programa.
+
+\subsection{Balanceamento}
+
+A Tabela~\ref{tab:q1-balanco} indica que a aleatorização produziu grupos comparáveis antes do programa, mas há uma exceção que merece atenção: a composição por sexo de cada grupo. Para idade, condição indígena, tamanho da família e escolaridade do chefe, as médias de controle e tratamento são muito próximas e todos os p-valores ficam acima de 0,5. A proporção de meninas, por sua vez, é 1,4 p.p. menor no tratamento, e a diferença entre as médias é significativa a 5\% (p = 0,022). Tal resultado, entretanto, não indica diretamente uma falha do sorteio, pois a diferença é pequena em magnitude e, com cinco testes ao nível de 5\%, a chance de ao menos uma rejeição por puro acaso já seria de cerca de 23\% se os testes fossem independentes ($1 - 0{,}95^5$). Adicionalmente, o teste conjunto, realizado através da regressão de \texttt{progresa} sobre as cinco características, com erros clusterizados na localidade, gera F = 1,417 e p = 0,214, de modo que não se rejeita a hipótese de que, em conjunto, elas não preveem a designação ao tratamento. Assim, entende-se que houve balanceamento das covariáveis pré-tratamento no sorteio. (PS: a pequena diferença na composição por sexo deixa de importar quando \textit{menina} entra como controle no item seguinte.)
+
+\tabela{Médias de cinco características pré-programa no controle e no tratamento (Progresa, 1997)}
+       {tab:q1-balanco}{q1_balanco.tex}
+
+\subsection{ITT}
+
+A Tabela~\ref{tab:q1-itt} apresenta os resultados da estimação por MQO do efeito do Progresa sobre $Y_i$ por meio de dois modelos, um sem variáveis de controle e outro com elas. Os resultados indicam que o Progresa aumentou em cerca de 3,6 p.p. (especificação com controles) a 3,9 p.p. (sem controles) a probabilidade de uma criança elegível estar matriculada em 1998, efeito significativo a 0,1\% nas duas especificações. Sem controles, $\hat{\tau} = 0{,}0388$ (erro-padrão de 0,0104), ou seja, crianças de localidades sorteadas tinham probabilidade de matrícula 3,9 p.p. maior que as de localidades de controle; com idade, sexo e tamanho da família, $\hat{\tau} = 0{,}0360$ (erro-padrão de 0,0104), ou 3,6 p.p. A estabilidade de $\hat{\tau}$ entre as colunas é o esperado num experimento aleatorizado balanceado, já que os controles não são necessários para identificar o efeito. Além disso, os controles praticamente não trouxeram ganho de precisão (o erro-padrão não muda) e, no que se refere aos impactos das covariáveis, cada ano a mais de idade está correlacionado a uma queda de 6,6 p.p. na probabilidade de matrícula, ser menina, a uma redução de 3,1 p.p., e o tamanho da família não tem efeito significativo. (PS: as 10 observações a menos na segunda coluna são crianças sem informação em alguma dessas covariáveis).
+
+\tabela{ITT do Progresa sobre a matrícula escolar em 1998, sem e com controles (MQO)}
+       {tab:q1-itt}{q1_itt.tex}
+
+\subsection{Heterogeneidade e testes múltiplos}
+
+Ao dividir a amostra em seis subgrupos (meninos e meninas, cruzados com 6 a 11, 12 a 14 e 15 a 17 anos) e reestimar o ITT, foi observado que o efeito do Progresa se concentra entre as crianças de 12 a 14 anos e é praticamente nulo entre os 6 e os 11. A Figura~\ref{fig:q1-het} e a Tabela~\ref{tab:q1-mht} mostram ITTs de 8,0 p.p. para meninas e de 7,4 p.p. para meninos de 12 a 14 anos, ambos com p-valor abaixo de 0,001, contra 0,4 p.p. e 0,8 p.p. na faixa de 6 a 11 anos, cujos intervalos de confiança cruzam o zero. Tal padrão é coerente com \citeonline{schultz2004}, pois no ensino primário a matrícula já era alta antes do programa, e a evasão se dava sobretudo na passagem para o secundário. Ao testar seis hipóteses de uma vez, porém, a chance de encontrar algum efeito significativo por acaso cresce, e daí se faz necessária a correção dos p-valores. Sem correção, três efeitos são significativos a 5\% (meninas e meninos de 12 a 14 anos e meninas de 15 a 17, estas com p = 0,033), enquanto, com a correção de \citeonline{bonferroni1936} e com o procedimento sequencial de \citeonline{holm1979}, que controlam a probabilidade de ao menos um falso positivo (FWER), restam dois, os dois grupos de 12 a 14 anos. O mesmo ocorre com o critério de \citeonline{benjamini1995}, que controla a proporção esperada de falsos positivos entre as rejeições (FDR) e por isso é menos conservador, mas ainda deixa as meninas de 15 a 17 anos logo acima do corte (p = 0,065). Assim, entende-se que o resultado que sobrevive à multiplicidade de testes é o efeito sobre as crianças de 12 a 14 anos de ambos os sexos.
+
+\figura[0 13 0 2]{ITT do Progresa sobre a matrícula escolar em 1998, por sexo e faixa de idade}
+       {fig:q1-het}{q1_heterogeneidade.pdf}
+       {\fonteQum}
+       {Nota: ITT estimado por MQO sem controles em cada um dos seis subgrupos; as barras são intervalos de confiança de 95\% com erros clusterizados na localidade. A linha tracejada marca o zero.}
+\tabela{ITT por subgrupo e p-valores corrigidos para testes múltiplos}
+       {tab:q1-mht}{q1_mht.tex}
+
+\subsection{Poder}
+
+Analisando o poder do experimento, cabe destacar que, se o objetivo fosse detectar metade do efeito estimado, seriam necessárias mais localidades do que as 506 do Progresa, e que esse número é muito sensível à correlação intraclasse (ICC), a qual mede a proporção da variância total do resultado que é explicada pelas diferenças entre os \textit{clusters}. Analisando o $\hat{\tau}$ com controles, o efeito mínimo detectável (MDE) é de 1,8 p.p., de modo que, com $\alpha = 0{,}05$ e poder de 0,80, seriam necessárias 6.786 crianças por braço caso as observações fossem independentes (Tabela~\ref{tab:q1-poder}). Com 50 crianças por localidade, o efeito de desenho, $DE = 1 + (m-1)\text{ICC}$, vale 3,45 para ICC de 0,05, 5,90 para 0,1 e 8,35 para ICC de 0,15, de modo que o total necessário sobe de 937 para 1.602 e 2.267 localidades. O número cresce tanto com a ICC porque crianças da mesma localidade compartilham escola, renda e mercado de trabalho, de modo que cada criança a mais de uma mesma localidade traz pouca informação nova e a amostra efetiva cai para $N/DE$. Ou seja, a amostra do Progresa não teria poder para detectar um efeito com a metade do tamanho do que foi encontrado.
+
+\tabela{Localidades necessárias para detectar metade do ITT, por correlação intraclasse (ICC)}
+       {tab:q1-poder}{q1_poder.tex}
+
+\subsection{Uso de IA}
+
+Os autores declaram a utilização da ferramenta Claude Opus 5.5 da Anthropic com a finalidade de revisão gramatical, auxílio com sintaxe de código e pesquisa/limpeza da base de dados, a qual estava indisponível no site indicado (explicação em README.md). 
+
+% =============================================================================
+% QUESTÃO 2
+% =============================================================================
+\questao{Variável binária e duração (RAIS)}
+\renewcommand{\fonteatual}{\fonteQdois}
+
+\subsection{LPM, logit e probit}
+
+Parágrafo
+
+\tabela{Efeitos marginais médios sobre a probabilidade de o vínculo durar mais de 12 meses}
+       {tab:q2-ame}{q2_ame.tex}
+
+
+\subsection{Kaplan-Meier}
+
+Parágrafo
+
+\figura[0 13 0 2]{Curvas de Kaplan-Meier do vínculo por sexo (RAIS 2019, município do Rio de Janeiro)}
+       {fig:q2-km}{q2_km.pdf}
+       {\fonteQdois}
+       {}
+
+\subsection{Cox}
+
+Parágrafo
+
+\tabela{Razões de risco (\textit{hazard ratios}) do desligamento no modelo de Cox}
+       {tab:q2-cox}{q2_cox.tex}
+
+\subsection{Uso de IA}
+
+Parágrafo
+
+% =============================================================================
+% QUESTÃO 3
+% =============================================================================
+
+\questao{\textit{Matching}, IPW e DML (Bolsa Família)}
+\renewcommand{\fonteatual}{\fonteQtres}
+
+\subsection{\textit{Propensity score} e \textit{overlap}}
+
+Parágrafo
+
+\figura[0 9 0 2]{Densidade do \textit{propensity score} estimado, por recebimento do Bolsa Família no domicílio (PNAD Contínua 2019, crianças de 7 a 15 anos)}
+       {fig:q3-overlap}{q3_overlap.pdf}
+       {\fonteQtres}
+       {Nota: as linhas tracejadas marcam o intervalo [0,05; 0,95] usado no corte da amostra.}
+
+\subsection{\textit{Matching}}
+
+Parágrafo
+
+% Figura escrita à mão (fora do \figura): os rótulos longos das covariáveis
+% empurravam o painel para a direita. O corte negativo à direita (-160)
+% acrescenta espaço em branco desse lado e centraliza o painel; a largura
+% \textwidth compensa a redução. Valor para o PDF salvo com width = 7 (pol.);
+% com outra largura, use cerca de 0,32 x largura x 72.
+\begin{figure}[H]
+  \singlespacing
+  \caption{Balanceamento das covariáveis antes e depois do \textit{matching} (diferença de médias padronizada, em valor absoluto)}\label{fig:q3-love}
+  \centering
+  \includegraphics[width=\textwidth,trim=0 11 -160 9,clip]{q3_loveplot.pdf}\par
+  \vspace{4pt}
+  {\raggedright\small \fonteQtres\par
+   Nota: círculos = amostra com corte antes do \textit{matching}; triângulos = amostra pareada. A linha tracejada marca 0,1.\par}
+\end{figure}
+
+\subsection{IPW}
+
+Parágrafo
+
+\subsection{Double machine learning}
+
+Parágrafo
+
+\subsection{Comparação}
+
+Parágrafo
+
+\tabela[\tabelalarga]{Efeito estimado do Bolsa Família sobre a frequência escolar por cinco estimadores}
+       {tab:q3-comparacao}{q3_comparacao.tex}
+
+\subsection{Uso de IA}
+
+Parágrafo
+
+% =============================================================================
+% QUESTÃO 4
+% =============================================================================
+\questao{DiD moderno (Mais Médicos)}
+\renewcommand{\fonteatual}{\fonteQquatro}
+
+\subsection{\textit{Event study} TWFE}
+
+Ao construir um modelo de \textit{event study} com efeitos fixos de município e ano e erros clusterizados no município, observam-se tendências pré-tratamento que parecem paralelas nos anos próximos à adesão, mas não no início do painel. A Figura~\ref{fig:q4-twfe} e a Tabela~\ref{tab:q4-twfe} mostram que, nos anos relativos $-4$ a $-2$, os coeficientes ficam entre $-132$ e 665 atendimentos por mil habitantes, nenhum significativo (p-valores entre 0,32 e 0,79), de modo que, nos três anos anteriores à referência, os municípios que aderiram não se distinguem significativamente dos que nunca aderiram. O ano relativo $-5$, entretanto, tem coeficiente de 2.478 e é significativo a 5\%. Cabe a ressalva de que tal coeficiente é estimado por uma única coorte, a dos municípios que aderiram em 2015, o que o torna mais impreciso e pouco representativo das demais coortes. Ainda assim, a sequência decrescente dos anos relativos $-5$ a $-2$ é compatível com a explicação de que os municípios que aderiram vinham perdendo atendimentos em relação aos controles antes da adesão, o que é coerente com a adesão ter sido maior onde faltavam médicos. Portanto, entende-se que as tendências paralelas são plausíveis na janela próxima à adesão, mas não podem ser aceitas sem ressalvas para o painel inteiro, pois há um coeficiente significativo no ano relativo $-5$. Paralelamente, olhando o efeito após a adesão, os coeficientes oscilam entre $-244$ e 1.035, sem padrão identificado e sem nenhum efeito significativo a 10\%, ou seja, o TWFE não encontra efeito do Mais Médicos sobre os atendimentos da atenção básica registrados no SIA.
+
+\figura[0 4 0 10]{\textit{Event study} por TWFE dos atendimentos na atenção básica por mil habitantes}
+       {fig:q4-twfe}{q4_es_twfe.pdf}
+       {\fonteQquatro}
+       {Nota: coeficientes com intervalos de confiança de 95\% e erros clusterizados no município; efeitos fixos de município e de ano; referência: ano relativo $-1$.}
+
+\begin{table}[H]
+  \singlespacing
+  \caption{Coeficientes do \textit{event study} por TWFE}\label{tab:q4-twfe}
+  \centering\footnotesize
+  \begin{talltblr}[
+    entry=none, label=none,
+    note{a}={Fonte: elaborado pelos autores com dados do SIA-SUS (DATASUS/TabNet), da população municipal do IBGE (Base dos Dados) e da série histórica do Programa Mais Médicos (Ministério da Saúde).},
+    note{b}={Nota: \textit{event study} por TWFE dos atendimentos na atenção básica por mil habitantes, com efeitos fixos de município e de ano e 48.105 observações município-ano; referência: ano anterior à adesão (ano relativo $-1$), que por isso não aparece na tabela. Erros-padrão clusterizados no município entre parênteses e p-valores entre colchetes; coeficientes e erros-padrão arredondados para a unidade.},
+    note{c}={+ p < 0.1, * p < 0.05, ** p < 0.01, *** p < 0.001},
+  ]{
+    colspec={Q[l]*{10}{Q[c]}},
+    colsep=3pt,
+    hline{1}={solid, black, 0.08em},
+    hline{2}={solid, black, 0.05em},
+    hline{Z}={solid, black, 0.08em},
+  }
+  Ano relativo & $-5$ & $-4$ & $-3$ & $-2$ & 0 & 1 & 2 & 3 & 4 & 5 \\
+  Coeficiente  & 2478* & 606 & 665 & $-132$ & 406 & $-87$ & 927 & $-244$ & 31 & 1035 \\
+  Erro-padrão  & (1117) & (707) & (672) & (486) & (539) & (617) & (703) & (700) & (735) & (809) \\
+  p-valor      & [0.027] & [0.391] & [0.323] & [0.786] & [0.451] & [0.888] & [0.187] & [0.727] & [0.967] & [0.201] \\
+  \end{talltblr}
+\end{table}
+
+\subsection{Callaway e Sant'Anna}
+
+Ao rodar o modelo proposto por \citeonline{callaway2021}, o estimador confirma o quadro do TWFE, ou seja, sem efeito detectável depois da adesão e com o mesmo problema no início do painel, agora mais acentuado. Na Figura~\ref{fig:q4-cs} e na Tabela~\ref{tab:q4-cs}, o ATT no ano relativo $-5$ é de 4.668 atendimentos por mil habitantes (p $<$ 0,001), quase o dobro do TWFE, e o do ano $-4$, de 1.930, é significativo a 10\% (p = 0,068). Depois da adesão, as estimativas ficam entre $-304$ e 1.303, nenhuma significativa, e o ATT médio dos anos 0 a 5 é de 566. Essa comparação importa porque o TWFE pode ser viesado com adesão escalonada, como demonstrado por \citeonline{goodmanbacon2021}: nesse caso, o coeficiente do TWFE é uma média ponderada de todas as comparações 2$\times$2 possíveis entre coortes, inclusive aquelas em que municípios que já aderiram servem de controle para os que aderem depois. Assim, em situações nas quais o efeito varia no tempo (por exemplo, crescendo à medida que os médicos se fixam no município), a evolução do efeito na coorte antiga é subtraída como se fosse tendência comum, de modo que o TWFE fica viesado. Além disso, no \textit{event study} o problema aparece de outra forma, já que, com efeitos heterogêneos entre coortes, o coeficiente de um ano relativo pode carregar efeitos de outros anos relativos \cite{sun2021}. Para contornar esse problema, foi utilizado o estimador de Callaway e Sant'Anna, que estima cada ATT$(g,t)$ separadamente, sempre contra os nunca tratados e tendo o ano $g-1$ como base, e só depois os agrega com pesos não negativos. Porém, neste painel, o viés do TWFE parece pequeno, e os dois estimadores levam à mesma conclusão, de ausência de efeito sobre os atendimentos registrados no SIA, conclusão que continua condicionada à fragilidade das tendências paralelas no início do período.
+
+\figura[0 4 0 10]{\textit{Event study} por Callaway e Sant'Anna dos atendimentos na atenção básica por mil habitantes}
+       {fig:q4-cs}{q4_es_cs.pdf}
+       {\fonteQquatro}
+       {Nota: ATT(g, t) agregado por tempo desde a adesão, com municípios que nunca aderiram como controle; as barras são bandas de confiança simultâneas de 95\% (\textit{bootstrap} do pacote \texttt{did}); referência: ano relativo $-1$.}
+
+\begin{table}[H]
+  \singlespacing
+  \caption{ATT por tempo desde a adesão, estimador de Callaway e Sant'Anna}\label{tab:q4-cs}
+  \centering\footnotesize
+  \begin{talltblr}[
+    entry=none, label=none,
+    note{a}={Fonte: elaborado pelos autores com dados do SIA-SUS (DATASUS/TabNet), da população municipal do IBGE (Base dos Dados) e da série histórica do Programa Mais Médicos (Ministério da Saúde).},
+    note{b}={Nota: ATT$(g,t)$ de Callaway e Sant'Anna agregado por tempo desde a adesão, com municípios que nunca aderiram como controle e 48.105 observações município-ano; referência: ano anterior à adesão (ano relativo $-1$); a última coluna é o ATT médio dos anos relativos 0 a 5. Erros-padrão por \textit{bootstrap}, clusterizados no município, entre parênteses; p-valores ponto a ponto entre colchetes. Coeficientes e erros-padrão arredondados para a unidade.},
+    note{c}={+ p < 0.1, * p < 0.05, ** p < 0.01, *** p < 0.001},
+  ]{
+    colspec={Q[l]*{11}{Q[c]}},
+    colsep=2pt,
+    hline{1}={solid, black, 0.08em},
+    hline{2}={solid, black, 0.05em},
+    hline{Z}={solid, black, 0.08em},
+  }
+  Ano relativo & $-5$ & $-4$ & $-3$ & $-2$ & 0 & 1 & 2 & 3 & 4 & 5 & {Média\\(0 a 5)} \\
+  ATT          & 4668*** & 1930+ & 778 & 257 & 619 & 340 & 1303 & $-304$ & 583 & 857 & 566 \\
+  Erro-padrão  & (1394) & (1057) & (912) & (737) & (742) & (820) & (921) & (987) & (863) & (938) & (611) \\
+  p-valor      & [$<$0.001] & [0.068] & [0.393] & [0.727] & [0.404] & [0.679] & [0.157] & [0.758] & [0.499] & [0.361] & [0.354] \\
+  \end{talltblr}
+\end{table}
+
+\subsection{Uso de IA}
+
+Os autores declaram a utilização da ferramenta Claude Opus 5.5 da Anthropic com a finalidade de revisão gramatical, auxílio com sintaxe de código e pesquisa/limpeza das bases de dados, visto que a base do SIA-SUS (DATASUS/TabNet) não estava completamente disponível no site indicado (explicação em README.md). 
+
+
+% =============================================================================
+% REFERÊNCIAS (ABNT)
+% =============================================================================
+\clearpage
+\bibliography{referencias}
+
+\end{document}

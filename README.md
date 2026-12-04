@@ -51,8 +51,8 @@ Os caminhos saem de `here::here()`, então o código roda em qualquer máquina s
 
 Com as tabelas e figuras prontas:
 
-- knit de `output/relatorio/trabalho_q1_q4.Rmd`, que gera o html das Q1 a Q4;
-- compilação de `output/artigo/main.tex` (pdfLaTeX + BibTeX), que gera o PDF do mini-artigo da Q5.
+- compilação de `output/relatorio/trabalho_q1_q4.tex`, que gera o PDF das Q1 a Q4;
+- compilação de `output/artigo/main.tex`, que gera o PDF do mini-artigo da Q5.
 
 Os dois textos só leem o que já está em `output/tabelas/` e `output/figuras/`; nenhuma estimação roda dentro deles.
 
@@ -63,9 +63,9 @@ code/        scripts numerados na ordem de execução e o _master.R
 input/       dados originais, nunca alterados (fora do git)
 tmp/         bases intermediárias geradas pelos scripts (fora do git)
 output/
-  tabelas/   tabelas em .tex e .md (o .md é lido pelo relatório em html)
-  figuras/   figuras em .pdf e .png (o .png é lido pelo relatório em html)
-  relatorio/ texto das Q1 a Q4 (R Markdown, saída html)
+  tabelas/   tabelas em .tex
+  figuras/   figuras em .pdf
+  relatorio/ texto das Q1 a Q4 (LaTeX)
   artigo/    mini-artigo da Q5 (LaTeX) e a bibliografia
 misc/        registro do uso de IA na Q5
 ```

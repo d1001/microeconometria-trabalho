@@ -3,9 +3,8 @@
 # Objetivo : balanceamento, ITT, heterogeneidade + MHT e calculo de poder.
 # Autores  : Eduardo Giacomolli (responsavel) — revisão: Henrique Tanabe Japiassú
 # Inputs   : input/progresa_sample.csv
-# Outputs  : output/tabelas/q1_balanco.tex e .md, q1_itt.tex e .md,
-#            q1_mht.tex e .md, q1_poder.tex e .md;
-#            output/figuras/q1_heterogeneidade.pdf e .png
+# Outputs  : output/tabelas/q1_balanco.tex, q1_itt.tex, q1_mht.tex, q1_poder.tex;
+#            output/figuras/q1_heterogeneidade.pdf
 # =============================================================================
 
 # ---- 0. Dados ---------------------------------------------------------------
@@ -107,11 +106,9 @@ notas_bal <- c("Nota: médias em 1997 (antes do programa), domicílios elegívei
 
 # datasummary_df() (modelsummary) formata um data frame pronto como tabela.
 # 1a chamada: mostra no Console. 2a: grava o .tex (com notas).
-# 3a: grava o .md para o relatorio html (sem notas; a nota vai no Rmd).
 datasummary_df(tab_bal, notes = notas_bal)
 datasummary_df(tab_bal, notes = notas_bal,
                output = file.path(TABDIR, "q1_balanco.tex"))
-datasummary_df(tab_bal, output = file.path(TABDIR, "q1_balanco.md"))
 
 # ---- 1.3 ITT ---------------------------------------------------------------
 # m1: sem controles. m2: com idade, sexo e tamanho da familia 
@@ -137,14 +134,6 @@ modelsummary(tab_itt, stars = TRUE, gof_map = "nobs", coef_map = rotulos_itt,
 modelsummary(tab_itt, stars = TRUE, gof_map = "nobs", coef_map = rotulos_itt,
              fmt = 4, notes = notas_itt,
              output = file.path(TABDIR, "q1_itt.tex"))
-
-# Versao .md (relatorio html): sem notas e sem legenda de estrelas dentro da
-# tabela; nota, significancia e fonte vao abaixo, como texto, no Rmd.
-# options() devolve as opcoes antigas, que sao restauradas logo depois.
-op_antigas <- options(modelsummary_stars_note = FALSE)
-modelsummary(tab_itt, stars = TRUE, gof_map = "nobs", coef_map = rotulos_itt,
-             fmt = 4, output = file.path(TABDIR, "q1_itt.md"))
-options(op_antigas)
 
 # ---- 1.4 Heterogeneidade e testes multiplos --------------------------------
 # Seis subgrupos: sexo (2) x faixa de idade (3)
@@ -192,7 +181,6 @@ g_het <- ggplot(het, aes(x = estimate, y = faixa, colour = sexo, shape = sexo)) 
 g_het
 
 ggsave(file.path(FIGDIR, "q1_heterogeneidade.pdf"), g_het, width = 7, height = 4.5)
-ggsave(file.path(FIGDIR, "q1_heterogeneidade.png"), g_het, width = 7, height = 4.5, dpi = 300)
 
 # Correcao dos 6 p-valores com p.adjust():
 # Os p-valores ajustados sao comparados direto com 0,05.
@@ -217,7 +205,6 @@ notas_mht <- c("Nota: ITT (MQO sem controles) por subgrupo, com erros clusteriza
 datasummary_df(tab_mht, notes = notas_mht)
 datasummary_df(tab_mht, notes = notas_mht,
                output = file.path(TABDIR, "q1_mht.tex"))
-datasummary_df(tab_mht, output = file.path(TABDIR, "q1_mht.md"))
 
 # ---- 1.5 Poder --------------------------------------------------------------
 # Quantas localidades seriam necessarias para detectar metade do ITT estimado,
@@ -247,4 +234,3 @@ notas_poder <- c(sprintf("Nota: localidades necessárias para detectar metade do
 datasummary_df(tab_poder, notes = notas_poder)
 datasummary_df(tab_poder, notes = notas_poder,
                output = file.path(TABDIR, "q1_poder.tex"))
-datasummary_df(tab_poder, output = file.path(TABDIR, "q1_poder.md"))

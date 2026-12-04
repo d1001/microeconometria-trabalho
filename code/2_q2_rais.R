@@ -4,8 +4,8 @@
 #            Questao DESCRITIVA: coeficientes = associacoes, nao efeitos causais.
 # Autores  : Henrique Tanabe Japiassú (responsavel) — revisao: Eduardo Giacomolli
 # Inputs   : BigQuery br_me_rais.microdados_vinculos (via basedosdados)
-# Outputs  : tmp/q2_rais.rds; output/tabelas/q2_ame.tex e .md, q2_cox.tex e .md;
-#            output/figuras/q2_km.pdf e .png
+# Outputs  : tmp/q2_rais.rds; output/tabelas/q2_ame.tex, q2_cox.tex;
+#            output/figuras/q2_km.pdf
 # =============================================================================
 
 # ---- 0. Extracao (roda uma vez; depois le o .rds) ---------------------------
@@ -83,13 +83,6 @@ modelsummary(tab_ame, stars = TRUE, gof_map = "nobs",
 modelsummary(tab_ame, stars = TRUE, gof_map = "nobs",
              coef_map = rotulos_q2, fmt = 4, notes = notas_ame, 
              output = file.path(TABDIR, "q2_ame.tex"))
-# Versao .md (relatorio html): sem notas e sem legenda de estrelas dentro da
-# tabela; nota, significancia e fonte vao abaixo, como texto, no Rmd
-op_antigas <- options(modelsummary_stars_note = FALSE)
-modelsummary(tab_ame, stars = TRUE, gof_map = "nobs",
-             coef_map = rotulos_q2, fmt = 4,
-             output = file.path(TABDIR, "q2_ame.md"))
-options(op_antigas)
 
 # Predicoes do LPM fora de [0, 1]
 fora_01 <- sum(fitted(lpm) < 0 | fitted(lpm) > 1)
@@ -113,7 +106,6 @@ g_km <- ggplot(km_tab, aes(x = time, y = estimate,
   theme(legend.position = "bottom")
 g_km
 ggsave(file.path(FIGDIR, "q2_km.pdf"), g_km, width = 7, height = 4.5)
-ggsave(file.path(FIGDIR, "q2_km.png"), g_km, width = 7, height = 4.5, dpi = 300)
 
 # Teste log-rank: H0 = curvas iguais para homens e mulheres
 logrank <- survdiff(Surv(meses, desligado) ~ mulher, data = base)
@@ -133,8 +125,4 @@ modelsummary(tab_cox, exponentiate = TRUE, statistic = "conf.int",
 modelsummary(tab_cox, exponentiate = TRUE, statistic = "conf.int",
              stars = TRUE, gof_map = "nobs", coef_map = rotulos_q2, fmt = 4, notes = notas_cox, 
              output = file.path(TABDIR, "q2_cox.tex"))
-op_antigas <- options(modelsummary_stars_note = FALSE)
-modelsummary(tab_cox, exponentiate = TRUE, statistic = "conf.int",
-             stars = TRUE, gof_map = "nobs", coef_map = rotulos_q2, fmt = 4,
-             output = file.path(TABDIR, "q2_cox.md"))
-options(op_antigas)
+

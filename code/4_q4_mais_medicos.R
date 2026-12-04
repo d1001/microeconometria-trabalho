@@ -6,8 +6,8 @@
 #            input/ppf_mais_medicos_serie_historica.csv (Ministerio da Saude);
 #            BigQuery br_ibge_populacao.municipio (via basedosdados)
 # Outputs  : tmp/q4_pop.rds, tmp/q4_painel.rds;
-#            output/figuras/q4_es_twfe.pdf e .png, q4_es_cs.pdf e .png;
-#            output/tabelas/q4_twfe.tex e .md, q4_cs.tex e .md
+#            output/figuras/q4_es_twfe.pdf, q4_es_cs.pdf;
+#            output/tabelas/q4_twfe.tex, q4_cs.tex
 # =============================================================================
 
 set.seed(20261203)
@@ -218,10 +218,6 @@ fig_twfe()
 pdf(file.path(FIGDIR, "q4_es_twfe.pdf"), width = 7, height = 4.5)
 fig_twfe()
 dev.off()
-png(file.path(FIGDIR, "q4_es_twfe.png"), width = 7, height = 4.5,
-    units = "in", res = 300)
-fig_twfe()
-dev.off()
 
 # Tabela do event study TWFE: coeficiente, erro-padrao e p-valor.
 # Os nomes dos coeficientes vem como "ano_rel::-5". O coef_map troca cada nome
@@ -242,15 +238,6 @@ tt_twfe <- modelsummary(tab_twfe, statistic = c("({std.error})", "[{p.value}]"),
 colnames(tt_twfe)[1] <- "Ano relativo"
 tt_twfe
 save_tt(tt_twfe, file.path(TABDIR, "q4_twfe.tex"), overwrite = TRUE)
-
-# Versao .md: sem notas e sem legenda de estrelas (vao no Rmd, abaixo da tabela)
-op_antigas <- options(modelsummary_stars_note = FALSE)
-tt_twfe_md <- modelsummary(tab_twfe, statistic = c("({std.error})", "[{p.value}]"),
-                           stars = TRUE, gof_map = "nobs", coef_map = rotulos_twfe,
-                           fmt = 3, output = "tinytable")
-options(op_antigas)
-colnames(tt_twfe_md)[1] <- "Ano relativo"
-save_tt(tt_twfe_md, file.path(TABDIR, "q4_twfe.md"), overwrite = TRUE)
 
 # ---- 4.2 Callaway e Sant'Anna -----------------------------------------------
 # att_gt() estima um ATT(g, t) para cada par coorte x ano: compara a variacao
@@ -290,10 +277,6 @@ fig_cs()
 pdf(file.path(FIGDIR, "q4_es_cs.pdf"), width = 7, height = 4.5)
 fig_cs()
 dev.off()
-png(file.path(FIGDIR, "q4_es_cs.png"), width = 7, height = 4.5,
-    units = "in", res = 300)
-fig_cs()
-dev.off()
 
 # Tabela do Callaway-Sant'Anna. O objeto do aggte nao e um modelo que o
 # modelsummary reconheca, entao os numeros vao num "modelsummary_list":
@@ -325,10 +308,3 @@ colnames(tt_cs)[1] <- "Ano relativo"
 tt_cs
 save_tt(tt_cs, file.path(TABDIR, "q4_cs.tex"), overwrite = TRUE)
 
-op_antigas <- options(modelsummary_stars_note = FALSE)
-tt_cs_md <- modelsummary(tab_cs, statistic = c("({std.error})", "[{p.value}]"),
-                         stars = TRUE, gof_map = "nobs", fmt = 3,
-                         output = "tinytable")
-options(op_antigas)
-colnames(tt_cs_md)[1] <- "Ano relativo"
-save_tt(tt_cs_md, file.path(TABDIR, "q4_cs.md"), overwrite = TRUE)
