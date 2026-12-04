@@ -1,4 +1,4 @@
-# REFLEXAO.md — Onde a IA errou e o que corrigimos (meia página)
+# REFLEXAO.md — Onde a IA errou e o que corrigimos 
 
 > Escrever no fim, a partir de `MEMORY.md` e `quality_reports/`. Pontos a cobrir:
 > 1. Erros concretos da IA (código, identificação, interpretação, referências) e como foram detectados.

@@ -1,7 +1,5 @@
 # Research Brief: [Título do mini-artigo, Questão 5]
 
-> Modelo em branco. Preencham quando o tema da Q5 estiver definido. O agente de IA lê este arquivo no início de toda sessão: quanto mais completo, menos ele inventa.
-
 ## Pergunta de pesquisa
 [2–3 frases.]
 

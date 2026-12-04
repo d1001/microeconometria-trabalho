@@ -1,6 +1,5 @@
-# prompts.md — Registro de prompts da Questão 5 (OBRIGATÓRIO)
+# prompts.md — Registro de prompts da Questão 5 
 
-Registrem **todos** os prompts enviados à IA na Q5, em ordem cronológica, sem editar o que foi enviado.
 Formato de cada entrada:
 
 ```
@@ -13,4 +12,3 @@ Formato de cada entrada:
 
 ---
 
-<!-- primeira entrada abaixo -->
