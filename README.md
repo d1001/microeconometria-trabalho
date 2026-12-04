@@ -79,4 +79,4 @@ haven, modelsummary, fixest, car, pwr, marginaleffects, survival, MatchIt, cobal
 
 ## Uso de IA
 
-Nas Q1 a Q4 usamos IA só para dúvidas de sintaxe e mensagens de erro, como permite o enunciado; o uso está declarado numa linha ao fim de cada questão. Na Q5 o uso está documentado em `misc/`.
+Nas Q1 a Q4 usamos IA para dúvidas de sintaxe e mensagens de erro, como permite o enunciado, e outros usos indicados em cada questão; o uso está declarado numa linha ao fim de cada questão. Na Q5 o uso está documentado em `misc/`.
