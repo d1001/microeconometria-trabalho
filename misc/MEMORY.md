@@ -37,4 +37,4 @@ Uma linha por decisão: data, autor e o que foi decidido e por quê. Atualizar a
 - [LEARN] (Henrique) Q3, código completo (itens 1 a 5) com Figuras 3.1 e 3.2 e Tabela 3.1 no relatório. Rodando o script do zero num clone limpo (com o `.rds`), as tabelas e figuras saem idênticas às do repositório, em menos de 1 minuto. Falta o texto de cada item e a linha de uso de IA.
 
 ## 2026-12-03
-- [LEARN] (Eduardo) Relatório das Q1 a Q4 e mini-artigo da Q5 em LaTeX (pdfLaTeX), não mais em Rmd/html. O relatório é `output/relatorio/trabalho_q1_q4.tex`, no padrão ABNT do nosso trabalho de Crescimento (TCE), e o mini-artigo continua em `output/artigo/main.tex`. Os dois só leem as tabelas `.tex` e as figuras `.pdf`; o `trabalho_q1_q4.Rmd` e as versões `.md` e `.png` foram apagados e saíram dos scripts 1 a 4.
+- [LEARN] (Eduardo) Relatório das Q1 a Q4 e mini-artigo da Q5 em LaTeX (pdfLaTeX), não mais em Rmd/html. O relatório é `output/relatorio/trabalho_q1_q4.tex` e o mini-artigo continua em `output/artigo/main.tex`. Os dois só leem as tabelas `.tex` e as figuras `.pdf`; o `trabalho_q1_q4.Rmd` e as versões `.md` e `.png` foram apagados e saíram dos scripts 1 a 4.
