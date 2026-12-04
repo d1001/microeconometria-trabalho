@@ -25,3 +25,20 @@ Ao final dessa sessão atualize o MEMORY.md (decisões sobre o research brief) e
 Analisamos as sugestões do Claude e trabalhamos em cima disso para montar o RESEARCH_BRIEF.md, que é explica todoo experimento que será feito.
 
 ---
+
+## 2026-12-04 16:14 — [Eduardo] — [Claude Opus 5.5] — [etapa: revisão]
+**Prompt:**
+
+@"/home/guest/Área de trabalho/FACULDADE/Econometria & Estatística/03_Microeconometria_Inferencia_Causal/06_Trabalho/main.pdf" @"/home/guest/Área de trabalho/FACULDADE/Econometria & Estatística/03_Microeconometria_Inferencia_Causal/06_Trabalho/Trabalho_Microeconometria_2026_2.pdf"
+Estamos trabalhando na Q5: 
+O research brief e rode / brutal - reviewer
+APENAS ele . 
+Sem elogios ; classifique cada
+falha como FATAL , MAJOR ou MINOR .
+
+Salve ao final em quality reports (como o trabalho e o main indicam)
+
+**O que fizemos com a resposta:**
+Buscamos corrigir os principais erros (explicado em REFLEXAO.md)
+
+---

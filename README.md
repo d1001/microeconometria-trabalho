@@ -12,7 +12,7 @@ Professores: Vitor Pereira e Romero Rocha
 | Q2 | RAIS Vínculos 2019, município do Rio de Janeiro, amostra aleatória de 20 mil vínculos com até 36 meses de emprego. O sorteio é reprodutível: a consulta ordena os vínculos pelo `FARM_FINGERPRINT` das colunas com a semente 20261203, então devolve sempre a mesma amostra, salva em `tmp/q2_rais.rds` | basedosdados.org, tabela `br_me_rais.microdados_vinculos` |
 | Q3 | PNAD Contínua 2019, visita anual (crianças de 7 a 15 anos) | basedosdados.org |
 | Q4 | SIA-SUS 2010 a 2018: atendimentos de atenção básica (quantidade aprovada) por município e ano; população municipal do IBGE; série histórica do Programa Mais Médicos (médicos ativos por município) | SIA: [TabNet do DATASUS](https://datasus.saude.gov.br/acesso-a-informacao/producao-ambulatorial-sia-sus/) (ver nota abaixo). População: basedosdados.org, tabela `br_ibge_populacao.municipio`. Mais Médicos: [Portal de Dados Abertos do SUS](https://dadosabertos.saude.gov.br/dataset/programa-mais-medicos-pmm), arquivo `ppf_mais_medicos_serie_historica.csv` (salvo em `input/`) |
-| Q5 | [completar] | [completar] |
+| Q5 | Comex Stat (MDIC): importações e exportações por NCM de 8 dígitos e ano, 2007 a 2016, caps. 29 e 30; correspondência entre as versões da NCM (2007 e 2012) | Comex Stat: basedosdados.org, conjunto `br_me_comex_stat`. Correspondência: [Rastreador NCM](https://rastreadorncm.mdic.gov.br/) da SE-Camex (ver nota abaixo) |
 
 As Q1 e Q4 leem arquivos de `input/`. Nas Q2 a Q4 os scripts baixam dados pelo BigQuery e guardam as bases em `tmp/`. Para isso é preciso um projeto no Google Cloud com o BigQuery ativo e o id dele definido na sessão do R antes de rodar (não vai para o git):
 
@@ -36,6 +36,10 @@ O portal de dados do Prospera, indicado no enunciado (Portal de Prospera, `evalu
 - O ano do SIA é o ano de processamento (os "Períodos" do TabNet).
 - O TabNet não lista o município que teve zero atendimento no ano. Esses casos (644 municípios em pelo menos um ano, a maioria em 2018) entram com zero atendimento.
 - Painel balanceado: só ficam os municípios com os nove anos. Saem os cinco municípios criados em 2013, que não têm população de 2010 a 2012.
+
+### Nota sobre as bases da Q5
+
+**Rastreador NCM.** O arquivo não tem link fixo: o download sai da sessão do site. Para reproduzir, abrir o [Rastreador NCM](https://rastreadorncm.mdic.gov.br/), ir à aba "Download Completo", clicar em "NCM" e salvar o `ncm_completa.xlsx` em `input/`. A tabela liga cada código às versões da NCM de 1996 a 2022; usamos as colunas de 2007 e 2012 para tirar do painel os códigos que mudaram de conteúdo na adaptação ao SH2012.
 
 ## Ordem de execução
 
@@ -75,7 +79,9 @@ Na raiz também ficam `CLAUDE.md` e `RESEARCH_BRIEF.md`, que fazem parte do flux
 
 ## Pacotes
 
-haven, modelsummary, fixest, car, pwr, marginaleffects, survival, MatchIt, cobalt, DoubleML, mlr3, mlr3learners, ranger, did, basedosdados, tinytable, here e tidyverse (carregado por último). O `pacman` instala o que faltar.
+haven, modelsummary, fixest, car, pwr, marginaleffects, survival, MatchIt, cobalt, DoubleML, mlr3, mlr3learners, ranger, did, basedosdados, tinytable, here, readxl e tidyverse (carregado por último). O `pacman` instala o que faltar.
+
+Na Q5 usamos o `synthdid` (DiD sintético; Arkhangelsky et al., 2021), que não está no CRAN. O `_master.R` instala a versão 0.0.9 do [GitHub](https://github.com/synth-inference/synthdid) com `remotes::install_github`, fixada no commit `70c1ce3` e com `upgrade = "never"`, para não atualizar outros pacotes. A instalação precisa de acesso à internet; o `remotes` é instalado se faltar.
 
 ## Uso de IA
 

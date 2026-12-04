@@ -33,8 +33,6 @@ Só as cinco pastas do enunciado na raiz: `code/` `input/` `tmp/` `output/` `mis
 As saídas do /brutal-reviewer e do "Revisor 2 do inferno" vão para `misc/quality_reports/AAAA-MM-DD_<revisor>_<secao>.md`. Classifique cada falha como FATAL, MAJOR ou MINOR. O revisor só aponta problemas e não edita.
 
 ## Estado atual do projeto (ATUALIZAR a cada sessão)
-- [25/11] Repositório criado; scripts com esqueleto. Nenhum dado baixado.
-- [25/11] Tema da Q5 ainda não definido.
 - [04/12] Q1-Q4 feitas e respostas escritas no relatório.
-- [04/12] Tema da Q5 fechado (Decreto 7.713/2012 × importações por NCM, SDID); `RESEARCH_BRIEF.md` em rascunho. Nenhum dado da Q5 baixado e `5_q5_mini_artigo.R` ainda sem código.
-- [04/12] Pendências do brief: outcome principal (FOB ou kg), "log saldo" com saldo negativo, Grupo 4 nas faixas, tratamento de 2012 (ano parcial), zeros no painel, `synthdid` fora do CRAN e do `_master.R`.
+- [04/12] Brief revisado depois do /brutal-reviewer: SDID com os caps. 29 e 30 juntos (robustez só com o cap. 30), outcome FOB normalizado pela média pré, pré 2007–2011 e pós 2012–2016, filtro da NCM pelo Rastreador NCM. Decisões em `misc/MEMORY.md`.
+- [04/12] Pendências da Q5: baixar o `ncm_completa.xlsx` para `input/`; escrever o `5_q5_mini_artigo.R`; atualizar o preâmbulo dele (inputs e outputs).

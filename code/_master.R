@@ -7,11 +7,18 @@
 
 if (!require("pacman")) install.packages("pacman")
 
+# Q5: synthdid (SDID) nao esta no CRAN; vem do GitHub
+if (!requireNamespace("synthdid", quietly = TRUE)) {
+  if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")
+  remotes::install_github("synth-inference/synthdid@70c1ce3eac58e28c30b67435ca377bb48baa9b8a",
+                          upgrade = "never")
+}
+library(synthdid)
+
 # tidyverse por ultimo, para dplyr vencer os conflitos de nomes
 pacman::p_load(here, haven, modelsummary, fixest, car, pwr, marginaleffects,
                survival, MatchIt, cobalt, DoubleML, mlr3, mlr3learners, ranger,
-               did, basedosdados, tinytable, tidyverse)
-# Pacotes da Q5: acrescentar aqui quando o metodo estiver definido.
+               did, basedosdados, tinytable, readxl, tidyverse)
 
 set.seed(20261203)
 
