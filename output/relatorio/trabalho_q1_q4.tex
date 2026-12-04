@@ -208,9 +208,9 @@ Os autores declaram a utilização da ferramenta Claude Opus 5.5 da Anthropic co
 \questao{Variável binária e duração (RAIS)}
 \renewcommand{\fonteatual}{\fonteQdois}
 
-\subsection{LPM, logit e probit}
+\subsection{LPM, logit e probit}\label{sec:q2-lpm}
 
-Parágrafo
+A probabilidade de o vínculo durar mais de 12 meses em função do log da remuneração média, da escolaridade, da idade, do sexo e do tamanho do estabelecimento foi estimada por LPM, logit e probit; reportamos os AMEs com erros robustos (HC1) na Tabela~\ref{tab:q2-ame}, com 18.593 vínculos na amostra depois da exclusão daqueles com remuneração zero ($\log(0) = -\infty$). Há uma concordância quase perfeita entre os 3 estimadores, de modo que as diferenças somente chegam a aparecer na quarta casa decimal e os erros-padrão são iguais. Isso já era esperado, pois a proporção de vínculos superiores a 12 meses é de 43,2\%, bem longe de 0 e de 1, local em que as 3 funções de ligação virtualmente se equiparam. Ademais, nenhuma das 18.593 predições do LPM fica fora do intervalo de 0 até 1. Mantendo os outros regressores fixos, um aumento de 1 unidade de log da remuneração está associado a 6,9 p.p. a mais na probabilidade do vínculo ultrapassar os 12 meses; e cerca de 4,8 pontos percentuais ao dobrar a remuneração. Cada ano de idade a mais soma 0,32 p.p.; ser mulher soma 2,5 p.p. e cada faixa de tamanho de estabelecimento soma 0,5 p.p. Já a escolaridade, dado o salário, não se mostrou como uma variável estatisticamente significante nem a 10\%. Lembrando que a questão é descritiva, então os resultados são associações e não efeitos de inferência causal. (PS: A remuneração, especialmente, pode ser em parte consequência da duração, haja vista que vínculos mais longos já tiveram seus salários reajustados (possível causalidade reversa).)
 
 \tabela{Efeitos marginais médios sobre a probabilidade de o vínculo durar mais de 12 meses}
        {tab:q2-ame}{q2_ame.tex}
@@ -218,7 +218,7 @@ Parágrafo
 
 \subsection{Kaplan-Meier}
 
-Parágrafo
+Na Figura~\ref{fig:q2-km}, foram plotadas as curvas de Kaplan-Meier \cite{kaplan1958} de sobrevivência do vínculo empregatício para homens e mulheres, de maneira que os vínculos ativos em 31/12/2019, cerca de 63,9\% da amostra, entram como censurados e se mantêm no conjunto de risco até o $t$ observado. Ambas as curvas têm uma queda visível perto de 3 meses, algo que faz sentido empiricamente dado o fim de contrato de experiência. Posteriormente, decrescem de forma praticamente linear até a mediana (25,7 meses para homens e 25,3 para mulheres), com intervalos de confiança quase idênticos. Olhando para os primeiros 20 meses, a curva dos homens fica levemente abaixo da das mulheres, mas o teste log-rank não rejeita a coincidência entre as curvas ($\chi^2 = 1{,}3$, 1 gl, p = 0,25), com 3.769 desligamentos dos homens contra 3.723 esperados, e as mulheres com 2.934 observados versus 2.980 preditos. A duração média restrita a 36 meses, outrossim, é praticamente igual com 0,2 meses a mais para mulheres. Logo, nenhum grupo sai do emprego mais cedo de forma estatisticamente significante nem a 10\%; a vantagem de ser mulher que apareceu no item~\ref{sec:q2-lpm} só aparece quando se condiciona as outras covariáveis. (PS: A queda final até zero em $t = 36$ meses é meramente uma peculiaridade da amostra que inclui apenas vínculos de até 36 meses.)
 
 \figura[0 13 0 2]{Curvas de Kaplan-Meier do vínculo por sexo (RAIS 2019, município do Rio de Janeiro)}
        {fig:q2-km}{q2_km.pdf}
@@ -227,14 +227,14 @@ Parágrafo
 
 \subsection{Cox}
 
-Parágrafo
+O modelo de Cox \cite{cox1972}, $h(t \mid X) = h_0(t)\exp(X'\beta)$, deixa o risco de base livre e supõe que os regressores deslocam proporcionalmente a taxa instantânea de desligamento, de modo que $\exp(\hat{\beta})$ é uma razão de riscos (Tabela~\ref{tab:q2-cox}). A \textit{hazard ratio} da escolaridade é 0,9987, com intervalo de confiança de 95\%, indo de [0,981; 1,017], isto é, cada categoria a mais de instrução estaria associada a um risco 0,13\% menor. Porém, o intervalo contém 1 e com o salário dado (variável mediadora da própria escolaridade), não há associação, assim como no item~\ref{sec:q2-lpm}. A \textit{hazard ratio} das mulheres é 0,92 com IC de [0,877; 0,968], ou seja, a cada instante, entre vínculos ainda ativos, o risco de uma mulher ser desligada é aproximadamente 8\% menor que o de um homem controlando as covariáveis. Tal diferença não surgia no log-rank que compara os grupos sem controles. Os outros regressores ainda reduzem esse risco, tendo em vista que dobrar a remuneração corresponde a um risco cerca de 23\% menor; 10 anos a mais de idade associa-se com 10\% a menos de risco. Rejeita-se a proporcionalidade no conjunto por meio do teste de Schoenfeld \cite{schoenfeld1982} (p $<$ 0,001), com destaque para tamanho do estabelecimento e também para sexo (p = 0,02) e escolaridade (p = 0,047). É importante salientar que essas razões de risco devem ser interpretadas como médias ao longo do tempo, o que vai ao encontro das curvas de Kaplan-Meier por sexo, que se afastam no início e convergem depois de 2 anos. Paralelamente, um MQO da duração em meses não seria apropriado, porque 63,9\% dos vínculos estão censurados. Assim, o tempo observado seria só um limite inferior, e tratá-lo como duração completa subestima justamente as durações dos vínculos mais duradouros, o que tende a achatar as associações em direção a zero. O cenário de descartar os censurados também não resolveria, pelo fato de que restariam só os vínculos que terminaram na janela, os mais curtos.
 
 \tabela{Razões de risco (\textit{hazard ratios}) do desligamento no modelo de Cox}
        {tab:q2-cox}{q2_cox.tex}
 
 \subsection{Uso de IA}
 
-Parágrafo
+Os autores declaram a utilização da ferramenta Claude Opus 5.5 da Anthropic com a finalidade de revisão gramatical, dúvidas de sintaxe e código, propôs trocar \texttt{ORDER BY RAND()} pelo \texttt{FARM\_FINGERPRINT}, para a amostra se reproduzir em qualquer máquina, ajudou na formatação: título, nota e fonte no padrão ABNT e, em 30/11, notas fora da grade das tabelas.
 
 % =============================================================================
 % QUESTÃO 3
