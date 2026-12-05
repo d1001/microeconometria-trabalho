@@ -118,3 +118,15 @@ Etapa 6 — robustez (v). Antes de partir para os modelos, vamos atualizar o bri
 **O que fizemos com a resposta:** O Claude rodou os blocos 0–0e (a base bateu com a do Henrique) e testou duas formas de montar a (v). Renormalizar o y pela média 2007–2010 trazia de volta os valores extremos (4 controles com média zero, y máximo de 131 para 6.187, e com o piso refeito sairia o tratado 29349927). Ficamos com os mesmos NCMs (44 tratados e 1.251 controles) e o mesmo y da principal, só tirando as linhas de 2011 e 2012 (pré 2007–2010, pós 2013–2016); o ônus é que o denominador do y ainda inclui 2011, o que só muda a escala de cada NCM. Entrou o objeto `painel_v` no bloco 0e, e a tabela principal passa a ter as robustezes (i)–(v).
 
 ---
+
+## 2026-12-05 20:21 — [Eduardo] — [Claude Opus 5.5, Claude Code] — [etapa: desenho e código — heterogeneidade e robustez (vi)]
+**Prompt:**
+Etapa 7 — heterogeneidade e novas robustezes. Antes dos modelos, quero mais três testes:
+1. Heterogeneidade: estimar o efeito separado por subamostra de tratados, pelo capítulo (29 × 30) e pelas faixas de margem de preferência do Anexo (8%, 20%, ...).
+2. Estimar sem os tratados e os controles "outros" (códigos residuais).
+3. Calcular a taxa de tratados perdidos pela mudança da NCM e usar isso para estimar um LATE.
+Diga se cada um é viável, com os números de tratados e controles. O que for viável, implemente no RESEARCH_BRIEF.md, no código e na memória. Não comece os modelos.
+
+**O que fizemos com a resposta:** O Claude separou robustez (mesmo estimando, outra amostra) de heterogeneidade (um τ̂ por subgrupo de tratados) e conferiu as faixas no decreto: 8% no G1, 20% no G2 e G3, 25% no G5 e G6, com 2 códigos ambíguos (G1 e G2). Ficaram: cap. 29 × 30 com 22 e 22 tratados; faixas com 4, 29 e 9. Aceitamos que a faixa coincide com o tipo de produto e que as faixas pequenas têm MDE grande, e fixamos os dois cortes no brief antes de estimar. A robustez (vi) usa a descrição da NCM do Comex Stat (começa com "Outros"/"Outras") e fica com 32 tratados e 974 controles. Descartamos o LATE, porque a perda de tratados pela NCM é perda de amostra, não falta de adesão; no lugar, reportamos a cobertura: os 44 tratados respondem por 31,1% do valor importado em 2012 pelos 59 códigos do Anexo.
+
+---
