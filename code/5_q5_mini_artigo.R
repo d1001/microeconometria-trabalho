@@ -97,7 +97,7 @@ sum(corresp$ncm07 != corresp$ncm12)   # mudam so de numero
 sum(tratados %in% corresp$ncm12)      # tratados que ficam
 setdiff(tratados, corresp$ncm12)      # tratados que saem
 
-# ---- 1. Tabela principal (erros robustos ou clusterizados) -----------------
+# ---- 0d. Painel NCM x ano (2007-2016) ---------------------------------------
 
 # Antes de 2012 o Comex usa a NCM 2007: traduz pelo par 1:1. De 2012 em diante
 # ja esta na NCM 2012 (vale ate 2016). Anos sem registro viram zero.
@@ -133,6 +133,8 @@ painel <- painel %>%
 stopifnot(all(count(painel, ncm)$n == 10))      # painel balanceado
 glimpse(painel)
 painel %>% distinct(ncm, tratado, cap) %>% count(tratado, cap)
+
+# ---- 1. Tabela principal (erros robustos ou clusterizados) -----------------
 
 # ---- 2. Teste de falsificacao ----------------------------------------------
 
