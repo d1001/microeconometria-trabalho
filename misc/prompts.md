@@ -41,4 +41,69 @@ Salve ao final em quality reports (como o trabalho e o main indicam)
 **O que fizemos com a resposta:**
 Buscamos corrigir os principais erros (explicado em REFLEXAO.md)
 
+## 2026-12-05 16:20 — [Henrique] — [Claude Opus 5.5, Claude Code] — [etapa: código — extração]
+
+**Prompt:**
+
+Estamos na Q5. Leia CLAUDE.md, RESEARCH_BRIEF.md e misc/MEMORY.md e me diga o que entendeu. Vamos puxar a base de dados e você não edita o repositório.
+Etapa 1 — extração do Comex Stat pela Base dos Dados (BigQuery, mesmo BQ_BILLING_ID):
+1. Descubra as tabelas e colunas de br_me_comex_stat e quanto a consulta vai custar.
+2. Monte o bloco 0 do code/5_q5_mini_artigo.R: importações FOB 2007–2016 e exportações 2007–2011 dos caps. 29 e 30, somadas por NCM-8 × ano no próprio BigQuery, com ordem fixa das linhas e if (!file.exists()) para não consultar de novo; salvar em tmp/*.rds.
+3. Teste antes numa cópia fora do repositório.
+4. Me dê a justificativa (lógica e ônus) de cada escolha e a mensagem de commit.
+
+**O que fizemos com a resposta:** O Claude mapeou o conjunto (a tabela é particionada por ano, então a consulta é pequena) e testou as duas consultas fora do repo. Digitei o bloco 0; a consulta das exportações falhou na primeira execução e passou na segunda (a de importações não rodou de novo por causa do if). Conferimos 14.612 linhas nas importações (1.810 NCMs) e 4.439 nas exportações. Aceitamos agregar por NCM × ano (perde o mês, e 2012 entra inteiro como pós) e deixar a tradução NCM 2007 → 2012 para depois. Commit 2c2fe37.
+
+---
+
+## 2026-12-05 16:46 — [Henrique] — [Claude Opus 5.5, Claude Code] — [etapa: código — tratados]
+
+**Prompt:**
+
+Etapa 2 — lista dos NCMs tratados. Monte o bloco 0b do script com os códigos únicos do Anexo I do Decreto 7.713/2012 (coluna "Código TIPI") que estão nos caps. 29 e 30, no mesmo formato do id_ncm do Comex.
+1. Confira a contagem com a do MEMORY.md (66 códigos únicos; 28 no cap. 29 e 31 no cap. 30).
+2. Ponha travas no código para a lista não perder nem duplicar um código.
+3. Verifique quais tratados não aparecem nas importações antes e depois de 2012.
+4. Me indique alguns códigos para eu conferir com os meus próprios olhos no decreto, explique cada linha do código e me dê a justificativa e a mensagem de commit.
+
+**O que fizemos com a resposta:** O vetor tem 59 códigos (28 + 31), com stopifnot para tamanho, duplicatas e 8 dígitos. Conferi 5 códigos no decreto e notei que amoxicilina e dietilcarbamazina aparecem com dois códigos (medicamento no Grupo 2, fármaco no Grupo 3); os dois já estavam no vetor, mas a tabela de conferência do Claude mostrava só um. Achado: 2933.59.04, 2934.99.10 e 3002.90.90 nunca aparecem no Comex, e 3004.39.26 some a partir de 2012. Os códigos dos caps. 28, 35, 39 e 96 ficaram fora por falta de controle comparável. Commit e319628.
+
+---
+
+## 2026-12-05 17:09 — [Henrique] — [Claude Opus 5.5, Claude Code] — [etapa: código — correspondência da NCM]
+
+**Prompt:**
+
+Etapa 3 — revisão da NCM em 2012 (crítica F3 do revisor). Baixei o ncm_completa.xlsx do Rastreador NCM para input/. Leia a estrutura do arquivo (só leitura) e monte o bloco 0c:
+1. Fique só com os pares 1:1 entre NCM 2007 e NCM 2012 (nem desdobrados, nem agrupados), contando os pares em todos os capítulos antes de filtrar os caps. 29 e 30.
+2. Diga quantos códigos mudam só de número, quantos tratados ficam e quais saem.
+3. Teste antes fora do repositório.
+
+**O que fizemos com a resposta:** A planilha tem 41.811 linhas e uma coluna por versão da NCM (1996 a 2022). Ficaram 1.906 pares 1:1 nos caps. 29 e 30, sendo 95 só renumerados. Dos 59 tratados ficam 44, o mesmo número preliminar do MEMORY; saem 15, entre eles residuais com vários produtos do Anexo (3004.90.68, 3004.90.69) e os 3 códigos que não estão na tabela. Aceitamos o ônus porque o par 1:1 garante o mesmo produto antes e depois de 2012; a agregação por grupos de correspondência segue como "a posteriori" no brief. Commit da3cfe9.
+
+---
+
+## 2026-12-05 17:31 — [Henrique] — [Claude Opus 5.5, Claude Code] — [etapa: código — painel e outcome]
+**Prompt:**
+
+Etapa 4 — painel NCM × ano. Monte o bloco 0d:
+1. Traduza os códigos do pré (NCM 2007) para a NCM 2012 pelo par 1:1 e, no pós, mantenha só códigos 1:1.
+2. Complete com zero os anos sem registro, garanta o painel balanceado e calcule y = importação / média 2007–2011 do próprio NCM, tirando quem tem média pré zero.
+3. Antes de seguir, verifique a distribuição de y. Se houver valores extremos, explique o problema e me dê as opções com os números de cada uma (quantos tratados e controles ficam, maior y), a lógica e o ônus de cada, para eu e o Eduardo decidirmos antes de qualquer estimação.
+4. Implemente a opção escolhida, atualize o RESEARCH_BRIEF.md.
+
+**O que fizemos com a resposta:** O painel tinha 1.571 NCMs × 10 anos, com 98 controles fora por média pré zero. Apareceram outliers (um controle com média pré de USS 63/ano chegava a y = 35.219). O Claude mostrou três opções: sem piso, piso na média pré e winsorização. Claude argumentou que o outlier afeta os dois estimadores e concordamos. Decidimos que teria um piso de USs 10 mil/ano como principal (só dado pré, abaixo do menor tratado, US$ 12,7 mil; saem 276 controles) e a versão sem piso como robustez (iv). Ficaram 44 tratados e 1.251 controles. O bloco foi colado abaixo do título errado e corrigimos num commit à parte. Commits 2f4d182, 2d16cd6, ffc1f34 e 2e8b7e4 (brief).
+
+---
+
+## 2026-12-05 18:44 — [Henrique] — [Claude Opus 5.5, Claude Code] — [etapa: código — marcas das robustezes]
+**Prompt:**
+Etapa 5 — marcas das robustezes do brief. Monte o bloco 0e:
+1. (i) controles que dividem o SH6 com algum código do Anexo (SUTVA): explique se devemos usar o SH6 dos 59 códigos ou só dos 44 que ficaram no painel;
+2. (ii) NCMs com exportação positiva em 2007–2011, traduzindo as exportações pela mesma correspondência 1:1;
+3. (iii) só o cap. 30.
+Diga quantos tratados e controles ficam em cada robustez, incluindo a (iv) sem piso e teste antes fora do repositório.
+
+**O que fizemos com a resposta:** Usamos o SH6 dos 59 códigos, porque os 15 que saíram pela NCM continuam tratados na vida real. Ficaram: (i) 44 tratados e 993 controles; (ii) 39 e 1.008; (iii) 22 e 189; (iv) 44 e 1.527. O Claude admitiu um erro anterior: tinha dito que os tratados ocupavam "34 SH6", número que não estava na saída do R; rodando de novo, o certo era 23. Com isso a base ficou completa. Commit 2ea1a83.
+
 ---
