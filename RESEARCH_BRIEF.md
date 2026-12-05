@@ -17,12 +17,12 @@ A inclusão de fármacos e medicamentos no Anexo I do Decreto nº 7.713, de 3/4/
 - **Robustez:** (i) sem os controles que dividem o SH6 com algum tratado (SUTVA); (ii) só NCMs com exportação brasileira positiva em 2007–2011, como proxy de capacidade nacional (ver Seleção); (iii) só o cap. 30 (tratados e controles), o que tira o transbordamento para IFA do cap. 29 (ver SUTVA); (iv) sem o piso de US$ 10 mil na média pré, só com média pré positiva (1.527 controles); (v) sem os anos de 2011 (possível antecipação) e 2012 (decreto só a partir de abril), com pré em 2007–2010 e pós em 2013–2016 (ver Antecipação e 2012); (vi) sem os códigos residuais, tratados e controles cuja descrição na tabela de NCM do Comex Stat começa com "Outros"/"Outras" (32 tratados e 974 controles), que são os que mais misturam produtos (ver Tratamento diluído). A (v) usa os mesmos NCMs e o mesmo outcome da principal (44 tratados e 1.251 controles), normalizado pela média de 2007–2011, e por isso só muda a janela. Normalizar pela média de 2007–2010 foi descartado: 4 controles ficariam com média zero e o y máximo subiria de 131 para 6.187.
 
 ## Estratégia empírica
-- **Método:** DiD sintético (SDID; Arkhangelsky et al., 2021, *AER*), pacote `synthdid`. O event study TWFE (`fixest::feols`) serve de comparação.
+
+### Estratégia de identificação (item 2 do enunciado)
 - **Fonte de variação:** inclusão do NCM no Anexo I do decreto (abril de 2012, adoção simultânea para todos os tratados).
 - **Estimando:** D_i = 1{NCM no Anexo I}; τ = E[Y_it(1) − Y_it(0) | D_i = 1, t ∈ 2012–2016]. Y(1) é a importação com o NCM no Anexo I (margem de preferência disponível nas compras federais) e Y(0) é a importação sem ele. As PDPs não fazem parte do estimando (ver Limitações). É o ATT da inclusão no Anexo I.
-- **Especificação principal:** um único SDID com tratados e controles dos caps. 29 e 30 juntos, outcome principal, braço único. A robustez (iii) repete a estimação só no cap. 30. 
 - **Hipótese-chave:** condicional aos pesos do SDID, a trajetória ponderada dos controles reproduz a dos tratados sem o decreto (tendências paralelas ponderadas), e a escolha dos NCMs para o Anexo não depende de choques futuros nas importações. Supõe-se também que não há antecipação (ver Limitações), que o tratamento não afeta os controles (SUTVA) e que nenhuma outra política (PDPs, PROCIS) afeta tratados e controles de forma diferente a partir de 2012 (ver Limitações). O SDID só reproduz trajetórias que uma combinação dos controles consegue imitar, então a figura de ajuste pré entra no texto.
-- **DAG:**
+- **DAG (gerada no R):** desenhada com `ggplot2` (nós e setas em coordenadas fixas, sem pacote novo), em preto e branco, e salva em `output/figuras/q5_dag.pdf`; entra no artigo como Figura 1, na subseção Estratégia de identificação.
   ```
   D (inclusão no Anexo I) ──> G (compras federais de produto nacional com a margem; não observado) ──> Y (importação)
   S (seleção: estratégico para o SUS, capacidade nacional) ──> D  e  S ──> Y
@@ -34,12 +34,25 @@ A inclusão de fármacos e medicamentos no Anexo I do Decreto nº 7.713, de 3/4/
   - **D ┄ P → Y:** continua aberto, e é a ameaça principal (ver PDPs e outras políticas); *a posteriori*, tirar os NCMs com PDP.
   - **A → Y:** a robustez (v) tira 2011 e 2012, e o placebo de 2010 ajuda a detectar antecipação.
   - **Fora da DAG:** o transbordamento de D para os controles (IFA do Grupo 1) viola SUTVA e não é um caminho de confusão; as robustezes (i) e (iii) tratam desse caso.
+
+### Estimação e inferência
+- **Método:** DiD sintético (SDID; Arkhangelsky et al., 2021, *AER*), pacote `synthdid`. O event study TWFE (`fixest::feols`) serve de comparação.
+- **Especificação principal:** um único SDID com tratados e controles dos caps. 29 e 30 juntos, outcome principal, braço único. A robustez (iii) repete a estimação só no cap. 30.
 - **Erros-padrão:** placebo do `synthdid`, com o jackknife como conferência; no `feols`, cluster por NCM.
 - **Poder:** reportar o IC de 95% e o efeito mínimo detectável (MDE ≈ 2,8 × erro-padrão, para 5% e 80% de poder), para que um nulo possa ser lido.
+
+### Falsificação, robustez e heterogeneidade
 - **Teste de falsificação:** placebo no tempo dentro do SDID, com pseudotratamento em 2010 e só os dados de 2007–2011 (um placebo diferente de zero pode vir da antecipação em 2011); coeficientes pré-2012 do event study como apoio. O placebo usa o mesmo y da principal, normalizado pela média de 2007–2011, que inclui o pseudo-pós (2010–2011); isso só muda a escala de cada NCM, como na (v). Normalizar pela média de 2007–2009 foi descartado porque tende a trazer de volta os valores extremos (na (v), a média de 2007–2010 já levava o y máximo a 6.187).
+- **Robustez:** as seis especificações (i)–(vi) estão em Dados.
 - **Heterogeneidade:** um τ̂ por subgrupo de tratados, sempre contra os 1.251 controles: (a) cap. 29 (fármacos, 22 tratados) × cap. 30 (medicamentos, 22); (b) faixa de margem: 8% (4 tratados), 20% (29) e 25% (9); os 2 códigos de faixa ambígua ficam fora desse corte. A diferença entre subgrupos é testada com z = (τ̂₁ − τ̂₂) / √(EP₁² + EP₂²), que ignora a covariância criada pelos controles comuns. Os dois cortes foram fixados aqui antes de estimar, e nenhum outro será feito. A faixa vem junto com o tipo de produto (8% = medicamento com IFA importado, 20% = sintético nacional, 25% = biológico), então o corte (b) não separa o efeito do tamanho da margem do efeito do tipo de produto. Com 4 e 9 tratados, as faixas de 8% e 25% têm MDE grande, e um nulo nelas não é informativo.
-- **Tabela principal (item 3 do enunciado):** uma coluna por especificação: SDID principal, TWFE (`feols`, efeito médio de 2012–2016) e as robustezes (i) a (vi). A heterogeneidade vai numa tabela à parte (apêndice), com τ̂, EP placebo, IC de 95%, MDE e o nº de tratados de cada subgrupo. Nas linhas, τ̂, EP placebo, EP jackknife, IC de 95%, MDE e o número de NCMs tratados e de controle; na coluna do TWFE, o EP é o clusterizado por NCM. Se não couber nas 6 páginas, as colunas de robustez vão para uma tabela no apêndice.
-- **Figura (a do enunciado):** trajetória tratado × sintético do SDID na especificação principal.
+
+### Tabelas e figuras
+- **Tabela 1 (principal, item 3 do enunciado):** colunas SDID principal, TWFE (`feols`, efeito médio de 2012–2016) e placebo de 2010 (SDID, item 4). Linhas: τ̂, EP placebo, EP jackknife, IC de 95%, MDE e nº de NCMs tratados e de controle; na coluna do TWFE, o EP é o clusterizado por NCM.
+- **Tabela 2 (robustez):** uma tabela com todas as robustezes (i)–(vi), uma coluna por especificação e as mesmas linhas da Tabela 1.
+- **Tabela 3 (heterogeneidade):** uma tabela com os subgrupos dos cortes (a) e (b), com τ̂, EP placebo, IC de 95%, MDE, nº de tratados e o z da diferença.
+- **Figura 1:** DAG (Estratégia de identificação). **Figura 2 (item 5 do enunciado):** trajetória tratado × sintético do SDID na especificação principal.
+- **Apêndice:** o que não fizer sentido nas Tabelas 1–3 ou não couber nas 6 páginas vai para o apêndice e é só mencionado no texto: os coeficientes e a figura do event study TWFE (pré-coeficientes da falsificação), a lista dos tratados com faixa de margem e a dos 15 códigos que saem pela NCM.
+- **Padrão gráfico (o mesmo da Q4 no relatório):** PDF de 7 × 4,5 polegadas, sem título interno, em preto e branco (séries separadas por tipo de linha e tons de cinza), fonte serifada (Times, `base_family = "serif"`), eixos legíveis. No `.tex`, título em cima no `\caption`, e fonte e nota embaixo (ABNT).
 
 ## Limitações (honestas)
 - **PDPs e outras políticas (principal):** as PDPs ficam fora do estimando, mas podem confundir a estimativa. A Portaria GM/MS nº 837, de 18/4/2012, só define as diretrizes e os critérios das PDPs; parcerias desse tipo já existiam antes (a própria portaria cita a RDC Anvisa nº 2/2011, sobre medicamentos produzidos mediante parcerias), então podem afetar tanto o pré-período 2007–2011 quanto o pós. Na mesma janela começa o PROCIS (Portaria GM/MS nº 506, de 21/3/2012). As PDPs atingem produtos parecidos com os do Anexo e podem estar em tratados e em controles. Se reduzem importações e se concentram nos tratados a partir de 2012, τ̂ exagera a redução causada pela inclusão no Anexo; se se concentram nos controles, τ̂ fica mais perto de zero. *A posteriori:* mapear cada PDP (produto e data de assinatura) para NCM, comparar a presença de PDP entre tratados e controles para saber a direção do viés e repetir a estimação sem os NCMs com PDP.
@@ -52,6 +65,18 @@ A inclusão de fármacos e medicamentos no Anexo I do Decreto nº 7.713, de 3/4/
 - **Câmbio:** a depreciação de 2012–2015 só viesa τ̂ se tratados e controles reagirem diferente ao câmbio. O pré inclui a volatilidade de 2008–2009, então a figura de ajuste mostra se os pesos reproduzem essa reação.
 - **Inferência:** o placebo do `synthdid` supõe que tratados e controles têm erros parecidos, o que é discutível com tratados escolhidos. *A posteriori:* cluster por SH4 no `feols`.
 - **O que fica para depois:** marcações de *A posteriori* (não coube no escopo do trabalho).
+
+## Organização do artigo (`output/artigo/main.tex`)
+Formato do relatório das Q1–Q4: `article` em 12 pt, Times (`newtxtext`), margens ABNT (3 cm sup./esq., 2 cm inf./dir.), títulos de seção em negrito e caixa-alta, citações `abntex2cite`, legendas em cima e fonte/nota embaixo, tabelas do `tinytable` lidas de `output/tabelas/` e figuras de `output/figuras/`. Espaçamento simples, por causa do limite de 6 páginas (sem referências e apêndice). O `.tex` só lê tabelas e figuras prontas.
+1. **Resumo** e palavras-chave.
+2. **Introdução** (item 1): pergunta, novidade e resultado principal, em meia página.
+3. **Contexto institucional e dados:** o Decreto 7.713/2012 e o Anexo I (grupos, faixas, vigência); Comex Stat, painel NCM × ano, correspondência 1:1 da NCM, cobertura dos tratados (31,1%), piso e outcome.
+4. **Estratégia empírica:** 4.1 Estratégia de identificação (item 2: fonte de variação, estimando, hipótese-chave e DAG, Figura 1); 4.2 Estimação e inferência (SDID, TWFE, EPs, MDE).
+5. **Resultados:** 5.1 efeito principal (Tabela 1, Figura 2); 5.2 robustez (Tabela 2); 5.3 heterogeneidade (Tabela 3).
+6. **Teste de falsificação** (item 4): placebo de 2010 (coluna da Tabela 1) e pré-coeficientes do event study (apêndice).
+7. **Resposta ao parecerista** (item 6): as três críticas mais importantes do /brutal-reviewer sobre a estratégia de identificação, com o que mudou ou por que não mudou.
+8. **Conclusão**, com as limitações principais (PDPs, primeira etapa fraca, cobertura).
+9. **Referências** (ABNT) e **Apêndice A** (tabelas e figuras complementares).
 
 ## Seções em revisão (TRABALHE UMA DE CADA VEZ)
 1. RESEARCH_BRIEF.md: revisado em 04/12 depois do /brutal-reviewer (rodada 1).
