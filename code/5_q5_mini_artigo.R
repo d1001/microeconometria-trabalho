@@ -144,6 +144,33 @@ stopifnot(sum(distinct(painel, ncm, tratado)$tratado) == 44)
 n_distinct(painel_sem_piso$ncm) - n_distinct(painel$ncm)   # saem pelo piso
 painel %>% distinct(ncm, tratado, cap) %>% count(tratado, cap)
 
+# ---- 0e. Marcas das robustezes ----------------------------------------------
+# (i) controle no mesmo SH6 de algum codigo do Anexo (os 59, inclusive os que
+#     sairam pela NCM: continuam tratados). SH6 = 6 primeiros digitos da NCM.
+# (ii) exportacao positiva em 2007-2011 (proxy de capacidade nacional); exp
+#     esta na NCM 2007 e passa pela mesma correspondencia 1:1.
+# (iii) so o cap. 30: usa a coluna cap.
+sh6_tratados <- unique(str_sub(tratados, 1, 6))
+
+exporta <- exp %>%
+  mutate(valor_fob = as.numeric(valor_fob)) %>%
+  inner_join(corresp, by = c("id_ncm" = "ncm07")) %>%
+  group_by(ncm = ncm12) %>%
+  summarise(exp_pre = sum(valor_fob)) %>%
+  filter(exp_pre > 0)
+
+painel <- painel %>%
+  mutate(sh6         = str_sub(ncm, 1, 6),
+         mesmo_sh6   = !tratado & sh6 %in% sh6_tratados,   # (i)
+         exporta_pre = ncm %in% exporta$ncm)                # (ii)
+glimpse(painel)
+
+# NCMs em cada robustez (tratados e controles)
+u <- painel %>% distinct(ncm, tratado, cap, mesmo_sh6, exporta_pre)
+u %>% filter(!mesmo_sh6) %>% count(tratado)     # (i)
+u %>% filter(exporta_pre) %>% count(tratado)    # (ii)
+u %>% filter(cap == "30") %>% count(tratado)    # (iii)
+
 # ---- 1. Tabela principal (erros robustos ou clusterizados) -----------------
 
 # ---- 2. Teste de falsificacao ----------------------------------------------
