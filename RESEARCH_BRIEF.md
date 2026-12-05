@@ -42,6 +42,8 @@ A inclusão de fármacos e medicamentos no Anexo I do Decreto nº 7.713, de 3/4/
 
 ## Seções em revisão (TRABALHE UMA DE CADA VEZ)
 1. RESEARCH_BRIEF.md: revisado em 04/12 depois do /brutal-reviewer (rodada 1).
+2. RESEARCH_BRIEF.md: revisado em 05/12 depois da extração e limpeza da base de 
+dados.
 
 ## Seções FINAIS (não mexer)
 - (nenhuma ainda)

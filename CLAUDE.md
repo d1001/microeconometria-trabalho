@@ -35,4 +35,5 @@ As saídas do /brutal-reviewer e do "Revisor 2 do inferno" vão para `misc/quali
 ## Estado atual do projeto (ATUALIZAR a cada sessão)
 - [04/12] Q1-Q4 feitas e respostas escritas no relatório.
 - [04/12] Brief revisado depois do /brutal-reviewer: SDID com os caps. 29 e 30 juntos (robustez só com o cap. 30), outcome FOB normalizado pela média pré, pré 2007–2011 e pós 2012–2016, filtro da NCM pelo Rastreador NCM. Decisões em `misc/MEMORY.md`.
-- [04/12] Pendências da Q5: baixar o `ncm_completa.xlsx` para `input/`; escrever o `5_q5_mini_artigo.R`; atualizar o preâmbulo dele (inputs e outputs).
+- [05/12] Base da Q5 pronta (blocos 0–0e do `5_q5_mini_artigo.R`): painel NCM × ano 2007–2016; principal com piso de US$ 10 mil na média pré (44 tratados, 1.251 controles); marcas das robustezes (i)–(iv). `input/ncm_completa.xlsx` baixado à mão (ver README).
+- [05/12] Pendências da Q5: bloco 1 (SDID e TWFE), falsificação (placebo 2010 e pré-coeficientes), figura, texto do `main.tex`, Resposta ao parecerista, `referencias.bib`.
