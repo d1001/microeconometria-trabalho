@@ -107,3 +107,14 @@ Diga quantos tratados e controles ficam em cada robustez, incluindo a (iv) sem p
 **O que fizemos com a resposta:** Usamos o SH6 dos 59 códigos, porque os 15 que saíram pela NCM continuam tratados na vida real. Ficaram: (i) 44 tratados e 993 controles; (ii) 39 e 1.008; (iii) 22 e 189; (iv) 44 e 1.527. O Claude admitiu um erro anterior: tinha dito que os tratados ocupavam "34 SH6", número que não estava na saída do R; rodando de novo, o certo era 23. Com isso a base ficou completa. Commit 2ea1a83.
 
 ---
+
+## 2026-12-05 20:09 — [Eduardo] — [Claude Opus 5.5, Claude Code] — [etapa: desenho e código — robustez (v)]
+**Prompt:**
+Etapa 6 — robustez (v). Antes de partir para os modelos, vamos atualizar o brief: coloque um quinto teste de robustez, com a especificação sem 2011 e 2012 que está listada nas Limitações (antecipação e 2012 parcial).
+1. Atualize só o RESEARCH_BRIEF.md.
+2. Veja se precisa mudar algo no código da Q5 e, se precisar, mude.
+3. Não comece os modelos ainda.
+
+**O que fizemos com a resposta:** O Claude rodou os blocos 0–0e (a base bateu com a do Henrique) e testou duas formas de montar a (v). Renormalizar o y pela média 2007–2010 trazia de volta os valores extremos (4 controles com média zero, y máximo de 131 para 6.187, e com o piso refeito sairia o tratado 29349927). Ficamos com os mesmos NCMs (44 tratados e 1.251 controles) e o mesmo y da principal, só tirando as linhas de 2011 e 2012 (pré 2007–2010, pós 2013–2016); o ônus é que o denominador do y ainda inclui 2011, o que só muda a escala de cada NCM. Entrou o objeto `painel_v` no bloco 0e, e a tabela principal passa a ter as robustezes (i)–(v).
+
+---

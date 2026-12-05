@@ -153,6 +153,8 @@ painel %>% distinct(ncm, tratado, cap) %>% count(tratado, cap)
 # (ii) exportacao positiva em 2007-2011 (proxy de capacidade nacional); exp
 #     esta na NCM 2007 e passa pela mesma correspondencia 1:1.
 # (iii) so o cap. 30: usa a coluna cap.
+# (v) sem 2011 (antecipacao) e 2012 (decreto so a partir de abril): painel_v,
+#     criado abaixo. Mesmos NCMs e mesmo y da principal (media 2007-2011).
 sh6_tratados <- unique(str_sub(tratados, 1, 6))
 
 exporta <- exp %>%
@@ -173,6 +175,13 @@ u <- painel %>% distinct(ncm, tratado, cap, mesmo_sh6, exporta_pre)
 u %>% filter(!mesmo_sh6) %>% count(tratado)     # (i)
 u %>% filter(exporta_pre) %>% count(tratado)    # (ii)
 u %>% filter(cap == "30") %>% count(tratado)    # (iii)
+
+# (v) pre 2007-2010 e pos 2013-2016. O y nao e renormalizado pela media
+# 2007-2010: 4 controles teriam media zero e o y maximo iria de 131 a 6.187.
+painel_v <- painel %>% filter(!ano %in% c(2011, 2012))
+stopifnot(all(count(painel_v, ncm)$n == 8))     # painel balanceado
+glimpse(painel_v)
+painel_v %>% distinct(ncm, tratado) %>% count(tratado)   # (v)
 
 # ---- 1. Tabela principal (erros robustos ou clusterizados) -----------------
 
