@@ -111,10 +111,18 @@ ggsave(file.path(FIGDIR, "q3_overlap.pdf"), g_overlap, width = 7, height = 4.5)
 base |>
   count(pbf, dentro = ps >= 0.05 & ps <= 0.95)
 
+# Criancas com renda zero sem o PBF, por grupo (amostra inteira)
+base |>
+  count(pbf, renda_zero)
+
 # Amostra com corte: usada em TODOS os itens seguintes (3.2 a 3.5)
 base_t <- base |>
   filter(ps >= 0.05, ps <= 0.95)
 glimpse(base_t)
+
+# Quantas criancas nao frequentam a escola na amostra com corte
+base_t |>
+  count(freq)
 
 # ---- 3.2 Matching -----------------------------------------------------------
 # 1:1 vizinho mais proximo no propensity score (logit), sem reposicao, caliper
@@ -124,6 +132,16 @@ mt <- matchit(pbf ~ idade + mulher + raca + educ_chefe + log_renda + renda_zero 
               data = base_t, method = "nearest", distance = "glm", caliper = 0.05)
 mt
 summary(mt)$nn
+
+# Desvio-padrao do score do matchit e caliper na escala do score
+sd(mt$distance)
+0.05 * sd(mt$distance)
+
+# Tratados com e sem par: score medio do item 1 e quantos acima de 0,8
+tibble(ps = base_t$ps, pbf = base_t$pbf, pareado = mt$weights > 0) |>
+  filter(pbf == 1) |>
+  group_by(pareado) |>
+  summarise(n = n(), ps_medio = mean(ps), acima_08 = sum(ps > 0.8))
 
 # Balanceamento antes e depois (todas as variaveis padronizadas)
 g_love <- love.plot(mt, stats = "mean.diffs", binary = "std", abs = TRUE,
@@ -150,6 +168,9 @@ g_love
 
 ggsave(file.path(FIGDIR, "q3_loveplot.pdf"), g_love, width = 7, height = 5)
 
+# Diferencas de medias padronizadas exatas, antes e depois (as da Figura 3.2)
+bal.tab(mt, binary = "std", un = TRUE, abs = TRUE)
+
 # ATT: diferenca de medias na amostra pareada, erro robusto (como no enunciado)
 mdata <- match.data(mt)
 att_match <- feols(freq ~ pbf, weights = ~ weights, data = mdata, vcov = "hetero")
@@ -161,6 +182,11 @@ summary(att_match)
 base_t <- base_t |>
   mutate(w_ipw = pbf / ps + (1 - pbf) / (1 - ps))
 summary(base_t$w_ipw)
+
+# Peso maximo por grupo e quantos passam de 10
+base_t |>
+  group_by(pbf) |>
+  summarise(peso_max = max(w_ipw), acima_10 = sum(w_ipw > 10))
 
 ate_ipw <- feols(freq ~ pbf, weights = ~ w_ipw, data = base_t, vcov = "hetero")
 summary(ate_ipw)
