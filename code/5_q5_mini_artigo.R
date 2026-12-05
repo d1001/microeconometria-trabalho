@@ -134,6 +134,16 @@ stopifnot(all(count(painel, ncm)$n == 10))      # painel balanceado
 glimpse(painel)
 painel %>% distinct(ncm, tratado, cap) %>% count(tratado, cap)
 
+# Principal: piso de US$ 10 mil/ano na media pre (decidido em 05/12, antes de
+# estimar). Abaixo do menor tratado (US$ 12,7 mil): nenhum tratado sai.
+# Robustez (iv): painel_sem_piso (so media pre positiva).
+painel_sem_piso <- painel
+painel <- painel_sem_piso %>% filter(media_pre >= 10000)
+
+stopifnot(sum(distinct(painel, ncm, tratado)$tratado) == 44)
+n_distinct(painel_sem_piso$ncm) - n_distinct(painel$ncm)   # saem pelo piso
+painel %>% distinct(ncm, tratado, cap) %>% count(tratado, cap)
+
 # ---- 1. Tabela principal (erros robustos ou clusterizados) -----------------
 
 # ---- 2. Teste de falsificacao ----------------------------------------------
