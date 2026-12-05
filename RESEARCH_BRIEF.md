@@ -9,12 +9,12 @@ A inclusão de fármacos e medicamentos no Anexo I do Decreto nº 7.713, de 3/4/
 ## Dados
 - **Outcome principal:** importações em valor FOB (US$) por NCM de 8 dígitos, do Comex Stat (MDIC), divididas pela média pré do próprio NCM (Y_it = M_it / M̄_i,pré). O ATT fica em proporção da média pré e aceita zero.
 - **Acesso aos dados:** Base dos Dados via BigQuery (pacote `basedosdados`/`bigrquery`, com o mesmo `BQ_BILLING_ID`), conjunto `br_me_comex_stat`.
-- **Painel:** o Comex Stat só registra fluxos positivos, então o painel NCM × ano é completado com zero. Ficam só os NCMs com média pré positiva. Reportar quantos NCMs saem.
+- **Painel:** o Comex Stat só registra fluxos positivos, então o painel NCM × ano é completado com zero. Ficam só os NCMs com média de importação em 2007–2011 de pelo menos US$ 10 mil por ano, abaixo do menor tratado (US$ 12,7 mil): sem esse piso, NCMs com comércio esporádico (média pré de dezenas de dólares) geram valores extremos no outcome normalizado. A regra usa só o pré e não tira tratados. Saem 98 NCMs com média pré zero e 276 abaixo do piso; ficam 44 tratados e 1.251 controles.
 - **Revisão da NCM em 2012:** a correspondência NCM 2007 → NCM 2012 vem do Rastreador NCM da SE-Camex (rastreadorncm.mdic.gov.br, aba "Download Completo", arquivo `ncm_completa.xlsx`, baixado à mão para `input/`). Ficam só os NCMs com correspondência um para um entre as duas versões; se só o número mudou, o código de 2007 é renomeado para o de 2012. Saem os códigos desdobrados, agrupados ou reutilizados (mesmo número com outra cesta de produtos, caso dos residuais "outros"). 
 - **Frequência e janela:** anual, de 2007 a 2016, com pré em 2007–2011 e pós em 2012–2016. Começa em 2007 porque é o primeiro ano da NCM adaptada ao SH2007 (Res. Camex nº 43/2006). Termina em 2016 porque é o último ano inteiro com todos os grupos tratados: pelo Art. 6 do decreto, na redação do Decreto 8.626/2015, a margem vale até 31/12/2016 no Grupo 1 e até 30/3/2017 nos Grupos 2 a 6 (na redação original, o Grupo 1 ia só até 30/3/2014 e foi prorrogado pelos Decretos 8.225/2014 e 8.626/2015).
 - **Tratados:** NCMs do Anexo I do Decreto 7.713 nos caps. 29 e 30. O Anexo I tem 66 NCMs únicos: 31 no cap. 30, 28 no cap. 29 e o restante nos caps. 28, 35, 39 e 96, que ficam fora.
 - **Controles:** NCMs dos caps. 29 e 30 que não estão no Anexo I.
-- **Robustez:** (i) sem os controles que dividem o SH6 com algum tratado (SUTVA); (ii) só NCMs com exportação brasileira positiva em 2007–2011, como proxy de capacidade nacional (ver Seleção); (iii) só o cap. 30 (tratados e controles), o que tira o transbordamento para IFA do cap. 29 (ver SUTVA).
+- **Robustez:** (i) sem os controles que dividem o SH6 com algum tratado (SUTVA); (ii) só NCMs com exportação brasileira positiva em 2007–2011, como proxy de capacidade nacional (ver Seleção); (iii) só o cap. 30 (tratados e controles), o que tira o transbordamento para IFA do cap. 29 (ver SUTVA)(iv) sem o piso de US$ 10 mil na média pré, só com média pré positiva (1.527 controles).
 
 ## Estratégia empírica
 - **Método:** DiD sintético (SDID; Arkhangelsky et al., 2021, *AER*), pacote `synthdid`. O event study TWFE (`fixest::feols`) serve de comparação.
@@ -25,7 +25,7 @@ A inclusão de fármacos e medicamentos no Anexo I do Decreto nº 7.713, de 3/4/
 - **Erros-padrão:** placebo do `synthdid`, com o jackknife como conferência; no `feols`, cluster por NCM.
 - **Poder:** reportar o IC de 95% e o efeito mínimo detectável (MDE ≈ 2,8 × erro-padrão, para 5% e 80% de poder), para que um nulo possa ser lido.
 - **Teste de falsificação:** placebo no tempo dentro do SDID, com pseudotratamento em 2010 e só os dados de 2007–2011 (um placebo diferente de zero pode vir da antecipação em 2011); coeficientes pré-2012 do event study como apoio.
-- **Tabela principal (item 3 do enunciado):** uma coluna por especificação: SDID principal, TWFE (`feols`, efeito médio de 2012–2016) e as robustezes (i) a (iii). Nas linhas, τ̂, EP placebo, EP jackknife, IC de 95%, MDE e o número de NCMs tratados e de controle; na coluna do TWFE, o EP é o clusterizado por NCM. Se não couber nas 6 páginas, as colunas de robustez vão para uma tabela no apêndice.
+- **Tabela principal (item 3 do enunciado):** uma coluna por especificação: SDID principal, TWFE (`feols`, efeito médio de 2012–2016) e as robustezes (i) a (iv). Nas linhas, τ̂, EP placebo, EP jackknife, IC de 95%, MDE e o número de NCMs tratados e de controle; na coluna do TWFE, o EP é o clusterizado por NCM. Se não couber nas 6 páginas, as colunas de robustez vão para uma tabela no apêndice.
 - **Figura (a do enunciado):** trajetória tratado × sintético do SDID na especificação principal.
 
 ## Limitações (honestas)
