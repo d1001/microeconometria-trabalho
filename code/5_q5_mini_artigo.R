@@ -46,6 +46,34 @@ exp <- readRDS(arq_exp)
 glimpse(imp)
 glimpse(exp)
 
+# ---- 0b. Tratados: Anexo I do Decreto 7.713/2012 ----------------------------
+# Fonte: Anexo I do Decreto 7.713, de 3/4/2012 (planalto.gov.br), coluna
+# "Codigo TIPI" (= NCM 2012), Grupos 1 a 6. Codigos unicos dos caps. 29 e 30;
+# os dos caps. 28, 35, 39 e 96 ficam fora (sem controle comparavel).
+tratados <- c(
+  # Cap. 29 (28 codigos)
+  "29225050", "29225099", "29332121", "29332919", "29333915", "29333999",
+  "29334990", "29335340", "29335904", "29335919", "29335941", "29335949",
+  "29339122", "29339932", "29339939", "29339949", "29349910", "29349922",
+  "29349927", "29349931", "29349939", "29349993", "29349999", "29350025",
+  "29371100", "29371990", "29411020", "29419033",
+  # Cap. 30 (31 codigos)
+  "30012090", "30019010", "30019090", "30021023", "30021029", "30021036",
+  "30021038", "30021039", "30029090", "30029092", "30041012", "30042051",
+  "30042052", "30043100", "30043911", "30043912", "30043926", "30043927",
+  "30043981", "30049019", "30049039", "30049042", "30049061", "30049064",
+  "30049068", "30049069", "30049072", "30049077", "30049078", "30049079",
+  "30049099"
+)
+#Trava o script se alguém apagar ou duplicar um código por engano. Exige 59 códigos, nenhum repetido, todos com 8 dígitos
+stopifnot(length(tratados) == 59, !anyDuplicated(tratados),
+          all(nchar(tratados) == 8))
+table(substr(tratados, 1, 2))
+
+# Lista tratados que nao aparecem nas importacoes (antes e depois de 2012)
+setdiff(tratados, imp$id_ncm[imp$ano <= 2011])
+setdiff(tratados, imp$id_ncm[imp$ano >= 2012])
+
 # ---- 1. Tabela principal (erros robustos ou clusterizados) -----------------
 
 # ---- 2. Teste de falsificacao ----------------------------------------------
