@@ -65,7 +65,8 @@ tratados <- c(
   "30049068", "30049069", "30049072", "30049077", "30049078", "30049079",
   "30049099"
 )
-#Trava o script se alguém apagar ou duplicar um código por engano. Exige 59 códigos, nenhum repetido, todos com 8 dígitos
+#Trava o script se alguém apagar ou duplicar um código por engano. Exige 59 
+#códigos, nenhum repetido, todos com 8 dígitos
 stopifnot(length(tratados) == 59, !anyDuplicated(tratados),
           all(nchar(tratados) == 8))
 table(substr(tratados, 1, 2))
@@ -73,6 +74,28 @@ table(substr(tratados, 1, 2))
 # Lista tratados que nao aparecem nas importacoes (antes e depois de 2012)
 setdiff(tratados, imp$id_ncm[imp$ano <= 2011])
 setdiff(tratados, imp$id_ncm[imp$ano >= 2012])
+
+# ---- 0c. Correspondencia NCM 2007 -> 2012 (Rastreador NCM, SE-Camex) -------
+# input/ncm_completa.xlsx: baixado a mao (ver README). Cada linha liga um
+# codigo as versoes da NCM de 1996 a 2022. Ficam so os pares 1:1 entre 2007
+# e 2012 (nem desdobrados, nem agrupados); 95 mudam so de numero.
+ncm <- read_excel(file.path(INPDIR, "ncm_completa.xlsx"), col_types = "text")
+glimpse(ncm)
+
+corresp <- ncm %>%
+  transmute(ncm07 = str_remove_all(NCM_2007, fixed(".")),
+            ncm12 = str_remove_all(NCM_2012, fixed("."))) %>%
+  distinct() %>%
+  add_count(ncm07, name = "n07") %>%
+  add_count(ncm12, name = "n12") %>%
+  filter(n07 == 1, n12 == 1) %>%
+  select(ncm07, ncm12) %>%
+  filter(str_sub(ncm12, 1, 2) %in% c("29", "30"))
+glimpse(corresp)
+
+sum(corresp$ncm07 != corresp$ncm12)   # mudam so de numero
+sum(tratados %in% corresp$ncm12)      # tratados que ficam
+setdiff(tratados, corresp$ncm12)      # tratados que saem
 
 # ---- 1. Tabela principal (erros robustos ou clusterizados) -----------------
 
