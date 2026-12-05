@@ -99,6 +99,41 @@ setdiff(tratados, corresp$ncm12)      # tratados que saem
 
 # ---- 1. Tabela principal (erros robustos ou clusterizados) -----------------
 
+# Antes de 2012 o Comex usa a NCM 2007: traduz pelo par 1:1. De 2012 em diante
+# ja esta na NCM 2012 (vale ate 2016). Anos sem registro viram zero.
+# Outcome: y = importacao / media 2007-2011 do proprio NCM (aceita zero).
+imp_pre <- imp %>%
+  mutate(ano = as.integer(ano), valor_fob = as.numeric(valor_fob)) %>%
+  filter(ano <= 2011) %>%
+  inner_join(corresp, by = c("id_ncm" = "ncm07")) %>%
+  transmute(ncm = ncm12, ano, valor_fob)
+
+imp_pos <- imp %>%
+  mutate(ano = as.integer(ano), valor_fob = as.numeric(valor_fob)) %>%
+  filter(ano >= 2012, id_ncm %in% corresp$ncm12) %>%
+  transmute(ncm = id_ncm, ano, valor_fob)
+
+painel <- bind_rows(imp_pre, imp_pos) %>%
+  complete(ncm, ano = 2007:2016, fill = list(valor_fob = 0)) %>%
+  group_by(ncm) %>%
+  mutate(media_pre = mean(valor_fob[ano <= 2011])) %>%
+  ungroup()
+
+n_distinct(painel$ncm)                          # NCMs antes do filtro
+n_distinct(painel$ncm[painel$media_pre == 0])   # saem: media pre zero
+
+painel <- painel %>%
+  filter(media_pre > 0) %>%
+  mutate(y       = valor_fob / media_pre,
+         tratado = ncm %in% tratados,
+         pos     = ano >= 2012,
+         cap     = str_sub(ncm, 1, 2)) %>%
+  arrange(ncm, ano)
+
+stopifnot(all(count(painel, ncm)$n == 10))      # painel balanceado
+glimpse(painel)
+painel %>% distinct(ncm, tratado, cap) %>% count(tratado, cap)
+
 # ---- 2. Teste de falsificacao ----------------------------------------------
 
 # ---- 3. Figura --------------------------------------------------------------
