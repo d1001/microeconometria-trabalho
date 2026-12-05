@@ -1,9 +1,12 @@
 # =============================================================================
 # 5_q5_mini_artigo.R — Questao 5: mini-artigo com IA
-# Objetivo : [definir quando o tema estiver escolhido; ver RESEARCH_BRIEF.md]
+# Objetivo : Q5 - efeito da inclusao no Anexo I do Decreto 7.713/2012 sobre as
+#            importacoes por NCM-8 (SDID; ver RESEARCH_BRIEF.md)
 # Autores  : Eduardo Giacomolli, Henrique Tanabe Japiassú
-# Inputs   : [ ]
-# Outputs  : output/tabelas/q5_*.tex; output/figuras/q5_*.pdf
+# Inputs   : BigQuery basedosdados.br_me_comex_stat (ncm_importacao,
+#            ncm_exportacao); input/ncm_completa.xlsx (Rastreador NCM)
+# Outputs  : tmp/q5_importacao.rds, tmp/q5_exportacao.rds;
+#            output/tabelas/q5_*.tex; output/figuras/q5_*.pdf
 # Fluxo IA : prompts em misc/prompts.md; decisoes em misc/MEMORY.md
 # =============================================================================
 
