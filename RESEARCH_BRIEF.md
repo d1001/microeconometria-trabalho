@@ -22,6 +22,18 @@ A inclusão de fármacos e medicamentos no Anexo I do Decreto nº 7.713, de 3/4/
 - **Estimando:** D_i = 1{NCM no Anexo I}; τ = E[Y_it(1) − Y_it(0) | D_i = 1, t ∈ 2012–2016]. Y(1) é a importação com o NCM no Anexo I (margem de preferência disponível nas compras federais) e Y(0) é a importação sem ele. As PDPs não fazem parte do estimando (ver Limitações). É o ATT da inclusão no Anexo I.
 - **Especificação principal:** um único SDID com tratados e controles dos caps. 29 e 30 juntos, outcome principal, braço único. A robustez (iii) repete a estimação só no cap. 30. 
 - **Hipótese-chave:** condicional aos pesos do SDID, a trajetória ponderada dos controles reproduz a dos tratados sem o decreto (tendências paralelas ponderadas), e a escolha dos NCMs para o Anexo não depende de choques futuros nas importações. Supõe-se também que não há antecipação (ver Limitações), que o tratamento não afeta os controles (SUTVA) e que nenhuma outra política (PDPs, PROCIS) afeta tratados e controles de forma diferente a partir de 2012 (ver Limitações). O SDID só reproduz trajetórias que uma combinação dos controles consegue imitar, então a figura de ajuste pré entra no texto.
+- **DAG:**
+  ```
+  D (inclusão no Anexo I) ──> G (compras federais de produto nacional com a margem; não observado) ──> Y (importação)
+  S (seleção: estratégico para o SUS, capacidade nacional) ──> D  e  S ──> Y
+  P (outras políticas: PDPs, PROCIS) ──> Y   e   P ┄┄ D (atingem produtos parecidos ao mesmo tempo)
+  A (Lei 12.349/2010: margens anunciadas) ──> Y em 2011 (antecipação)
+  ```
+  O estimando é o efeito total de D sobre Y (ITT), que inclui o caminho por G e qualquer outro canal do decreto (por exemplo, produtor nacional que investe por causa da margem). Como G não é observado por NCM, não condicionamos nele, o que também evita viés por controlar um mediador. O que fecha cada caminho:
+  - **D ← S → Y:** os pesos do SDID casam a trajetória pré, o que fecha esse caminho se o efeito de S já aparece no pré; a robustez (ii) fecha em parte o canal da capacidade nacional. O que S faz só depois de 2012 continua aberto (ver Seleção).
+  - **D ┄ P → Y:** continua aberto, e é a ameaça principal (ver PDPs e outras políticas); *a posteriori*, tirar os NCMs com PDP.
+  - **A → Y:** a robustez (v) tira 2011 e 2012, e o placebo de 2010 ajuda a detectar antecipação.
+  - **Fora da DAG:** o transbordamento de D para os controles (IFA do Grupo 1) viola SUTVA e não é um caminho de confusão; as robustezes (i) e (iii) tratam desse caso.
 - **Erros-padrão:** placebo do `synthdid`, com o jackknife como conferência; no `feols`, cluster por NCM.
 - **Poder:** reportar o IC de 95% e o efeito mínimo detectável (MDE ≈ 2,8 × erro-padrão, para 5% e 80% de poder), para que um nulo possa ser lido.
 - **Teste de falsificação:** placebo no tempo dentro do SDID, com pseudotratamento em 2010 e só os dados de 2007–2011 (um placebo diferente de zero pode vir da antecipação em 2011); coeficientes pré-2012 do event study como apoio. O placebo usa o mesmo y da principal, normalizado pela média de 2007–2011, que inclui o pseudo-pós (2010–2011); isso só muda a escala de cada NCM, como na (v). Normalizar pela média de 2007–2009 foi descartado porque tende a trazer de volta os valores extremos (na (v), a média de 2007–2010 já levava o y máximo a 6.187).

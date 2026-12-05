@@ -1,52 +1,244 @@
-% Mini-artigo (Questao 5) - Microeconometria IE-UFRJ 2026.2
-% Limite: 6 paginas sem referencias e apendice.
-\documentclass[11pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
+% =============================================================================
+% main.tex — Mini-artigo (Questão 5)
+% Microeconometria (Graduação), IE-UFRJ 2026.2
+% Autores: Eduardo Giacomolli e Henrique Tanabe Japiassú
+% Limite: 6 páginas sem referências e apêndice. Este arquivo só lê tabelas
+% (output/tabelas/q5_*.tex) e figuras (output/figuras/q5_*.pdf) prontas;
+% nenhuma estimação roda aqui. Organização: ver RESEARCH_BRIEF.md.
+% Formato: o mesmo do relatório das Q1-Q4 (output/relatorio/trabalho_q1_q4.tex).
+% =============================================================================
+\documentclass[12pt,a4paper]{article}
+
+% ---- Idioma, codificação e fonte (Times, como no padrão ABNT) ----------------
 \usepackage[T1]{fontenc}
-\usepackage[brazil]{babel}
-\usepackage{lmodern}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs,threeparttable}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\IfFileExists{newtxtext.sty}{\usepackage{newtxtext,newtxmath}}{\usepackage{mathptmx}}
+\usepackage{amsmath}
+
+% ---- Página: margens ABNT (3 cm sup./esq., 2 cm inf./dir.) -------------------
+% Espaçamento simples por causa do limite de 6 páginas; o relatório usa 1,5
+% (\onehalfspacing), se couber.
+\usepackage[top=3cm,left=3cm,bottom=2cm,right=2cm]{geometry}
+\usepackage{setspace}
+\singlespacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+% ---- Numeração de página no canto superior direito --------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ---- Tabelas, figuras e legendas (ABNT: título em cima, fonte embaixo) ------
 \usepackage{graphicx}
-\usepackage[authoryear,round]{natbib}
-\usepackage[hidelinks]{hyperref}
+\usepackage{float}
+\usepackage{tabularray}
+\IfFileExists{siunitx.sty}{\usepackage{siunitx}}{}
+\providecommand{\num}[1]{#1}
+\usepackage{xcolor}
+\usepackage{caption}
+\captionsetup{font=small, labelsep=endash, justification=raggedright,
+              singlelinecheck=true, position=top}
+\setlength{\intextsep}{6pt}
+
+\newcommand{\TABDIR}{../tabelas}
 \graphicspath{{../figuras/}}
 
-\title{[Título]}
-\author{Eduardo Giacomolli \and Henrique Tanabe Japiassú\\\small Instituto de Economia, UFRJ}
-\date{Dezembro de 2026}
+% ---- Títulos de seção em negrito e caixa-alta (ABNT) ------------------------
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\bfseries}{\thesection}{0.5em}{\MakeUppercase}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+% Títulos sem número (REFERÊNCIAS): centralizados
+\titleformat{name=\section,numberless}{\normalfont\bfseries\filcenter}{}{0pt}{\MakeUppercase}
 
+\usepackage[hidelinks]{hyperref}
+
+% ---- Citações e referências no padrão ABNT (abnTeX2) ------------------------
+\usepackage[alf,abnt-emphasize=bf]{abntex2cite}
+
+% ---- Notas das tabelas do tinytable (mesmo ajuste do relatório) -------------
+% O tinytable grava as notas com rótulos vazios ({}, { }, {  }). Em versões
+% do tabularray como a de 2022, { } e {  } viram a mesma chave e a nota do
+% meio some. Aqui cada nota recebe uma chave única (inócuo nas versões novas).
+\ExplSyntaxOn
+\int_new:N \g_artigo_nota_int
+\cs_set_protected:Npn \__tblr_outer_gput_note:nn #1 #2
+  {
+    \int_gincr:N \g_artigo_nota_int
+    \tl_set:Nx \l_tmpa_tl { #1 - \int_use:N \g_artigo_nota_int }
+    \exp_args:NnV \__tblr_prop_gput:nnn { note } \l_tmpa_tl {#2}
+  }
+\cs_new_protected:Npn \NotaContem #1 #2 #3
+  { \tl_if_in:NnTF \InsertTblrNoteText {#1} {#2} {#3} }
+\ExplSyntaxOff
+
+% Rodapé das tabelas: a nota de fonte gravada pelo R é trocada por \fonteQcinco
+\DefTblrTemplate{note}{larga}{%
+  \noindent\makebox[\linewidth][c]{%
+    \parbox[t]{\textwidth}{\raggedright\small
+      \MapTblrNotes{\NotaContem{Fonte}{\fonteQcinco\par}{}}%
+      \MapTblrNotes{\NotaContem{Nota}{\InsertTblrNoteText\par}{}}%
+      \MapTblrNotes{\NotaContem{Fonte}{}{\NotaContem{Nota}{}{\InsertTblrNoteText\par}}}%
+    }}\par}
+\SetTblrTemplate{note}{larga}
+
+% ---- Comandos de tabela e figura --------------------------------------------
+% Enquanto o arquivo do R não existe, aparece uma caixa "pendente" no lugar,
+% para o .tex compilar desde já.
+\newcommand{\pendente}[1]{\fbox{\parbox{0.8\textwidth}{\centering\small
+  Pendente: \texttt{\detokenize{#1}} (gerado pelo \texttt{code/5\_q5\_mini\_artigo.R})}}}
+
+% \tabela[ajuste]{título}{rótulo}{arquivo .tex em output/tabelas}
+\newcommand{\tabela}[4][]{%
+  \begin{table}[H]
+    \caption{#2}\label{#3}
+    \centering\small
+    \IfFileExists{\TABDIR/#4}{%
+      \begingroup
+        \renewenvironment{table}[1][]{}{}%
+        #1%
+        \input{\TABDIR/#4}\par
+      \endgroup}{\pendente{#4}}
+  \end{table}}
+\newcommand{\tabelalarga}{\footnotesize\SetTblrInner[talltblr]{colsep=2pt}}
+
+% \figura[corte]{título}{rótulo}{arquivo .pdf em output/figuras}{nota}
+% [corte] = "esq. base dir. topo" em pt (tira a margem branca do R).
+% A fonte é sempre \fonteQcinco; {nota} pode ficar vazia.
+\newcommand{\figura}[5][0 0 0 0]{%
+  \begin{figure}[H]
+    \caption{#2}\label{#3}
+    \centering
+    \IfFileExists{../figuras/#4}%
+      {\includegraphics[width=0.85\textwidth,trim=#1,clip]{#4}}%
+      {\pendente{#4}}\par
+    \vspace{4pt}
+    {\raggedright\small \fonteQcinco\par
+     \if\relax\detokenize{#5}\relax\else #5\par\fi}
+  \end{figure}}
+
+% Fonte das tabelas e figuras. Pôr \cite{} quando a entrada do Comex Stat
+% estiver em referencias.bib (conferida).
+\newcommand{\fonteQcinco}{Fonte: elaborado pelos autores com dados do Comex Stat (MDIC), via Base dos Dados, e do Anexo I do Decreto nº 7.713/2012.}
+
+% =============================================================================
 \begin{document}
-\maketitle
 
-\begin{abstract}
-[Resumo em 4--5 frases: pergunta, método, resultado principal, falsificação.]
-\end{abstract}
+\begin{center}
+  {\large\bfseries [TÍTULO PROVISÓRIO] Compras públicas como política industrial: a inclusão de fármacos e medicamentos no Decreto 7.713/2012 e as importações brasileiras}\par
+  \vspace{8pt}
+  Eduardo Giacomolli \quad Henrique Tanabe Japiassú\par
+  {\small Instituto de Economia, Universidade Federal do Rio de Janeiro --- dezembro de 2026}
+\end{center}
 
+\noindent\textbf{Resumo:} % 4-5 frases: pergunta, dados, método, resultado principal, falsificação.
+
+\noindent\textbf{Palavras-chave:} margem de preferência; compras públicas; importações; DiD sintético.
+
+% =============================================================================
 \section{Introdução}
-% Item 1 do enunciado: pergunta clara + novidade (meia página).
+% Item 1 do enunciado, em meia página: pergunta (a inclusão no Anexo I reduziu
+% as importações?), novidade (dado de comércio por NCM-8 com SDID; efeito
+% ITT da inclusão), resultado principal e roteiro do artigo.
 
-\section{Dados}
+% =============================================================================
+\section{Contexto institucional e dados}
 
-\section{Estratégia de identificação}
-% Item 2: fonte de variação, hipótese-chave, estimando (ATE, ATT ou LATE).
-% -> 1a rodada do /brutal-reviewer SÓ nesta seção.
+\subsection{O Decreto 7.713/2012}
+% Margem de preferência nas compras federais; Grupos 1-6 e faixas (8%, 20%,
+% 20% + 5%); vigência (Decretos 8.225/2014 e 8.626/2015); só caps. 29 e 30.
 
+\subsection{Dados e amostra}
+% Comex Stat (importação FOB por NCM-8 e ano, 2007-2016); painel completado
+% com zero; correspondência 1:1 NCM 2007 -> 2012 (Rastreador NCM): 44 de 59
+% tratados, 31,1% do valor de 2012; piso de US$ 10 mil na média pré; outcome
+% y = importação / média 2007-2011; 44 tratados e 1.251 controles.
+
+% =============================================================================
+\section{Estratégia empírica}
+
+\subsection{Estratégia de identificação}
+% Item 2: fonte de variação, estimando (ATT da inclusão no Anexo I; ITT em
+% relação ao uso da margem), hipótese-chave e DAG (Figura 1), com o teste
+% que trata cada caminho. 1a rodada do /brutal-reviewer SÓ nesta subseção.
+
+\figura{Grafo acíclico dirigido (DAG) da inclusão no Anexo I sobre as importações}
+       {fig:dag}{q5_dag.pdf}
+       {Nota: D = inclusão no Anexo I; G = compras federais de produto nacional com a margem (não observado); Y = importação; S = seleção dos produtos; P = outras políticas (PDPs, PROCIS); A = anúncio das margens pela Lei 12.349/2010. Linha tracejada: associação sem relação causal direta.}
+
+\subsection{Estimação e inferência}
+% SDID (Arkhangelsky et al., 2021) com synthdid; TWFE como comparação;
+% EP placebo (principal) e jackknife; cluster por NCM no TWFE; IC 95% e MDE.
+
+% =============================================================================
 \section{Resultados}
-% Item 3: tabela principal com erros robustos ou clusterizados.
-% Item 5: figura (event study, rdplot, balanceamento ou similar).
 
+\subsection{Efeito principal}
+% Item 3 (Tabela 1) e item 5 (Figura 2).
+
+\tabela{Efeito da inclusão no Anexo I sobre as importações: SDID, TWFE e placebo de 2010}
+       {tab:principal}{q5_principal.tex}
+
+\figura{Importação normalizada dos tratados e do controle sintético do SDID, 2007--2016}
+       {fig:trajetoria}{q5_trajetoria.pdf}
+       {Nota: importação de cada NCM dividida pela sua média de 2007--2011; a linha vertical marca 2012.}
+
+\subsection{Robustez}
+% Tabela 2: as seis robustezes (i)-(vi) numa tabela só.
+
+\tabela[\tabelalarga]{Robustez: SDID em seis especificações alternativas}
+       {tab:robustez}{q5_robustez.tex}
+
+\subsection{Heterogeneidade}
+% Tabela 3: (a) cap. 29 x 30; (b) faixa 8%, 20%, 25%; z da diferença.
+
+\tabela{Heterogeneidade: SDID por capítulo e por faixa de margem}
+       {tab:heterogeneidade}{q5_heterogeneidade.tex}
+
+% =============================================================================
 \section{Teste de falsificação}
-% Item 4: balanceamento, placebo pré-tratamento, placebo em outro outcome ou densidade.
+% Item 4: placebo no tempo (pseudotratamento em 2010, dados de 2007-2011;
+% coluna da Tabela 1) e pré-coeficientes do event study (Apêndice A).
 
+% =============================================================================
 \section{Resposta ao parecerista}
-% Item 6: as 3 críticas mais importantes do /brutal-reviewer ou do Revisor 2.
-% Formato: Crítica | Diagnóstico | Resposta | Onde ver.
+% Item 6: as 3 críticas mais importantes do /brutal-reviewer sobre a
+% estratégia de identificação. Para cada uma: crítica, diagnóstico, o que
+% mudou (ou por que não mudou) e onde ver.
 
+% =============================================================================
 \section{Conclusão}
+% Resultado, limitações principais (PDPs, primeira etapa fraca, cobertura
+% de 31,1%) e o que fica para depois.
 
-\bibliographystyle{apalike}
+% =============================================================================
+% REFERÊNCIAS (ABNT)
+% =============================================================================
 \bibliography{referencias}
+
+% =============================================================================
+% APÊNDICE (fora do limite de 6 páginas)
+% =============================================================================
+\clearpage
+\appendix
+\titleformat{\section}{\normalfont\bfseries}{APÊNDICE \thesection\ --}{0.5em}{\MakeUppercase}
+\section{Tabelas e figuras complementares}
+% Só o que não cabe ou não faz sentido nas Tabelas 1-3 (mencionado no texto):
+% event study TWFE (figura e coeficientes), lista dos tratados com faixa de
+% margem e lista dos 15 códigos que saem pela NCM.
+
+\figura{\textit{Event study} por TWFE da importação normalizada}
+       {fig:es-twfe}{q5_es_twfe.pdf}
+       {Nota: coeficientes com intervalos de confiança de 95\% e erros clusterizados por NCM; efeitos fixos de NCM e de ano; referência: 2011.}
+
+\tabela{Tratados do Anexo I nos caps. 29 e 30: faixa de margem e situação na correspondência da NCM}
+       {tab:tratados}{q5_tratados.tex}
 
 \end{document}

@@ -39,4 +39,5 @@ As saídas do /brutal-reviewer e do "Revisor 2 do inferno" vão para `misc/quali
 - [05/12] Robustez (v) sem 2011 e 2012 no brief e no bloco 0e (`painel_v`, mesmos NCMs e mesmo y da principal).
 - [05/12] Heterogeneidade (cap. 29 × 30; faixa 8/20/25%), robustez (vi) sem "Outros" e cobertura dos tratados (31,1% do valor de 2012) no brief e no bloco 0e; LATE descartado.
 - [05/12] Placebo 2010 com o mesmo y da principal (sem renormalizar pela média 2007–2009).
-- [05/12] Pendências da Q5: bloco 1 (SDID e TWFE), falsificação (placebo 2010 e pré-coeficientes), figura, texto do `main.tex`, Resposta ao parecerista, `referencias.bib`.
+- [05/12] Brief com a organização do artigo; `main.tex` no formato do relatório (Times 12, ABNT, espaçamento simples), compilando com caixas "Pendente".
+- [05/12] Pendências da Q5: bloco 1 (SDID e TWFE), falsificação (placebo 2010 e pré-coeficientes), DAG e trajetória em PDF, texto do `main.tex`, Resposta ao parecerista, `referencias.bib`.

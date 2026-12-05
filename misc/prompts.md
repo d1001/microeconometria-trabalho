@@ -130,3 +130,26 @@ Diga se cada um é viável, com os números de tratados e controles. O que for v
 **O que fizemos com a resposta:** O Claude separou robustez (mesmo estimando, outra amostra) de heterogeneidade (um τ̂ por subgrupo de tratados) e conferiu as faixas no decreto: 8% no G1, 20% no G2 e G3, 25% no G5 e G6, com 2 códigos ambíguos (G1 e G2). Ficaram: cap. 29 × 30 com 22 e 22 tratados; faixas com 4, 29 e 9. Aceitamos que a faixa coincide com o tipo de produto e que as faixas pequenas têm MDE grande, e fixamos os dois cortes no brief antes de estimar. A robustez (vi) usa a descrição da NCM do Comex Stat (começa com "Outros"/"Outras") e fica com 32 tratados e 974 controles. Descartamos o LATE, porque a perda de tratados pela NCM é perda de amostra, não falta de adesão; no lugar, reportamos a cobertura: os 44 tratados respondem por 31,1% do valor importado em 2012 pelos 59 códigos do Anexo.
 
 ---
+
+## 2026-12-05 20:30 — [Eduardo] — [Claude Opus 5.5, Claude Code] — [etapa: desenho — DAG]
+**Prompt:**
+Etapa 8 — DAG. O brief já tem uma DAG? Se não tiver, inclua uma, mais ou menos assim:
+D (inclusão no Anexo I) -> G (compra pública) -> Y (importação)
+Confundidores: outras políticas (PDPs, PROCIS) e a seleção dos produtos pela expectativa de importação futura.
+
+**O que fizemos com a resposta:** O brief não tinha DAG. O Claude explicou que a DAG não é um teste de robustez e a colocou na Estratégia empírica, separando seleção (S) de outras políticas (P), marcando a ligação P–D como tracejada (andam juntas, mas uma não causa a outra) e acrescentando o anúncio das margens pela Lei 12.349/2010 (A), que gera antecipação em 2011. Aceitamos que o estimando é o efeito total de D (ITT), sem condicionar em G, que nem é observado. Cada caminho ficou ligado ao teste que o trata: S → pesos do SDID e robustez (ii); P → aberto, limitação principal; A → robustez (v) e placebo de 2010.
+
+---
+
+## 2026-12-05 20:43 — [Eduardo] — [Claude Opus 5.5, Claude Code] — [etapa: desenho e texto — organização do artigo]
+**Prompt:**
+Etapa 9 — organização do artigo. Atualize o brief e o main.tex juntos:
+1. A DAG fica na estratégia de identificação e é gerada no R.
+2. Uma tabela com todos os resultados de robustez e outra com todos os de heterogeneidade; o que não fizer sentido nelas vai para o apêndice e é só mencionado no texto.
+3. Coloque no brief a organização do artigo final em LaTeX, com uma seção de estratégia empírica, com base no relatório das Q1–Q4: figuras no padrão da Q4, gráficos ABNT em preto e branco e fonte de artigo (Times New Roman 12).
+4. Parta da estrutura que já está em output/artigo e vá melhorando junto com o brief.
+5. Registre este prompt e o anterior no prompts.md.
+
+**O que fizemos com a resposta:** A Estratégia empírica do brief foi dividida em identificação (com a DAG), estimação e inferência, testes, e tabelas e figuras. A Tabela 1 reúne o SDID, o TWFE e o placebo de 2010 (itens 3 e 4); a Tabela 2 reúne as robustezes (i)–(vi); a Tabela 3, a heterogeneidade. O event study e a lista de tratados foram para o apêndice. A DAG será feita com ggplot2, sem pacote novo. O main.tex passou a usar o preâmbulo do relatório (Times 12, margens ABNT, abntex2cite, título em cima e fonte embaixo); as tabelas e figuras ainda não feitas aparecem como caixas "Pendente", e o arquivo compila. Escolhemos espaçamento simples, e não 1,5 como no relatório, por causa do limite de 6 páginas.
+
+---
