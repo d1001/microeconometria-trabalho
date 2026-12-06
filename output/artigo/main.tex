@@ -144,16 +144,21 @@
 
 % =============================================================================
 \section{Introdução}
-% Item 1 do enunciado, em meia página: pergunta (a inclusão no Anexo I reduziu
-% as importações?), novidade (dado de comércio por NCM-8 com SDID; efeito
-% ITT da inclusão), resultado principal e roteiro do artigo.
+
+Na literatura de crescimento restrito pelo balanço de pagamentos, a composição das importações afeta o ritmo de crescimento que o equilíbrio externo permite. Segundo \citeonline{thirlwall1979}, tal ritmo, no longo prazo, se aproxima da razão entre o crescimento das exportações e a elasticidade-renda da demanda por importações. Na versão multissetorial de \citeonline{araujo2007}, essa elasticidade é uma média das elasticidades setoriais ponderada pela participação de cada setor nas importações, e \citeonline{gouvea2010} encontram evidência a favor dela em países da América Latina e da Ásia. O argumento fica aqui como motivação, já que o trabalho não mede efeito algum sobre a restrição externa.
+
+No caso da saúde, a abordagem do Complexo Econômico-Industrial da Saúde (CEIS) trata a indústria e os serviços do setor como um só complexo, em que o Estado é a figura forte da demanda. \citeonline{gadelha2003} o descreve como uma instância determinante da dinâmica industrial do complexo, graças ao seu poder de compra, de indução e de regulação, e já apontava a crescente vulnerabilidade externa da política de saúde. Entre as políticas que saíram dessa abordagem, \citeonline{gadelha2018} destacam o uso do poder de compra do Estado nas Parcerias para o Desenvolvimento Produtivo (PDPs). Os estudos mais recentes dão um quadro misto. De um lado, as grandes farmacêuticas nacionais ampliaram os esforços inovativos entre as Pintec de 2008 e 2014 \cite{paranhos2020}. De outro, os programas de financiamento da FINEP e do BNDES perderam, na implementação, o foco nas prioridades de saúde \cite{paranhos2021a}, e a indústria farmoquímica não acompanhou a farmacêutica, mesmo com a retomada da política industrial \cite{paranhos2021b}.
+
+A margem de preferência do Decreto 7.713/2012 é outro uso desse poder de compra, agora nas licitações federais de fármacos e medicamentos. As avaliações da política, contudo, olham para as próprias licitações \cite{spe2015} e esbarram na falta de dados sobre o uso efetivo da margem \cite{rauen2016}. Daí a pergunta deste trabalho: a inclusão de um fármaco ou medicamento no Anexo I do decreto reduziu as suas importações?
+
+Para responder, o trabalho troca as licitações pelo comércio exterior. Com dados de importação por NCM de 8 dígitos de 2007 a 2016, o DiD sintético (SDID) de \citeonline{arkhangelsky2021} compara os 44 NCMs tratados dos caps. 29 e 30 com uma combinação ponderada de 1.251 controles. Como não se observa o uso da margem em cada compra, estima-se o efeito da inclusão no Anexo I, ou seja, um efeito de intenção de tratar (ITT). Os resultados não trazem evidência de redução. A estimativa pontual é positiva (1,096 vez a média pré de cada produto), mas o intervalo de 95\% só exclui o zero com o erro-padrão placebo, e o sinal depende de poucos produtos. A seção 2 descreve o decreto e os dados; a 3, a estratégia empírica; a 4 e a 5, os resultados e o teste de falsificação; a 6 responde ao parecerista e a 7 conclui.
 
 % =============================================================================
 \section{Contexto institucional e dados}
 
 \subsection{O Decreto 7.713/2012}
 
-A Lei 12.349/2010 alterou a Lei de Licitações para permitir que a administração pública dê preferência a produtos nacionais mesmo quando mais caros, até uma margem definida por decreto para cada setor \cite{brasil2010lei12349}. No caso de fármacos e medicamentos, tal margem veio com o Decreto 7.713, de 3 de abril de 2012, que a aplicou aos produtos do seu Anexo I nas compras federais \cite{brasil2012decreto7713}. Cada código do Anexo pertence a um grupo com a sua faixa: 8\% no Grupo 1, 20\% nos Grupos 2 e 3 e 25\% nos Grupos 5 e 6 (20\% de margem normal e 5\% de adicional). Depois de duas prorrogações \cite{brasil2014decreto8225,brasil2015decreto8626}, a margem valeu até o fim de 2016 no Grupo 1 e até março de 2017 nos demais. Dos 66 NCMs do Anexo, 59 estão nos caps. 29 (fármacos) e 30 (medicamentos), e só eles entram no trabalho.
+A Lei 12.349/2010 alterou a Lei de Licitações para permitir que a administração pública dê preferência a produtos nacionais mesmo quando mais caros, até uma margem definida por decreto para cada setor \cite{brasil2010lei12349}. No caso de fármacos e medicamentos, tal margem veio com o Decreto 7.713, de 3 de abril de 2012, que a aplicou aos produtos do seu Anexo I nas compras federais \cite{brasil2012decreto7713}. Cada código do Anexo pertence a um grupo com a sua faixa: 8\% no Grupo 1, 20\% nos Grupos 2 a 4 e 25\% nos Grupos 5 e 6 (20\% de margem normal e 5\% de adicional). Depois de duas prorrogações \cite{brasil2014decreto8225,brasil2015decreto8626}, a margem valeu até o fim de 2016 no Grupo 1 e até março de 2017 nos demais. Dos 66 NCMs do Anexo, 59 estão nos caps. 29 (fármacos) e 30 (medicamentos), e só eles entram no trabalho.
 
 \subsection{Dados e amostra}
 
@@ -230,8 +235,8 @@ O /brutal-reviewer, rodado sobre o \textit{research brief} em 04/12/2026, antes 
 
 % =============================================================================
 \section{Conclusão}
-% Resultado, limitações principais (PDPs, primeira etapa fraca, cobertura
-% de 31,1%) e o que fica para depois.
+
+Os resultados não sugerem que a inclusão no Anexo I do Decreto 7.713/2012 tenha reduzido as importações dos 44 fármacos e medicamentos analisados. A estimativa do SDID é positiva, mas o intervalo de confiança só exclui o zero com o EP placebo, e o sinal depende de poucos produtos. Tal leitura tem três limites. O primeiro são as PDPs, que atingem produtos parecidos na mesma época e continuam como confundidor (F1). O segundo é a primeira etapa fraca: de janeiro de 2012 a julho de 2015, a margem só foi aplicada de fato em 85 de 2.337 lotes de fármacos e medicamentos (3,6\%), e os fornecedores nacionais venceram 72,0\% dos lotes, quase sempre sem precisar dela \cite{spe2015}. O terceiro é a cobertura, já que os 44 tratados somam só 31,1\% do valor importado em 2012 pelos 59 códigos do Anexo. Desse modo, não encontrar redução é compatível com uma margem que pesou em poucas compras, e o resultado nada diz, sozinho, sobre o uso do poder de compra do Estado no CEIS. Ficam para depois mapear as PDPs por NCM, usar como controle os produtos estratégicos do SUS que ficaram fora do Anexo e recuperar os códigos alterados pela NCM de 2012.
 
 % =============================================================================
 % REFERÊNCIAS (ABNT)
