@@ -43,7 +43,7 @@ O portal de dados do Prospera, indicado no enunciado (Portal de Prospera, `evalu
 
 **Tempo de execução.** A Q5 estima o DiD sintético (`synthdid`) em 13 amostras: a principal, as seis robustezes, os cinco subgrupos da heterogeneidade e o placebo de 2010. O erro-padrão placebo refaz cada estimação 200 vezes (cerca de 1 segundo por repetição com 1.251 controles), então a primeira rodada leva perto de 47 minutos. Cada resultado fica guardado em `tmp/q5_sdid_<espec>.rds` e, com esses arquivos, o `_master.R` inteiro roda em cerca de 4 minutos. Se a amostra mudar, o script para com erro em vez de usar um resultado velho; nesse caso, apague o `.rds` correspondente.
 
-**Saídas da Q5.** Tabelas `q5_principal.tex`, `q5_robustez.tex`, `q5_heterogeneidade.tex` e `q5_tratados.tex` em `output/tabelas/`; figuras `q5_dag.pdf`, `q5_trajetoria.pdf` e `q5_es_twfe.pdf` em `output/figuras/`.
+**Saídas da Q5.** Tabelas `q5_principal.tex`, `q5_robustez.tex`, `q5_heterogeneidade.tex` e `q5_tratados.tex` em `output/tabelas/`; figuras `q5_dag.pdf`, `q5_trajetoria.pdf` e `q5_es_twfe.pdf` em `output/figuras/`. Dois números da subseção 4.2 do artigo, o y médio pós do NCM 2937.19.90 (35,98) e a mediana dos controles (1,09), vêm de um diagnóstico feito à parte em 05/12 e ainda não são impressos pelo `5_q5_mini_artigo.R` (pendência do bloco 4); o λ de 2011 e o teste F dos pré-coeficientes saem no console do script.
 
 ## Ordem de execução
 
@@ -80,7 +80,7 @@ bibliografia/ textos das referências da Introdução e do contexto da Q5
 ```
 
 
-Na raiz também ficam `CLAUDE.md` e `RESEARCH_BRIEF.md`, que fazem parte do fluxo da Q5 descrito no Manual do Aluno (regras do projeto e resumo da pesquisa). Em `misc/` estão os entregáveis de IA da Q5: `prompts.md` (todos os prompts, em ordem), `REFLEXAO.md` (onde a IA errou e o que corrigimos), `MEMORY.md` (decisões tomadas ao longo do trabalho) e `quality_reports/` (saídas das revisões adversariais). A pasta `bibliografia/` guarda os textos das referências usadas na Introdução e no contexto institucional do mini-artigo (artigos, notas técnicas, o relatório da SPE/MF, as normas do Planalto e o README do clo-author), salvos para conferência; Araujo e Lima (2007) e Gouvêa e Lima (2010) estão nas versões abertas da ANPEC (2006 e 2009), porque as versões de revista são pagas.
+Na raiz também ficam `CLAUDE.md` e `RESEARCH_BRIEF.md`, que fazem parte do fluxo da Q5 descrito no Manual do Aluno (regras do projeto e resumo da pesquisa). Em `misc/` estão os entregáveis de IA da Q5: `prompts.md` (todos os prompts, em ordem), `REFLEXAO.md` (onde a IA errou e o que corrigimos), `MEMORY.md` (decisões tomadas ao longo do trabalho) e `quality_reports/` (saídas das revisões adversariais: a do brief, em 04/12, e a do artigo completo, em 06/12, cujas correções entraram no texto no mesmo dia). A pasta `bibliografia/` guarda os textos das referências usadas na Introdução e no contexto institucional do mini-artigo (artigos, notas técnicas, o relatório da SPE/MF, as normas do Planalto e o README do clo-author), salvos para conferência; Araujo e Lima (2007) e Gouvêa e Lima (2010) estão nas versões abertas da ANPEC (2006 e 2009), porque as versões de revista são pagas.
 
 ## Pacotes
 
