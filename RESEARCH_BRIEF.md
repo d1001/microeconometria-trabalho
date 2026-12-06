@@ -87,6 +87,7 @@ dados.
 3. RESEARCH_BRIEF.md: atualizado em 06/12 com o título definitivo e a organização final do artigo.
 4. main.tex: texto completo em 06/12; segunda rodada do /brutal-reviewer no rascunho completo feita em 06/12 (`misc/quality_reports/2026-12-06_brutal-reviewer_artigo.md`: nenhum FATAL, 10 MAJOR e 15 MINOR).
 5. main.tex: correções da rodada 2 aplicadas em 06/12, só no texto (ATT nomeado e hipótese completa na 3.1; peso do 2937.19.90; MDE lido na escala do outcome; leitura pelo EP jackknife; ajuste pré em parte mecânico; placebo de 2010 perto de 10%; novidade na Introdução; 12 + 3 tratados perdidos). Corpo em 6 páginas. Pendente: o bloco 4 do script gerar o 35,98 e o 1,09 da 4.2.
+6. Rodagem final em 06/12, numa cópia limpa do repositório (commit d743796, com `input/` e `tmp/`): o `_master.R` terminou sem erro em 3 min 22 s, sem consulta ao BigQuery; as 13 tabelas saíram idênticas às do repositório e as nove figuras com o mesmo conteúdo. O relatório das Q1-Q4 (20 páginas) e o artigo (12 páginas, Conclusão na p. 6) compilaram sem citação indefinida, "??" ou caixa "Pendente". Nenhum FATAL nem MAJOR novo. Pendências conhecidas: o bloco 4 ainda não imprime o 35,98 e o 1,09 da 4.2 (M10) e os dois commits de 25/11 que creditam o Claude.
 
 ## Seções FINAIS (não mexer)
 - (nenhuma ainda)

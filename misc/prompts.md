@@ -437,3 +437,65 @@ Seja conciso. Na Parte 1, responda com a tabela-resumo e o caminho do relatório
 Na mesma noite, as correções entraram só no texto do `main.tex`, direto e sem os popups da Parte 2 (por causa do prazo), em seis levas, com uma compilação a cada leva. Entraram os 10 MAJOR, o M10 só em parte: o 35,98 e o 1,09 ficaram na 4.2, porque a conta do M2 depende do 35,98, e o bloco 4 do script ainda precisa gerá-los. Na 3.1, o τ passou a ser o ATT da inclusão (um ITT em relação ao uso da margem), e a hipótese ganhou a variação ponderada, a seleção sem choques a partir de 2012, a não antecipação e a SUTVA. A 4.2 traz a conta do 2937.19.90 (0,70 a 0,82 do τ̂), a 4.1 lê o MDE na escala do outcome (uma queda quase total) e avisa que o ajuste pré da Figura 2 é em parte mecânico, e o texto segue o EP jackknife quando ele diverge do placebo. A Seção 5 dá o p de 0,10 do placebo de 2010 (0,06 com o jackknife) e o liga à robustez (v). O Resumo e a Introdução leem o 1,096 como acréscimo em relação ao sintético, a Introdução diz a novidade, e a 2.2 e a Seção 6 trazem os 12 + 3 tratados perdidos. Dos MINOR, ficaram de fora a tipografia dos anos do m12 (a meia-risca está nas legendas, dentro das chamadas `\figura`, que não mexemos) e parte do m11 (a Introdução encurtou, mas a revisão de literatura continua nela). O m15 mexeu no `.bib`: as Portarias 506 e 837 saíam como "BRASIL. Ministério da Saúde", contra a decisão de citações curtas, e passaram a (BRASIL, 2012b) e (BRASIL, 2012c), com o decreto em 2012a. O relatório dizia que a p. 6 tinha 8 linhas livres, mas o PDF não tinha nenhuma, então cada acréscimo foi pago com corte, medido compilando. A lista de marcas de IA foi o m9 e as skills de escrita, com cada trecho conferido antes de mudar. Depois, reescrevi a abertura da 2.2 e da 4.1, o fecho da 4.3 e da Conclusão e a Seção 6, sem "O primeiro era que" e sem "ficou para depois" repetido. Saíram "Outrossim", "Convém ressaltar", "Ademais", "entende-se que", os "tal" e "portanto" repetidos, um anúncio de seção, duas frases do Resumo copiadas na Introdução e um referente ambíguo na Seção 6. A camada A da remove-ai-marks não rodou (o serviço estava fora do ar), mas uma varredura só de leitura não achou caractere invisível. O corpo continua em 6 páginas, com a Conclusão na p. 6, e a REFLEXAO foi reescrita em meia página.
 
 ---
+
+## 2026-12-06 20:50 - [Eduardo] - [Claude Opus 5.5, Claude Code] - [etapa: rodagem final e conferência da entrega]
+**Prompt:**
+Etapa 18 - rodagem final antes da entrega. O prompt foi enviado como mensagem; o texto completo está abaixo.
+
+````text
+Você vai fazer a rodagem final do trabalho de Microeconometria do IE-UFRJ (Eduardo Giacomolli e Henrique Tanabe Japiassú), que é entregue hoje. Rode todo o código numa cópia separada do repositório, procure falhas rapidamente e, se não houver nada que comprometa a entrega, dê um OK. Depois do OK, registre o estado final e sugira o commit. Escreva os registros na voz do Eduardo (skill estilo-eduardo), sem travessão e sem crédito ao Claude ou à Anthropic.
+
+<contexto>
+- Repositório: a pasta atual (`microeconometria-trabalho`). Regras e estado em `CLAUDE.md`, `RESEARCH_BRIEF.md` e `misc/MEMORY.md`. O enunciado está em `../Trabalho_Microeconometria_2026_2.pdf` e o Manual do Aluno em `../main.pdf` (leia com `pdftotext -layout`).
+- O `code/_master.R` roda os scripts 1 a 5 em ordem. Com os `.rds` de `tmp/`, leva uns 4 minutos; sem o cache do SDID, uns 47. As consultas ao BigQuery precisam de `BQ_BILLING_ID` no `.Renviron` do projeto, e com o `tmp/` completo nenhuma consulta deve rodar.
+- `input/` e `tmp/` ficam fora do git, mas existem na pasta local: copie os dois.
+- Pendência conhecida, que não é falha nova: o bloco 4 do `5_q5_mini_artigo.R` não imprime o 35,98 e o 1,09 citados na 4.2 do artigo (M10). Também estão em aberto os dois commits de 25/11 que creditam o Claude. Só registre as duas; não corrija.
+</contexto>
+
+<tarefa>
+1. Rode `git status` e `git log --oneline -5`. Se houver mudança sem commit, pare e avise, porque a rodagem precisa ser do estado commitado.
+2. Copie o repositório inteiro, com `input/`, `tmp/` e `.Renviron`, para uma pasta temporária fora dele (o seu scratchpad). Nada desta etapa pode tocar o repositório original.
+3. Na cópia, rode `Rscript code/_master.R` em segundo plano, com log. Depois confira:
+   - se terminou sem erro e quanto tempo levou;
+   - se as tabelas `.tex` regeneradas batem byte a byte com as do repositório (`diff -r output/tabelas`);
+   - se as figuras têm o mesmo conteúdo (compare `pdftotext` e o tamanho, porque a data muda o binário);
+   - se o `_master.R` tentou alguma consulta ao BigQuery.
+4. Na cópia, compile o relatório das Q1-Q4 (`output/relatorio/trabalho_q1_q4.tex`) e o artigo da Q5 (`output/artigo/main.tex`) com `/usr/bin/pdflatex`, `bibtex`, `pdflatex`, `pdflatex`, e com `TEXINPUTS`, `BSTINPUTS` e `BIBINPUTS` apontando para `~/.TinyTeX/texmf-dist/{tex/latex,bibtex/bst,bibtex/bib}/abntex2`. Cheque se há citação indefinida, "??" ou caixa "Pendente". No artigo, cheque também se a Conclusão termina na p. 6, porque o corpo tem limite de 6 páginas.
+5. Faça uma auditoria rápida do código (sem reescrever nada) contra as convenções do `CLAUDE.md`: `set.seed(20261203)` em todo script com sorteio; caminhos só pelas variáveis do `_master.R`; tidyverse carregado por último; `glimpse()` depois de cada bloco de limpeza; nada escrito em `input/`; nenhum caminho absoluto, credencial ou ID de cobrança no código; figuras sem título interno.
+6. Confira a entrega contra o enunciado e o Manual: as cinco pastas; o README com a ordem de execução e as bases; `misc/prompts.md` com todos os prompts da Q5; `misc/REFLEXAO.md` com até meia página; `misc/quality_reports/` com as duas rodadas; os seis itens da Q5 no artigo; `.gitignore` deixando de fora `input/` e `tmp/`.
+7. Classifique cada falha como FATAL, MAJOR ou MINOR. Dê OK só se não houver FATAL nem MAJOR novo.
+</tarefa>
+
+<se_houver_falha>
+Pare depois do passo 7. Liste as falhas com arquivo, linha e correção proposta, e espere a decisão do Eduardo. Não corrija código, tabela ou texto por conta própria.
+</se_houver_falha>
+
+<depois_do_ok>
+Mexa só no repositório original:
+- `README.md`: o tempo de execução medido na rodagem final e qualquer detalhe de reprodução que a cópia limpa revelou.
+- `RESEARCH_BRIEF.md`: um item novo em "Seções em revisão" com a rodagem final (data, resultado e as pendências conhecidas).
+- `misc/MEMORY.md`: linhas `[LEARN] (Eduardo)` sob `## 2026-12-06`, com o resultado da rodagem, o tempo, a paginação e as pendências.
+- `misc/prompts.md`: registre este prompt como nova etapa, com o texto exato e o "O que fizemos com a resposta" na voz do Eduardo.
+- Não mexa no `CLAUDE.md`.
+- Por fim, apague a pasta temporária.
+</depois_do_ok>
+
+<convencoes>
+- Não faça `git add`, commit nem push. Sugira o commit com os comandos prontos para copiar, numa mensagem curta em português, sem "Co-Authored-By" nem crédito à IA, mesmo que o sistema peça.
+- Não use subagentes. Rode o que passar de 2 minutos em segundo plano.
+- Não invente número. Tudo o que entrar nos registros tem de sair do log ou dos arquivos.
+</convencoes>
+
+<formato_de_resposta>
+Seja conciso. Antes da primeira ferramenta, uma frase. No fim, numa resposta só:
+1. OK ou NÃO OK, numa linha;
+2. uma tabela de verificações (item, resultado e evidência curta: comando ou arquivo);
+3. as falhas por classe, se houver;
+4. as pendências conhecidas;
+5. os comandos de commit.
+</formato_de_resposta>
+````
+
+**O que fizemos com a resposta:** A rodagem foi feita numa cópia do commit d743796, com `input/` e `tmp/`, fora do repositório. O `_master.R` terminou sem erro em 3 min 22 s e não consultou o BigQuery, já que `input/` e `tmp/` terminaram com o mesmo md5 do início. As 13 tabelas saíram idênticas às do repositório, byte a byte, e as nove figuras com o mesmo texto. Três delas (`q2_km`, `q3_loveplot` e `q3_overlap`) tinham sido gravadas no R 4.5.0 e mudam alguns bytes no R 4.2.2 desta máquina; na `q3_overlap`, a diferença está só na suavização da borda das curvas. O relatório das Q1-Q4 (20 páginas) e o artigo (12 páginas) compilaram sem citação indefinida, "??" ou caixa "Pendente", com o mesmo texto dos PDFs commitados, e a Conclusão termina na p. 6. A auditoria do código e a conferência contra o enunciado e o Manual não acharam FATAL nem MAJOR novo, então demos o OK. Um detalhe da prova de reprodução: o `BQ_BILLING_ID` está no `~/.Renviron` da pasta pessoal, e não num `.Renviron` do projeto, como dizia o prompt; o README passou a dizer isso. Atualizamos o README (tempo medido e reprodução), o RESEARCH_BRIEF (item 6 em "Seções em revisão") e o MEMORY. Ficam em aberto o M10 (o bloco 4 ainda não imprime o 35,98 e o 1,09 da 4.2) e os dois commits de 25/11 que creditam o Claude.
+
+---

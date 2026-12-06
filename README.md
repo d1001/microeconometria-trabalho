@@ -19,6 +19,8 @@ As Q1, Q4 e Q5 leem arquivos de `input/`. Nas Q2 a Q5 os scripts baixam dados pe
 ```r
 Sys.setenv(BQ_BILLING_ID = "id-do-seu-projeto")
 ```
+
+O id também pode ficar numa linha `BQ_BILLING_ID=id-do-seu-projeto` do `~/.Renviron` (o arquivo da pasta pessoal, que o R lê ao abrir). Com o `tmp/` completo, nenhuma consulta roda: na rodagem final de 06/12, numa cópia limpa, `input/` e `tmp/` terminaram com o mesmo md5 do início.
 ### Nota sobre a base da Q1
 
 O portal de dados do Prospera, indicado no enunciado (Portal de Prospera, `evaluacion.prospera.gob.mx`) não está mais no ar. Usamos o `progresa_sample.csv`, uma versão pública dos dados da avaliação do Progresa que circula em cursos de econometria. 
@@ -41,7 +43,7 @@ O portal de dados do Prospera, indicado no enunciado (Portal de Prospera, `evalu
 
 **Rastreador NCM.** O arquivo não tem link fixo: o download sai da sessão do site. Para reproduzir, abrir o [Rastreador NCM](https://rastreadorncm.mdic.gov.br/), ir à aba "Download Completo", clicar em "NCM" e salvar o `ncm_completa.xlsx` em `input/`. A tabela liga cada código às versões da NCM de 1996 a 2022; usamos as colunas de 2007 e 2012 para tirar do painel os códigos que mudaram de conteúdo na adaptação ao SH2012.
 
-**Tempo de execução.** A Q5 estima o DiD sintético (`synthdid`) em 13 amostras: a principal, as seis robustezes, os cinco subgrupos da heterogeneidade e o placebo de 2010. O erro-padrão placebo refaz cada estimação 200 vezes (cerca de 1 segundo por repetição com 1.251 controles), então a primeira rodada leva perto de 47 minutos. Cada resultado fica guardado em `tmp/q5_sdid_<espec>.rds` e, com esses arquivos, o `_master.R` inteiro roda em cerca de 4 minutos. Se a amostra mudar, o script para com erro em vez de usar um resultado velho; nesse caso, apague o `.rds` correspondente.
+**Tempo de execução.** A Q5 estima o DiD sintético (`synthdid`) em 13 amostras: a principal, as seis robustezes, os cinco subgrupos da heterogeneidade e o placebo de 2010. O erro-padrão placebo refaz cada estimação 200 vezes (cerca de 1 segundo por repetição com 1.251 controles), então a primeira rodada leva perto de 47 minutos. Cada resultado fica guardado em `tmp/q5_sdid_<espec>.rds` e, com esses arquivos, o `_master.R` inteiro roda em cerca de 4 minutos (3 min 22 s na rodagem final de 06/12, numa cópia limpa do repositório com R 4.2.2). Nessa rodagem, as 13 tabelas saíram idênticas às do repositório, byte a byte, e as nove figuras com o mesmo conteúdo. Três delas (`q2_km.pdf`, `q3_loveplot.pdf` e `q3_overlap.pdf`) foram gravadas no R 4.5.0 e mudam alguns bytes no R 4.2.2, com o mesmo texto; na `q3_overlap.pdf` só muda a suavização da borda das curvas. Se a amostra mudar, o script para com erro em vez de usar um resultado velho; nesse caso, apague o `.rds` correspondente.
 
 **Saídas da Q5.** Tabelas `q5_principal.tex`, `q5_robustez.tex`, `q5_heterogeneidade.tex` e `q5_tratados.tex` em `output/tabelas/`; figuras `q5_dag.pdf`, `q5_trajetoria.pdf` e `q5_es_twfe.pdf` em `output/figuras/`. Dois números da subseção 4.2 do artigo, o y médio pós do NCM 2937.19.90 (35,98) e a mediana dos controles (1,09), vêm de um diagnóstico feito à parte em 05/12 e ainda não são impressos pelo `5_q5_mini_artigo.R` (pendência do bloco 4); o λ de 2011 e o teste F dos pré-coeficientes saem no console do script.
 
