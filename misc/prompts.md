@@ -162,3 +162,13 @@ Etapa 10 - modelos. O prompt foi enviado como arquivo e está inteiro em `misc/p
 **O que fizemos com a resposta:** O Claude rodou os blocos 0-0e (a base bateu: 12.950 linhas, 44 tratados, 1.251 controles e cobertura de 31,1%), os modelos no R e organizou o arquivo .tex. Eu revisei o código e a estrutura do TeX.
 
 ---
+
+## 2026-12-05 23:00 - [Eduardo] - [Claude Opus 5.5, Claude Code] - [etapa: auditoria, referências e fechamento do dia]
+**Prompt:**
+Etapa 11 - auditoria e correções. Pedidos em ordem, na mesma sessão da Etapa 10:
+agora antes de fecharmos a sessão checa se está tudo certo no trabalho, no repositório e tudo. amanhã rodo todos os códigos denovo para testar. não commite e altere nada, apenas aponte possiveis problemas
+
+
+**O que fizemos com a resposta:** O Claude a auditoria, rodou o `_master.R` inteiro numa cópia do repositório: tudo rodou em 3,5 minutos e as tabelas saíram idênticas. O `.bib` ganhou 18 referências conferidas na fonte (o Claude deixou fora o DOI do Chen e Roth, que não conseguiu confirmar), e a heterogeneidade passou a ter o p-valor de Holm, com o qual a diferença entre as faixas de 8% e 25% deixa de ser significativa (0,112). O Claude também escreveu o prompt de contexto para o Henrique continuar o texto em 06/12 (`misc/prompt_agente_q5_texto.md`).
+
+---
