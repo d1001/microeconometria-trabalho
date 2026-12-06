@@ -1,13 +1,13 @@
 # REFLEXAO.md - Onde a IA errou e o que corrigimos
 
-## Desenho e código (04 e 05/12)
+O Claude errou cedo. O primeiro brief, montado com as sugestões dele, tinha três falhas que o /brutal-reviewer classificou como FATAL em 04/12. A mais séria era o estimando, que misturava a margem de preferência com as Parcerias para o Desenvolvimento Produtivo (PDPs); passamos a estimar só o efeito da inclusão no Anexo I. O brief também dizia que o DiD sintético (SDID) corrigia a seleção dos tratados, o que ele não faz, e ignorava a mudança da NCM em 2012.
 
-O primeiro brief, montado a partir das sugestões do Claude, tinha três falhas que o /brutal-reviewer classificou como FATAL (`quality_reports/2026-12-04_brutal-reviewer_research-brief.md`). O estimando misturava a margem com as PDPs (F1), e por isso o tratamento passou a ser a inclusão no Anexo I, com as PDPs como confundidor nas Limitações. O brief dizia que o SDID corrigia a seleção dos tratados (F2): a frase saiu e criamos uma robustez só com NCMs exportadores. A NCM mudou em 2012 (F3), e ficamos só com os códigos de correspondência um para um. No código, a instalação do `synthdid` removeu o `ggplot2` (passamos a usar `remotes::install_github`, fixado num commit), e o Claude citou "34 SH6" quando a saída do R dava 23. Desde então, todo número é conferido no Console antes de entrar no texto.
+No código, instalar o `synthdid` apagou o `ggplot2`, e o Claude escreveu "34 SH6" quando o R mostrava 23. Desde então, conferimos cada número no Console antes de usá-lo.
 
-## Texto do artigo (06/12)
+No artigo, ele calculou mal o espaço duas vezes (numa delas, a Tabela 1 deixava 18 linhas em branco). Também atribuiu ao Estado um trecho de Gadelha (2003) que fala dos serviços de saúde e errou a página da tabela da SPE/MF. Achamos os dois erros relendo as fontes em `bibliografia/`.
 
-A primeira versão da estratégia de identificação veio longa e fora do estilo; descartamos e pedimos outra, e o Henrique reescreveu o esqueleto proposto. O Claude errou duas vezes a conta de espaço. De manhã, o excesso real passou muito do previsto, e as Tabelas 2 e 3 foram para o apêndice. À tarde, estimou os cortes sem ver que a Tabela 1, fixa no lugar, deixava 18 linhas em branco na p. 4, o que só se resolveu mudando-a de lugar. Na conferência das fontes, achamos dois erros da checagem da manhã: o trecho de Gadelha (2003) sobre compras fala dos serviços de saúde, e não do Estado, e a tabela do SPE/MF estava com a página errada.
+A segunda rodada viu o que nós não tínhamos visto. Um único NCM responde por 0,70 a 0,82 do efeito de 1,096, e o desenho só detectaria uma queda quase total das importações. O revisor também errou ao contar 8 linhas livres na p. 6; a compilação mostrou que não havia nenhuma.
 
-## Ainda em aberto
+Quando as sugestões conflitavam, venceram as decisões já fechadas e, depois, o limite de 6 páginas. Por isso o EP jackknife mudou a leitura do resultado, mas a tabela, que sai do código, continuou com o placebo.
 
-Dois commits de 25/11 creditam o Claude (um como autor e outro com a linha "Co-Authored-By"), erro dele no começo do trabalho.
+Ainda em aberto: dois commits de 25/11 creditam o Claude.
