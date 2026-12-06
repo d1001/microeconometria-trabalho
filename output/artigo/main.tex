@@ -192,7 +192,10 @@ Finalmente, os intervalos de confiança usam $\hat{\tau} \pm 1{,}96 \times \text
 \section{Resultados}
 
 \subsection{Efeito principal}
-% Item 3 (Tabela 1) e item 5 (Figura 2).
+
+A Tabela~\ref{tab:principal} reúne o resultado principal (a coluna do placebo de 2010 é discutida adiante, no teste de falsificação). O SDID estima $\hat{\tau} = 1{,}096$. Como o outcome é a importação dividida pela média de 2007-2011 do próprio NCM, isso significa que, no pós-período, os tratados importaram em média o equivalente a 1,096 vez essa média a mais do que o controle sintético (uma média entre NCMs, em que cada produto pesa o mesmo, e não o efeito sobre o volume total importado). Com o EP placebo (0,491), o intervalo de 95\% vai de 0,133 a 2,059 e exclui o zero; com o EP jackknife (0,908), quase o dobro, passa a incluí-lo. O TWFE chega a um valor próximo (0,963), porém com EP clusterizado de 0,873 e intervalo que também cobre o zero. Outrossim, o próprio $\hat{\tau}$ fica abaixo do MDE (1,376), ou seja, o desenho teria menos de 80\% de poder para detectar um efeito desse tamanho.
+
+O sinal, portanto, contraria a hipótese de redução que motivou a pergunta, dado que a estimativa pontual indica aumento das importações dos tratados. Tal aumento, contudo, exige cautela na interpretação. A Figura~\ref{fig:trajetoria} mostra que as duas trajetórias praticamente coincidem de 2007 a 2011, mas que os tratados ficam abaixo do sintético em 2012 e só se afastam dele a partir de 2013, com a distância crescendo até 2016. Dessa maneira, o efeito médio vem sobretudo dos últimos anos da janela. Ademais, todo o peso de tempo do SDID ficou em 2011 ($\lambda_{2011} = 1$), justamente o ano suspeito de antecipação, de forma que a comparação se apoia em um único ano do pré-período. As subseções seguintes testam essas fragilidades.
 
 \tabela{Efeito da inclusão no Anexo I sobre as importações: SDID, TWFE e placebo de 2010}
        {tab:principal}{q5_principal.tex}
@@ -202,27 +205,30 @@ Finalmente, os intervalos de confiança usam $\hat{\tau} \pm 1{,}96 \times \text
        {Nota: importação de cada NCM dividida pela sua média de 2007--2011; a linha vertical marca 2012.}
 
 \subsection{Robustez}
-% Tabela 2: as seis robustezes (i)-(vi) numa tabela só.
 
-\tabela[\tabelalarga]{Robustez: SDID em seis especificações alternativas}
-       {tab:robustez}{q5_robustez.tex}
+A Tabela~\ref{tab:robustez} (Apêndice A) repete o SDID em seis especificações. Sem os controles do mesmo SH6 de um tratado (i), $\hat{\tau}$ praticamente não muda (1,109), e sem 2011 e 2012 (v), com os pesos de tempo espalhados entre 2007 e 2010, sobe para 1,298 (intervalo de 0,248 a 2,349). Ou seja, o resultado não vem apenas da escolha de 2011 como base de comparação. As demais, entretanto, enfraquecem a leitura de aumento, visto que a estimativa cai para 0,838 só com NCMs exportados (ii), para 0,651 só com o cap. 30 (iii) e para $-0{,}158$ sem os códigos residuais (vi), todas com intervalos que incluem o zero. As duas últimas têm em comum a saída do 2937.19.90 (``Outros hormônios polipeptídeos''), cujo y médio no pós é de 35,98, contra uma mediana de 1,09 nos controles (embora mudem também outros NCMs e, portanto, não isolem o seu efeito). Já a (iv), sem o piso de US\$~10 mil, não é informativa (EP de 23,589). Logo, entende-se que o sinal positivo depende de poucos produtos, e o resultado principal é mais bem lido como ausência de evidência de redução das importações.
+
+
 
 \subsection{Heterogeneidade}
-% Tabela 3: (a) cap. 29 x 30; (b) faixa 8%, 20%, 25%; z da diferença.
 
-\tabela[\tabelalarga]{Heterogeneidade: SDID por capítulo e por faixa de margem}
-       {tab:heterogeneidade}{q5_heterogeneidade.tex}
+A Tabela~\ref{tab:heterogeneidade} (Apêndice A) divide os tratados nos dois cortes fixados antes da estimação, com p-valores corrigidos pelo método de \citeonline{holm1979} em duas famílias (subgrupos e diferenças). A estimativa é positiva nos dois capítulos, mas só é significativa no cap. 29 (1,362, com p de Holm de 0,007), que contém o 2937.19.90, e a diferença entre os capítulos não o é (p de Holm de 0,539). Por faixa de margem, a de 25\% concentra o maior efeito (2,500, com p de Holm de 0,003), mas a diferença em relação à de 8\% (só 4 tratados, com MDE de 3,149) deixa de ser significativa mesmo a 10\% com o ajuste (p de Holm de 0,112). Como a faixa coincide com o tipo de produto, a heterogeneidade é apenas descritiva e não indica que margens maiores produzam efeitos maiores.
 
 % =============================================================================
 \section{Teste de falsificação}
-% Item 4: placebo no tempo (pseudotratamento em 2010, dados de 2007-2011;
-% coluna da Tabela 1) e pré-coeficientes do event study (Apêndice A).
+
+O teste de falsificação principal é um placebo no tempo dentro do próprio SDID. Com os dados de 2007-2011 apenas, supõe-se que o tratamento começou em 2010 e, como o decreto ainda não existia, o efeito estimado deveria ser nulo. A última coluna da Tabela~\ref{tab:principal} mostra $\hat{\tau} = -0{,}177$, com intervalo de $-0{,}389$ a 0,034, que inclui o zero. Convém ressaltar que o MDE desse placebo (0,302) é bem menor que o efeito principal, ou seja, o teste teria poder para detectar uma diferença pré-existente do tamanho de $\hat{\tau}$. Os coeficientes anteriores a 2012 do \textit{event study} (Figura~\ref{fig:es-twfe}, Apêndice A) apontam na mesma direção, pois o teste de Wald conjunto dos quatro coeficientes de 2007 a 2010 não rejeita que sejam todos nulos (estatística de 1,573, com p = 0,179). Tais testes, contudo, têm alcance limitado \cite{roth2023}, já que só mostram que tratados e controles andavam juntos antes de 2012 e nada dizem sobre um choque que comece junto com o decreto, como as PDPs.
 
 % =============================================================================
 \section{Resposta ao parecerista}
-% Item 6: as 3 críticas mais importantes do /brutal-reviewer sobre a
-% estratégia de identificação. Para cada uma: crítica, diagnóstico, o que
-% mudou (ou por que não mudou) e onde ver.
+
+O /brutal-reviewer, rodado sobre o \textit{research brief} em 04/12/2026, antes de qualquer estimação, apontou três falhas fatais na estratégia de identificação (relatório completo em \texttt{misc/quality\_reports}).
+
+\textbf{F1. O estimando não estava identificado.} Na primeira versão, estimava-se o efeito de um ``pacote'' formado pela margem e pelas PDPs, embora os controles também recebessem PDPs. O estimando foi redefinido como o ATT da inclusão no Anexo I (ITT em relação ao uso da margem), escrito em resultados potenciais na estratégia de identificação, e as PDPs saíram dele para entrar na DAG como confundidor ($P$). A robustez sem os NCMs com PDP não foi feita, já que exigiria mapear cada parceria para NCM, de modo que tal caminho continua aberto e o sinal do viés é discutido no texto.
+
+\textbf{F2. Os tratados foram escolhidos pela trajetória esperada.} O brief afirmava que o SDID resolvia a seleção, o que ele não faz. A frase saiu, a hipótese passou a dizer explicitamente que a escolha não depende de choques posteriores a 2012, e a robustez (ii), só com NCMs exportados em 2007-2011, entrou como \textit{proxy} de capacidade nacional. O controle formado pelos produtos estratégicos do SUS que ficaram fora do Anexo \cite{ms2008portaria978} ficou para depois.
+
+\textbf{F3. A NCM muda no ano do tratamento.} A adaptação ao SH2012 \cite{camex2011res94} vale desde janeiro de 2012. A amostra passou a usar só os códigos com correspondência um para um entre a NCM 2007 e a de 2012 \cite{rastreadorncm}, o que deixa 44 dos 59 tratados (31,1\% do valor importado em 2012 pelos 59 códigos), e a robustez (vi) tira os códigos residuais, mais sujeitos a mudar de conteúdo sem mudar de número. Agregar os códigos alterados em grupos de correspondência, o que recuperaria os 15 tratados perdidos, ficou para depois. Assim sendo, entende-se que as três críticas mudaram o desenho, mas F1 e F2 continuam sendo as principais limitações do trabalho.
 
 % =============================================================================
 \section{Conclusão}
@@ -244,6 +250,12 @@ Finalmente, os intervalos de confiança usam $\hat{\tau} \pm 1{,}96 \times \text
 % Só o que não cabe ou não faz sentido nas Tabelas 1-3 (mencionado no texto):
 % event study TWFE (figura e coeficientes), lista dos tratados com faixa de
 % margem e lista dos 15 códigos que saem pela NCM.
+
+\tabela[\tabelalarga]{Robustez: SDID em seis especificações alternativas}
+       {tab:robustez}{q5_robustez.tex}
+       
+\tabela[\tabelalarga]{Heterogeneidade: SDID por capítulo e por faixa de margem}
+       {tab:heterogeneidade}{q5_heterogeneidade.tex}
 
 \figura{\textit{Event study} por TWFE da importação normalizada}
        {fig:es-twfe}{q5_es_twfe.pdf}
