@@ -1,8 +1,9 @@
 # =============================================================================
-# 3_q3_matching_dml.R — Questao 3: Bolsa Familia e frequencia escolar
+# 3_q3_matching_dml.R - Questao 3: Bolsa Familia e frequencia escolar
 # Objetivo : propensity score/overlap, matching 1:1, IPW, DML e comparacao.
 #            Identificacao por selecao em observaveis (CIA).
-# Autores  : Henrique Tanabe Japiassú (responsavel) — revisao: Eduardo Giacomolli
+# Autores  : Henrique Tanabe Japiassú (responsavel) - revisao: Eduardo Giacomolli
+# Data     : criado em 25/11/2026; ultima revisao em 04/12/2026
 # Inputs   : BigQuery br_ibge_pnadc.rendimentos_outras_fontes e microdados (2019, 1a visita)
 # Outputs  : tmp/q3_pnad.rds; output/figuras/q3_overlap.pdf, q3_loveplot.pdf;
 #            output/tabelas/q3_comparacao.tex

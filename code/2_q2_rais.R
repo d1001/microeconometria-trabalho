@@ -1,8 +1,9 @@
 # =============================================================================
-# 2_q2_rais.R — Questao 2: variavel binaria e duracao (RAIS 2019, RJ)
+# 2_q2_rais.R - Questao 2: variavel binaria e duracao (RAIS 2019, RJ)
 # Objetivo : LPM/logit/probit (AME), Kaplan-Meier + log-rank, Cox.
 #            Questao DESCRITIVA: coeficientes = associacoes, nao efeitos causais.
-# Autores  : Henrique Tanabe Japiassú (responsavel) — revisao: Eduardo Giacomolli
+# Autores  : Henrique Tanabe Japiassú (responsavel) - revisao: Eduardo Giacomolli
+# Data     : criado em 25/11/2026; ultima revisao em 04/12/2026
 # Inputs   : BigQuery br_me_rais.microdados_vinculos (via basedosdados)
 # Outputs  : tmp/q2_rais.rds; output/tabelas/q2_ame.tex, q2_cox.tex;
 #            output/figuras/q2_km.pdf

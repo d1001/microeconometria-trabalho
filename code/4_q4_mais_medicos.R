@@ -1,7 +1,8 @@
 # =============================================================================
-# 4_q4_mais_medicos.R — Questao 4: DiD moderno (Mais Medicos)
+# 4_q4_mais_medicos.R - Questao 4: DiD moderno (Mais Medicos)
 # Objetivo : event study TWFE e Callaway-Sant'Anna (adesao escalonada 2013-2015).
-# Autores  : Eduardo Giacomolli (responsavel) — revisao: Henrique Tanabe Japiassú
+# Autores  : Eduardo Giacomolli (responsavel) - revisao: Henrique Tanabe Japiassú
+# Data     : criado em 25/11/2026; ultima revisao em 04/12/2026
 # Inputs   : input/SIA (DATASUS)/sia_ab_2010.csv a sia_ab_2018.csv (TabNet);
 #            input/ppf_mais_medicos_serie_historica.csv (Ministerio da Saude);
 #            BigQuery br_ibge_populacao.municipio (via basedosdados)
