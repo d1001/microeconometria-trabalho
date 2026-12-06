@@ -14,7 +14,7 @@ Professores: Vitor Pereira e Romero Rocha
 | Q4 | SIA-SUS 2010 a 2018: atendimentos de atenção básica (quantidade aprovada) por município e ano; população municipal do IBGE; série histórica do Programa Mais Médicos (médicos ativos por município) | SIA: [TabNet do DATASUS](https://datasus.saude.gov.br/acesso-a-informacao/producao-ambulatorial-sia-sus/) (ver nota abaixo). População: basedosdados.org, tabela `br_ibge_populacao.municipio`. Mais Médicos: [Portal de Dados Abertos do SUS](https://dadosabertos.saude.gov.br/dataset/programa-mais-medicos-pmm), arquivo `ppf_mais_medicos_serie_historica.csv` (salvo em `input/`) |
 | Q5 | Comex Stat (MDIC): importações (2007 a 2016) e exportações (2007 a 2011) por NCM de 8 dígitos e ano, caps. 29 e 30; correspondência entre as versões da NCM (2007 e 2012); descrição de cada NCM | Comex Stat: basedosdados.org, conjunto `br_me_comex_stat`; descrição: tabela `br_bd_diretorios_mundo.nomenclatura_comum_mercosul`. Correspondência: [Rastreador NCM](https://rastreadorncm.mdic.gov.br/) da SE-Camex (ver nota abaixo) |
 
-As Q1 e Q4 leem arquivos de `input/`. Nas Q2 a Q4 os scripts baixam dados pelo BigQuery e guardam as bases em `tmp/`. Para isso é preciso um projeto no Google Cloud com o BigQuery ativo e o id dele definido na sessão do R antes de rodar (não vai para o git):
+As Q1, Q4 e Q5 leem arquivos de `input/`. Nas Q2 a Q5 os scripts baixam dados pelo BigQuery e guardam as bases em `tmp/`; se o `.rds` já estiver em `tmp/`, a consulta não roda de novo. Para isso é preciso um projeto no Google Cloud com o BigQuery ativo e o id dele definido na sessão do R antes de rodar (não vai para o git):
 
 ```r
 Sys.setenv(BQ_BILLING_ID = "id-do-seu-projeto")
@@ -40,6 +40,10 @@ O portal de dados do Prospera, indicado no enunciado (Portal de Prospera, `evalu
 ### Nota sobre as bases da Q5
 
 **Rastreador NCM.** O arquivo não tem link fixo: o download sai da sessão do site. Para reproduzir, abrir o [Rastreador NCM](https://rastreadorncm.mdic.gov.br/), ir à aba "Download Completo", clicar em "NCM" e salvar o `ncm_completa.xlsx` em `input/`. A tabela liga cada código às versões da NCM de 1996 a 2022; usamos as colunas de 2007 e 2012 para tirar do painel os códigos que mudaram de conteúdo na adaptação ao SH2012.
+
+**Tempo de execução.** A Q5 estima o DiD sintético (`synthdid`) em 13 amostras: a principal, as seis robustezes, os cinco subgrupos da heterogeneidade e o placebo de 2010. O erro-padrão placebo refaz cada estimação 200 vezes (cerca de 1 segundo por repetição com 1.251 controles), então a primeira rodada leva perto de 47 minutos. Cada resultado fica guardado em `tmp/q5_sdid_<espec>.rds` e, com esses arquivos, o `_master.R` inteiro roda em cerca de 4 minutos. Se a amostra mudar, o script para com erro em vez de usar um resultado velho; nesse caso, apague o `.rds` correspondente.
+
+**Saídas da Q5.** Tabelas `q5_principal.tex`, `q5_robustez.tex`, `q5_heterogeneidade.tex` e `q5_tratados.tex` em `output/tabelas/`; figuras `q5_dag.pdf`, `q5_trajetoria.pdf` e `q5_es_twfe.pdf` em `output/figuras/`.
 
 ## Ordem de execução
 
