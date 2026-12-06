@@ -379,3 +379,41 @@ res_robustez <- bind_rows(
   sdid_q5(painel_v,                    "rob_v"),
   sdid_q5(filter(painel, !outros),     "rob_vi"))
 res_robustez
+
+# ---- 1c. Heterogeneidade ----------------------------------------------------
+# Heterogeneidade = o efeito e diferente entre tipos de tratado? Calcula um
+# tau so com um subgrupo de tratados, sempre contra os mesmos 1.251 controles.
+# filter(!tratado | condicao) le-se "fica se NAO e tratado OU se cumpre a
+# condicao": todos os controles ficam, e dos tratados so os do subgrupo.
+# (Nos controles a faixa e NA, mas como !tratado ja e TRUE, eles ficam.)
+#   (a) cap. 29 (farmacos) x cap. 30 (medicamentos);
+#   (b) faixa de margem 8%, 20% e 25%. Os 2 tratados com faixa "8% e 20%"
+#       nao entram em nenhum grupo do corte (b).
+res_het <- bind_rows(
+  sdid_q5(filter(painel, !tratado | cap == "29"),    "het_cap29"),
+  sdid_q5(filter(painel, !tratado | cap == "30"),    "het_cap30"),
+  sdid_q5(filter(painel, !tratado | faixa == "8%"),  "het_f08"),
+  sdid_q5(filter(painel, !tratado | faixa == "20%"), "het_f20"),
+  sdid_q5(filter(painel, !tratado | faixa == "25%"), "het_f25"))
+res_het
+
+# Os taus de dois subgrupos sao diferentes de verdade ou so por acaso?
+#   z = (tau1 - tau2) / raiz(EP1^2 + EP2^2): a diferenca dividida pelo seu
+#   EP. Se |z| > 1,96, a diferenca e significativa a 5%. O p-valor vem da
+#   normal: 2 * pnorm(-|z|). A conta supoe os dois taus independentes, o que
+#   nao e exato porque os controles sao os mesmos (limitacao no brief).
+# tribble() escreve a tabela dos pares a comparar linha por linha; os
+# left_join() trazem o tau e o EP de cada lado do par.
+dif_het <- tribble(
+  ~g1,         ~g2,
+  "het_cap29", "het_cap30",
+  "het_f08",   "het_f20",
+  "het_f08",   "het_f25",
+  "het_f20",   "het_f25") %>%
+  left_join(select(res_het, g1 = espec, tau1 = tau, ep1 = ep_placebo), by = "g1") %>%
+  left_join(select(res_het, g2 = espec, tau2 = tau, ep2 = ep_placebo), by = "g2") %>%
+  mutate(dif    = tau1 - tau2,
+         ep_dif = sqrt(ep1^2 + ep2^2),
+         z      = dif / ep_dif,
+         p      = 2 * pnorm(-abs(z)))
+dif_het
