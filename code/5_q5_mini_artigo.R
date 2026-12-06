@@ -8,7 +8,7 @@
 #            (nomenclatura_comum_mercosul); input/ncm_completa.xlsx
 #            (Rastreador NCM)
 # Outputs  : tmp/q5_importacao.rds, tmp/q5_exportacao.rds,
-#            tmp/q5_ncm_desc.rds;
+#            tmp/q5_ncm_desc.rds, tmp/q5_sdid_<espec>.rds (cache do SDID);
 #            output/tabelas/q5_*.tex; output/figuras/q5_*.pdf
 # Fluxo IA : prompts em misc/prompts.md; decisoes em misc/MEMORY.md
 # =============================================================================
@@ -242,8 +242,118 @@ stopifnot(all(count(painel_v, ncm)$n == 8))     # painel balanceado
 glimpse(painel_v)
 painel_v %>% distinct(ncm, tratado) %>% count(tratado)   # (v)
 
-# ---- 1. Tabela principal (erros robustos ou clusterizados) -----------------
+# ---- 1. SDID principal e TWFE -----------------------------------------------
+# Ideia do SDID (DiD sintetico) em palavras simples:
+#   - Queremos saber o que teria acontecido com a importacao dos tratados se o
+#     decreto nao existisse. Isso nao se observa, entao fabricamos um
+#     "controle sintetico": uma media ponderada dos NCMs de controle, com
+#     pesos (omega) escolhidos para que a media dos controles ande junto com
+#     a media dos tratados antes de 2012.
+#   - Alem dos pesos nos NCMs, o SDID da pesos aos anos pre (lambda): escolhe
+#     quais anos de 2007-2011 servem melhor de "antes" na comparacao.
+#   - O efeito (tau) e uma diferenca-em-diferencas: (tratados depois - antes)
+#     menos (sintetico depois - antes). Se tau = 0,5, a importacao dos
+#     tratados ficou 0,5 vez a media pre deles acima do que o sintetico preve.
+#
+# Erro-padrao (EP): mede quanto o tau mudaria por puro acaso. Duas contas:
+#   - Placebo (EP principal): finge que alguns controles, sorteados, sao os
+#     "tratados" e recalcula o tau; repete 200 vezes. Como esses falsos
+#     tratados nao receberam o decreto, a variacao desses taus falsos mostra
+#     o tamanho do acaso. Por ser sorteio, o set.seed() vem logo antes: assim
+#     o mesmo sorteio se repete sempre que alguem rodar o codigo.
+#   - Jackknife (conferencia): tira um NCM por vez, recalcula o tau e ve
+#     quanto ele mexe. Se um NCM sozinho muda muito o tau, o EP sobe.
+# IC de 95% = tau +- 1,96 x EP: faixa de valores compativeis com os dados.
+# MDE = 2,8 x EP: menor efeito que o desenho conseguiria detectar na maioria
+#   das vezes (80% de poder, teste de 5%). Serve para ler um resultado nulo.
 
-# ---- 2. Teste de falsificacao ----------------------------------------------
+# sdid_q5(): funcao que fazemos uma vez e usamos em todas as amostras.
+# Entra: um painel (colunas ncm, ano, y, tratado), um nome curto (espec) e o
+#   ano em que o tratamento comeca (2012; no placebo no tempo, 2010).
+# Sai: uma linha com tau, os dois EPs, o IC, o MDE e quantos NCMs entraram.
+sdid_q5 <- function(dados, espec, ano_trat = 2012) {
+  # Arquivo onde o resultado fica guardado (cache). O placebo e lento (~1 s
+  # por repeticao, ~4 min por amostra): roda uma vez e depois so le.
+  arq <- file.path(TMPDIR, paste0("q5_sdid_", espec, ".rds"))
+  # D = 1 quando o NCM e tratado E o ano ja e de tratamento; 0 no resto.
+  # as.data.frame(): o synthdid nao entende tibble (acusa "no variation in
+  # treatment"), entao convertemos para data.frame comum.
+  df <- dados %>%
+    transmute(ncm, ano, y, D = as.integer(tratado & ano >= ano_trat)) %>%
+    as.data.frame()
+  # panel.matrices() vira a tabela "longa" numa matriz Y: uma linha por NCM,
+  # uma coluna por ano, com os tratados nas ultimas linhas. Tambem devolve
+  # N0 (numero de controles) e T0 (numero de anos antes do tratamento).
+  setup <- panel.matrices(df, unit = "ncm", time = "ano",
+                          outcome = "y", treatment = "D")
+  # So calcula se o arquivo ainda nao existe
+  if (!file.exists(arq)) {
+    # synthdid_estimate(): acha os pesos omega e lambda e calcula o tau
+    est <- synthdid_estimate(setup$Y, setup$N0, setup$T0)
+    # vcov() devolve a variancia; a raiz quadrada e o EP. O padrao do vcov()
+    # e outro metodo (bootstrap), por isso dizemos qual queremos.
+    set.seed(20261203)
+    ep_placebo <- sqrt(vcov(est, method = "placebo"))
+    ep_jack    <- sqrt(vcov(est, method = "jackknife"))
+    saveRDS(list(est = est, ep_placebo = ep_placebo, ep_jack = ep_jack), arq)
+  }
+  res <- readRDS(arq)
+  # Trava de seguranca: o arquivo guardado tem que ser da mesma amostra (a
+  # mesma matriz Y). Se alguem mudar a amostra e esquecer de apagar o .rds,
+  # o script para aqui em vez de usar um resultado velho.
+  stopifnot(identical(attr(res$est, "setup")$Y, setup$Y))
+  # Monta a linha de resultado. Em tibble(), uma coluna pode usar a anterior
+  # (o IC e o MDE usam o tau e o ep_placebo calculados logo acima).
+  tibble(espec,
+         tau        = as.numeric(res$est),
+         ep_placebo = as.numeric(res$ep_placebo),
+         ep_jack    = as.numeric(res$ep_jack),
+         ic_inf     = tau - 1.96 * ep_placebo,
+         ic_sup     = tau + 1.96 * ep_placebo,
+         mde        = 2.8 * ep_placebo,
+         n_trat     = nrow(setup$Y) - setup$N0,   # linhas da matriz - controles
+         n_ctrl     = setup$N0)
+}
 
-# ---- 3. Figura --------------------------------------------------------------
+# Especificacao principal: 44 tratados e 1.251 controles, pre 2007-2011
+res_principal <- sdid_q5(painel, "principal")
+res_principal
+
+# Le o objeto guardado para olhar os pesos (usado tambem na Figura 2):
+#   lambda: peso de cada ano pre (soma 1);
+#   omega: peso de cada controle; mostramos os 10 maiores.
+est_principal <- readRDS(file.path(TMPDIR, "q5_sdid_principal.rds"))$est
+round(attr(est_principal, "weights")$lambda, 3) %>%
+  setNames(2007:2011)
+summary(est_principal)$controls %>% head(10)
+
+# TWFE (regressao com efeitos fixos), o metodo "classico", para comparar.
+#   | ncm + ano: efeitos fixos. O de NCM tira o nivel proprio de cada produto;
+#     o de ano tira choques que atingem todos no mesmo ano (ex.: cambio).
+#   cluster = ~ncm: o EP considera que os 10 anos do mesmo NCM nao sao
+#     independentes entre si (erros "agrupados" por NCM).
+# (1) Event study: um coeficiente por ano para os tratados, sempre medido
+#     contra 2011 (ultimo ano antes do decreto, ref = 2011). Os anos antes de
+#     2011 servem de teste: se o decreto nao tinha comecado, deveriam ser ~0.
+es_twfe <- feols(y ~ i(ano, tratado, ref = 2011) | ncm + ano,
+                 cluster = ~ncm, data = painel)
+summary(es_twfe)
+
+# (2) Efeito medio: um coeficiente so, para D = 1 nos tratados em 2012-2016
+twfe <- feols(y ~ D | ncm + ano, cluster = ~ncm,
+              data = mutate(painel, D = as.integer(tratado & pos)))
+summary(twfe)
+
+# Poe o TWFE no mesmo formato da sdid_q5(), para entrar na Tabela 1. Aqui o
+# EP e o clusterizado por NCM (fica na coluna ep_placebo so para a tabela
+# ter a mesma estrutura) e nao existe jackknife (NA).
+res_twfe <- tibble(espec      = "twfe",
+                   tau        = unname(coef(twfe)["D"]),
+                   ep_placebo = unname(se(twfe)["D"]),
+                   ep_jack    = NA_real_,
+                   ic_inf     = tau - 1.96 * ep_placebo,
+                   ic_sup     = tau + 1.96 * ep_placebo,
+                   mde        = 2.8 * ep_placebo,
+                   n_trat     = n_distinct(painel$ncm[painel$tratado]),
+                   n_ctrl     = n_distinct(painel$ncm[!painel$tratado]))
+res_twfe
