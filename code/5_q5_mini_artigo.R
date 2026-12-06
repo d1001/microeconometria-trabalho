@@ -451,3 +451,142 @@ coef_es %>% filter(ano <= 2011)
 # entre tratados e controles antes do decreto. keep escolhe os coeficientes
 # pelo nome (expressao regular: anos 2007, 2008, 2009 e 2010).
 wald(es_twfe, keep = "^ano::20(07|08|09|10):")
+
+# ---- 3. Figuras -------------------------------------------------------------
+# Padrao grafico da Q4: PDF de 7 x 4,5 polegadas, sem titulo (vai no
+# \caption do LaTeX), preto e branco (series separadas por tipo de linha e
+# tons de cinza) e fonte serifada (Times). tema_q5 guarda esse visual para
+# reaproveitar em todas as figuras.
+tema_q5 <- theme_bw(base_size = 12, base_family = "serif") +
+  theme(panel.grid.minor = element_blank(),
+        legend.position  = "bottom",
+        legend.title     = element_blank())
+
+# Figura 1: DAG (diagrama das relacoes causais), feita so com ggplot2.
+# Cada no e um circulo numa posicao fixa (x, y) escolhida a mao; cada seta
+# liga dois nos. Tabelas usadas:
+#   nos: letra, posicao, texto explicativo e onde o texto fica (xl, yl, hj e
+#     vj dizem o lado: hj = 1 encosta a direita, 0 a esquerda, 0,5 centra).
+#   circulos: 100 pontos em volta de cada no, para desenhar o circulo como
+#     poligono (assim o raio r fica na mesma unidade dos eixos).
+#   arestas: de onde sai e onde chega cada ligacao. As setas sao encurtadas
+#     em r nas duas pontas para parar na borda do circulo, e nao no centro.
+# G tem fundo cinza porque nao e observado. P - D e tracejada e sem ponta:
+# andam juntas, mas uma nao causa a outra.
+r <- 0.32
+nos <- tribble(
+  ~no, ~x, ~y,   ~rotulo,                                             ~xl,   ~yl,   ~hj, ~vj,
+  "D", 0,  0,    "Inclusão no\nAnexo I",                               -0.45, 0,     1,   0.5,
+  "G", 2,  0,    "Compras federais com a\nmargem (não observado)",     2,     -0.45, 0.5, 1,
+  "Y", 4,  0,    "Importação",                                         4.45,  0,     0,   0.5,
+  "S", 2,  1.8,  "Seleção dos produtos\n(SUS, capacidade nacional)",   2,     2.25,  0.5, 0,
+  "P", 2,  -1.8, "Outras políticas\n(PDPs, PROCIS)",                   2,     -2.25, 0.5, 1,
+  "A", 4,  1.8,  "Lei 12.349/2010\n(antecipação em 2011)",             4.45,  1.8,   0,   0.5)
+
+circulos <- nos %>%
+  mutate(t = list(seq(0, 2 * pi, length.out = 100))) %>%
+  unnest(t) %>%
+  mutate(cx = x + r * cos(t), cy = y + r * sin(t))
+
+arestas <- tribble(
+  ~de, ~para, ~tipo,
+  "D", "G",   "causal",
+  "G", "Y",   "causal",
+  "S", "D",   "causal",
+  "S", "Y",   "causal",
+  "P", "Y",   "causal",
+  "A", "Y",   "causal",
+  "P", "D",   "associacao") %>%
+  left_join(select(nos, de = no, x0 = x, y0 = y), by = "de") %>%
+  left_join(select(nos, para = no, x1 = x, y1 = y), by = "para") %>%
+  mutate(d  = sqrt((x1 - x0)^2 + (y1 - y0)^2),        # comprimento da ligacao
+         xa = x0 + r * (x1 - x0) / d, ya = y0 + r * (y1 - y0) / d,
+         xb = x1 - r * (x1 - x0) / d, yb = y1 - r * (y1 - y0) / d)
+
+fig_dag <- ggplot() +
+  geom_segment(data = filter(arestas, tipo == "causal"),
+               aes(x = xa, y = ya, xend = xb, yend = yb),
+               arrow = arrow(length = unit(0.1, "inches"), type = "closed"),
+               linewidth = 0.4) +
+  geom_segment(data = filter(arestas, tipo == "associacao"),
+               aes(x = xa, y = ya, xend = xb, yend = yb),
+               linetype = "dashed", linewidth = 0.4) +
+  geom_polygon(data = circulos, aes(cx, cy, group = no, fill = no == "G"),
+               colour = "black", linewidth = 0.4) +
+  scale_fill_manual(values = c(`FALSE` = "white", `TRUE` = "grey85"),
+                    guide = "none") +
+  geom_text(data = nos, aes(x, y, label = no), family = "serif", size = 5.5) +
+  geom_text(data = nos, aes(xl, yl, label = rotulo, hjust = hj, vjust = vj),
+            family = "serif", size = 4, lineheight = 0.9) +
+  coord_fixed(xlim = c(-1.9, 5.9), ylim = c(-2.8, 2.8), clip = "off") +
+  theme_void(base_family = "serif")
+fig_dag
+
+pdf(file.path(FIGDIR, "q5_dag.pdf"), width = 7, height = 4.5)
+print(fig_dag)
+dev.off()
+
+# Figura 2: trajetoria dos tratados x controle sintetico (SDID principal).
+#   Y: matriz NCM x ano usada na estimacao; as N0 primeiras linhas sao os
+#     controles e as ultimas, os tratados.
+#   tratados: media simples de y dos 44 tratados em cada ano (colMeans).
+#   sintetico: media dos controles ponderada por omega em cada ano
+#     (t(Y) %*% omega multiplica cada controle pelo seu peso e soma). E a
+#     mesma serie que o synthdid_plot() desenha.
+# Conferencia: refazendo a diferenca-em-diferencas com essas duas series e
+# os pesos lambda nos anos pre, o resultado tem que ser o tau do SDID.
+setup_p <- attr(est_principal, "setup")
+pesos_p <- attr(est_principal, "weights")
+Y_p     <- setup_p$Y
+N0_p    <- setup_p$N0
+
+traj <- tibble(ano       = as.integer(colnames(Y_p)),
+               tratados  = colMeans(Y_p[-(1:N0_p), ]),
+               sintetico = as.vector(t(Y_p[1:N0_p, ]) %*% pesos_p$omega))
+traj
+
+pre_p <- traj$ano < 2012
+tau_conf <- (mean(traj$tratados[!pre_p])  - sum(pesos_p$lambda * traj$tratados[pre_p])) -
+            (mean(traj$sintetico[!pre_p]) - sum(pesos_p$lambda * traj$sintetico[pre_p]))
+stopifnot(isTRUE(all.equal(tau_conf, as.numeric(est_principal))))
+
+# pivot_longer() poe as duas series uma embaixo da outra (coluna serie), que
+# e o formato que o ggplot usa para desenhar uma linha por serie.
+fig_traj <- traj %>%
+  pivot_longer(-ano, names_to = "serie", values_to = "y") %>%
+  mutate(serie = factor(serie, levels = c("tratados", "sintetico"),
+                        labels = c("Tratados (média)",
+                                   "Controle sintético (SDID)"))) %>%
+  ggplot(aes(ano, y, linetype = serie, colour = serie, shape = serie)) +
+  geom_vline(xintercept = 2012, linetype = "dotted", colour = "grey40") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  scale_colour_manual(values = c("black", "grey45")) +
+  scale_linetype_manual(values = c("solid", "dashed")) +
+  scale_shape_manual(values = c(16, 1)) +
+  scale_x_continuous(breaks = 2007:2016) +
+  labs(x = "Ano", y = "Importação / média 2007-2011") +
+  tema_q5
+fig_traj
+
+pdf(file.path(FIGDIR, "q5_trajetoria.pdf"), width = 7, height = 4.5)
+print(fig_traj)
+dev.off()
+
+# Figura do apendice: event study TWFE (coef_es, do bloco 2). Cada ponto e o
+# coeficiente do ano e a barra vertical e o IC de 95%. 2011 e a referencia
+# (vale 0 por construcao). A linha tracejada separa antes e depois do decreto.
+fig_es <- ggplot(coef_es, aes(ano, coef)) +
+  geom_hline(yintercept = 0, colour = "grey50") +
+  geom_vline(xintercept = 2011.5, linetype = "dashed", colour = "grey50") +
+  geom_errorbar(aes(ymin = ic_inf, ymax = ic_sup), width = 0.2) +
+  geom_point(size = 2) +
+  scale_x_continuous(breaks = 2007:2016) +
+  labs(x = "Ano",
+       y = "Coeficiente sobre importação / média\n2007-2011 (IC de 95%)") +
+  tema_q5
+fig_es
+
+pdf(file.path(FIGDIR, "q5_es_twfe.pdf"), width = 7, height = 4.5)
+print(fig_es)
+dev.off()
