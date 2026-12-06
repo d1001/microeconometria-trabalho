@@ -1,1 +1,183 @@
-% Referências do mini-artigo (Q5). Conferir cada entrada (/validate-bib) antes de citar.
+% Referências do mini-artigo (Q5), no padrão ABNT (abntex2cite, estilo alf).
+% Conferidas em 05/12/2026: artigos no site da revista ou no RePEc; decretos e
+% lei no Planalto; portarias no Saúde Legis (BVS); Res. Camex e RDC da Anvisa
+% em republicações (Normas Brasil). Só aparecem no PDF as entradas citadas no
+% texto com \cite ou \citeonline.
+
+% ---- Método -------------------------------------------------------------------
+
+@article{arkhangelsky2021,
+  author  = {Arkhangelsky, Dmitry and Athey, Susan and Hirshberg, David A. and Imbens, Guido W. and Wager, Stefan},
+  title   = {Synthetic difference-in-differences},
+  journal = {American Economic Review},
+  volume  = {111},
+  number  = {12},
+  pages   = {4088-4118},
+  year    = {2021},
+  doi     = {10.1257/aer.20190159}
+}
+
+@article{chen2024,
+  author  = {Chen, Jiafeng and Roth, Jonathan},
+  title   = {Logs with zeros? {S}ome problems and solutions},
+  journal = {The Quarterly Journal of Economics},
+  volume  = {139},
+  number  = {2},
+  pages   = {891-936},
+  year    = {2024}
+}
+
+@article{holm1979,
+  author  = {Holm, Sture},
+  title   = {A simple sequentially rejective multiple test procedure},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6},
+  number  = {2},
+  pages   = {65-70},
+  year    = {1979}
+}
+
+% ---- Legislação: margens de preferência ----------------------------------------
+
+@misc{brasil2010lei12349,
+  author        = {{BRASIL}},
+  title         = {Lei nº 12.349, de 15 de dezembro de 2010},
+  howpublished  = {Altera as Leis nos 8.666, de 21 de junho de 1993, 8.958, de 20 de dezembro de 1994, e 10.973, de 2 de dezembro de 2004; e revoga o § 1º do art. 2º da Lei nº 11.273, de 6 de fevereiro de 2006. \textbf{Diário Oficial da União}, Brasília, DF, 16 dez. 2010},
+  year          = {2010},
+  url           = {https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12349.htm},
+  urlaccessdate = {5 dez. 2026}
+}
+
+@misc{brasil2012decreto7713,
+  author        = {{BRASIL}},
+  title         = {Decreto nº 7.713, de 3 de abril de 2012},
+  howpublished  = {Estabelece a aplicação de margem de preferência nas licitações realizadas no âmbito da Administração Pública Federal para aquisição de fármacos e medicamentos descritos no Anexo I, para fins do disposto no art. 3º da Lei nº 8.666, de 21 de junho de 1993. \textbf{Diário Oficial da União}, Brasília, DF, 4 abr. 2012},
+  year          = {2012},
+  url           = {https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/decreto/d7713.htm},
+  urlaccessdate = {5 dez. 2026}
+}
+
+@misc{brasil2014decreto8225,
+  author        = {{BRASIL}},
+  title         = {Decreto nº 8.225, de 3 de abril de 2014},
+  howpublished  = {Altera o Decreto nº 7.713, de 3 de abril de 2012, para dispor sobre margens de preferência na aquisição de fármacos e medicamentos, para fins do disposto no art. 3º da Lei nº 8.666, de 21 de junho de 1993. \textbf{Diário Oficial da União}, Brasília, DF, 4 abr. 2014},
+  year          = {2014},
+  url           = {https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/decreto/d8225.htm},
+  urlaccessdate = {5 dez. 2026}
+}
+
+@misc{brasil2015decreto8626,
+  author        = {{BRASIL}},
+  title         = {Decreto nº 8.626, de 30 de dezembro de 2015},
+  howpublished  = {Altera os Decretos que especifica, para prorrogar o prazo de vigência das margens de preferência. \textbf{Diário Oficial da União}, Brasília, DF, 31 dez. 2015},
+  year          = {2015},
+  url           = {https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/decreto/d8626.htm},
+  urlaccessdate = {5 dez. 2026}
+}
+
+% ---- Legislação: saúde (PDPs, PROCIS, produtos estratégicos) -------------------
+
+@misc{ms2008portaria978,
+  author        = {{BRASIL. Ministério da Saúde}},
+  title         = {Portaria nº 978, de 16 de maio de 2008},
+  howpublished  = {Dispõe sobre a lista de produtos estratégicos, no âmbito do Sistema Único de Saúde, com a finalidade de colaborar com o desenvolvimento do Complexo Industrial da Saúde e institui a Comissão para Revisão e Atualização da referida lista},
+  address       = {Brasília, DF},
+  year          = {2008},
+  url           = {https://bvsms.saude.gov.br/bvs/saudelegis/gm/2008/prt0978_16_05_2008.html},
+  urlaccessdate = {5 dez. 2026}
+}
+
+@misc{ms2010portaria1284,
+  author        = {{BRASIL. Ministério da Saúde}},
+  title         = {Portaria nº 1.284, de 26 de maio de 2010},
+  howpublished  = {Altera o anexo a Portaria nº 978/GM/MS, de 16 de maio de 2008},
+  address       = {Brasília, DF},
+  year          = {2010},
+  url           = {https://bvsms.saude.gov.br/bvs/saudelegis/gm/2010/prt1284_26_05_2010.html},
+  urlaccessdate = {5 dez. 2026}
+}
+
+@misc{ms2012portaria506,
+  author        = {{BRASIL. Ministério da Saúde}},
+  title         = {Portaria nº 506, de 21 de março de 2012},
+  howpublished  = {Institui o Programa para o Desenvolvimento do Complexo Industrial da Saúde (PROCIS) e seu Comitê Gestor},
+  address       = {Brasília, DF},
+  year          = {2012},
+  url           = {https://bvsms.saude.gov.br/bvs/saudelegis/gm/2012/prt0506_21_03_2012.html},
+  urlaccessdate = {5 dez. 2026}
+}
+
+@misc{ms2012portaria837,
+  author        = {{BRASIL. Ministério da Saúde}},
+  title         = {Portaria nº 837, de 18 de abril de 2012},
+  howpublished  = {Define as diretrizes e os critérios para o estabelecimento das Parcerias para o Desenvolvimento Produtivo (PDP)},
+  address       = {Brasília, DF},
+  year          = {2012},
+  url           = {https://bvsms.saude.gov.br/bvs/saudelegis/gm/2012/prt0837_18_04_2012.html},
+  urlaccessdate = {5 dez. 2026}
+}
+
+@misc{anvisa2011rdc2,
+  author        = {{BRASIL. Agência Nacional de Vigilância Sanitária}},
+  title         = {Resolução RDC nº 2, de 2 de fevereiro de 2011},
+  howpublished  = {Dispõe sobre os procedimentos no âmbito da ANVISA para acompanhamento, instrução e análise dos processos de registro e pós-registro, no Brasil, de medicamentos produzidos mediante parcerias público-público ou público-privado e transferência de tecnologia de interesse do Sistema Único de Saúde. \textbf{Diário Oficial da União}, Brasília, DF, 3 fev. 2011},
+  year          = {2011}
+}
+
+% ---- NCM e comércio exterior ---------------------------------------------------
+
+@misc{camex2006res43,
+  author        = {{BRASIL. Câmara de Comércio Exterior}},
+  title         = {Resolução nº 43, de 22 de dezembro de 2006},
+  howpublished  = {Altera a Nomenclatura Comum do MERCOSUL (NCM) e as alíquotas do Imposto de Importação que compõem a Tarifa Externa Comum (TEC). \textbf{Diário Oficial da União}, Brasília, DF, 26 dez. 2006},
+  year          = {2006}
+}
+
+@misc{camex2011res94,
+  author        = {{BRASIL. Câmara de Comércio Exterior}},
+  title         = {Resolução nº 94, de 8 de dezembro de 2011},
+  howpublished  = {Altera a Nomenclatura Comum do Mercosul - NCM e a Tarifa Externa Comum - TEC, a Lista de Exceções à TEC e a Lista de Exceções de Bens de Informática e Telecomunicações - BIT para adaptação às modificações do Sistema Harmonizado (SH-2012). \textbf{Diário Oficial da União}, Brasília, DF, 12 dez. 2011},
+  year          = {2011}
+}
+
+@techreport{spe2015,
+  author        = {{BRASIL. Ministério da Fazenda. Secretaria de Política Econômica}},
+  title         = {Avaliação de impacto das margens de preferência nas compras governamentais},
+  type          = {Relatório final},
+  institution   = {SPE/MF},
+  address       = {Brasília, DF},
+  year          = {2015},
+  note          = {15 dez. 2015},
+  url           = {https://www.conjur.com.br/wp-content/uploads/2023/09/avaliacao-impacto-compras-governamentais.pdf},
+  urlaccessdate = {5 dez. 2026}
+}
+
+% ---- Dados ----------------------------------------------------------------------
+
+@misc{comexstat,
+  author        = {{BRASIL. Ministério do Desenvolvimento, Indústria, Comércio e Serviços}},
+  title         = {Comex Stat: estatísticas de comércio exterior},
+  howpublished  = {Base de dados de importação e exportação por NCM},
+  address       = {Brasília, DF},
+  year          = {2026},
+  url           = {https://comexstat.mdic.gov.br},
+  urlaccessdate = {5 dez. 2026}
+}
+
+@misc{basedosdados,
+  author        = {{BASE DOS DADOS}},
+  title         = {Comércio exterior: Comex Stat (br\_me\_comex\_stat)},
+  howpublished  = {Conjunto de dados no BigQuery},
+  year          = {2026},
+  url           = {https://basedosdados.org},
+  urlaccessdate = {5 dez. 2026}
+}
+
+@misc{rastreadorncm,
+  author        = {{BRASIL. Câmara de Comércio Exterior. Secretaria-Executiva}},
+  title         = {Rastreador NCM},
+  howpublished  = {Correspondência entre as versões da NCM de 1996 a 2022 (arquivo ncm\_completa.xlsx, aba Download Completo)},
+  year          = {2026},
+  url           = {https://rastreadorncm.mdic.gov.br},
+  urlaccessdate = {5 dez. 2026}
+}
