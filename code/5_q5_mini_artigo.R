@@ -357,3 +357,25 @@ res_twfe <- tibble(espec      = "twfe",
                    n_trat     = n_distinct(painel$ncm[painel$tratado]),
                    n_ctrl     = n_distinct(painel$ncm[!painel$tratado]))
 res_twfe
+
+# ---- 1b. Robustezes (i)-(vi) ------------------------------------------------
+# Robustez = repetir a mesma conta mudando a amostra, para ver se o tau
+# depende de uma escolha nossa. Usa a mesma sdid_q5(); cada amostra tem seu
+# proprio arquivo de cache. filter() fica so com as linhas que cumprem a
+# condicao (as marcas foram criadas no bloco 0e):
+#   (i)   !mesmo_sh6: tira controles "parentes" de um tratado (mesmo SH6);
+#   (ii)  exporta_pre: so NCMs que o Brasil ja exportava (tem producao aqui);
+#   (iii) cap == "30": so medicamentos (cap. 30);
+#   (iv)  painel_sem_piso: sem o piso de US$ 10 mil na media pre;
+#   (v)   painel_v: sem 2011 e 2012. A regra D = tratado & ano >= 2012 passa
+#         a marcar 2013-2016, porque as linhas de 2011 e 2012 ja sairam;
+#   (vi)  !outros: tira os codigos residuais "Outros/Outras".
+# bind_rows() empilha as seis linhas numa tabela so.
+res_robustez <- bind_rows(
+  sdid_q5(filter(painel, !mesmo_sh6),  "rob_i"),
+  sdid_q5(filter(painel, exporta_pre), "rob_ii"),
+  sdid_q5(filter(painel, cap == "30"), "rob_iii"),
+  sdid_q5(painel_sem_piso,             "rob_iv"),
+  sdid_q5(painel_v,                    "rob_v"),
+  sdid_q5(filter(painel, !outros),     "rob_vi"))
+res_robustez
