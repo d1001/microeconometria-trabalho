@@ -153,3 +153,15 @@ Etapa 9 — organização do artigo. Atualize o brief e o main.tex juntos:
 **O que fizemos com a resposta:** A Estratégia empírica do brief foi dividida em identificação (com a DAG), estimação e inferência, testes, e tabelas e figuras. A Tabela 1 reúne o SDID, o TWFE e o placebo de 2010 (itens 3 e 4); a Tabela 2 reúne as robustezes (i)–(vi); a Tabela 3, a heterogeneidade. O event study e a lista de tratados foram para o apêndice. A DAG será feita com ggplot2, sem pacote novo. O main.tex passou a usar o preâmbulo do relatório (Times 12, margens ABNT, abntex2cite, título em cima e fonte embaixo); as tabelas e figuras ainda não feitas aparecem como caixas "Pendente", e o arquivo compila. Escolhemos espaçamento simples, e não 1,5 como no relatório, por causa do limite de 6 páginas.
 
 ---
+
+## 2026-12-05 22:10 - [Eduardo] - [Claude Opus 5.5, Claude Code] - [etapa: código - modelos, falsificação, figuras e tabelas]
+**Prompt:**
+Etapa 10 - modelos. O prompt foi enviado como arquivo e está inteiro em `misc/prompt_agente_q5_modelos.md`: papel (econometrista e programador R), contexto da base, decisões fechadas que não podem ser reabertas, a regra de parar e perguntar antes de mexer nos blocos 0-0e ou em escolha de método que mude resultado, a tarefa em sete passos (bloco 1 SDID e TWFE; 1b robustezes; 1c heterogeneidade; 2 falsificação; 3 figuras; 4 tabelas; compilação do main.tex), convenções e formato de resposta.
+
+Durante a sessão, mais dois pedidos:
+"Coloque comentários que explicam o código para leigos como eu entenderem ksksk"
+"ps: não utilize travessões no texto, use hífens no texto. utilize /escrita-humana:escrita-humana /estilo-eduardo:estilo-eduardo"
+
+**O que fizemos com a resposta:** O Claude rodou os blocos 0-0e (a base bateu: 12.950 linhas, 44 tratados, 1.251 controles e cobertura de 31,1%) e escreveu os blocos 1 a 4 do `5_q5_mini_artigo.R`. A função `sdid_q5()` estima o SDID, calcula o EP placebo (200 repetições, com `set.seed` logo antes) e o jackknife, e guarda cada resultado em `tmp/q5_sdid_<espec>.rds`; sem esse cache, o script leva cerca de 47 minutos. Na principal, τ̂ = 1,096, com EP placebo de 0,491 (IC de 95% de 0,133 a 2,059) e EP jackknife de 0,908. O TWFE deu 0,963 (EP clusterizado de 0,873), e o placebo de 2010 deu -0,177 (IC de -0,389 a 0,034). O Claude apontou três pontos técnicos: o λ põe todo o peso em 2011, o EP jackknife é quase o dobro do placebo e um único tratado (29371990, "Outros hormônios polipeptídeos") tem y médio de 35,98 no pós, contra uma mediana de 1,09 nos controles. Tal código sai na (iii) e na (vi), que são justamente as especificações em que o τ̂ cai (0,651 e -0,158). Pedimos que o código fosse comentado para leigos e que os textos usassem hífen no lugar de travessão. Saíram a DAG, a trajetória e o event study em PDF, além das quatro tabelas, e o main.tex compila sem caixas "Pendente". Ainda falta decidirmos o que fazer com o 29371990, caso que o brief não prevê.
+
+---
