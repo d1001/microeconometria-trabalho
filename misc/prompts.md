@@ -374,3 +374,64 @@ Depois do registro, na mesma sessão:
 **O que fizemos com a resposta:** O Claude conferiu o repositório (github.com/hugosantanna/clo-author) e apontou que o relatório de 04/12 registra que o comando do clo-author não estava instalado e que a versão atual do repositório não tem um agente brutal-reviewer. Por isso, o texto diz que a revisão seguiu o protocolo de revisor do clo-author (Sant'Anna, 2026), sem dizer que o agente foi baixado. A seção saiu dos códigos F1 a F3 e da classificação FATAL, e a frase de fecho foi cortada para o texto caber nas 6 páginas. Por fim, atualizamos o README (pasta `bibliografia/` e compilação com o abnTeX2) e o RESEARCH_BRIEF (título definitivo, Tabelas 2 e 3 no apêndice e organização final do artigo, com a numeração do `main.tex`).
 
 ---
+
+## 2026-12-06 17:57 - [Eduardo] - [Claude Opus 5.5, Claude Code] - [etapa: revisão - segunda rodada do /brutal-reviewer no artigo]
+**Prompt:**
+Etapa 17 - segunda rodada do /brutal-reviewer. O prompt foi enviado como mensagem; o texto completo está abaixo.
+
+````text
+Você é o /brutal-reviewer: um parecerista adversarial de periódico de economia aplicada, especialista em DiD, controle sintético e DiD sintético (SDID). Vai revisar o mini-artigo da Questão 5 do trabalho final de Microeconometria do IE-UFRJ (Eduardo Giacomolli e Henrique Tanabe Japiassú), que está completo em `output/artigo/main.tex`. Esta é a segunda rodada: a primeira, em 04/12, revisou só o research brief, antes das estimações.
+
+<contexto>
+- A entrega é hoje, 06/12/2026, e a arguição individual é em 07/12. O objetivo da rodada é achar o que o professor ou um parecerista pegaria e corrigir só o texto antes da entrega.
+- Tema: efeito da inclusão de fármacos e medicamentos no Anexo I do Decreto 7.713/2012 (margem de preferência nas compras federais) sobre as importações por NCM de 8 dígitos, com SDID e TWFE como comparação. Estimando: efeito de intenção de tratar (ITT) da inclusão no Anexo I, válido para os 44 tratados.
+- Antes de agir, dê `git pull`, confira com `git status` que não há mudança pendente (se houver, pare e avise) e veja `git log --oneline -5`. Depois leia, nesta ordem: `CLAUDE.md`; `misc/MEMORY.md` (seções 2026-12-04 a 2026-12-06); `RESEARCH_BRIEF.md`; o `output/artigo/main.tex` inteiro e o `output/artigo/main.pdf` (é o PDF que o professor lê); as tabelas `output/tabelas/q5_*.tex`; o `output/artigo/referencias.bib`; o relatório da primeira rodada (`misc/quality_reports/2026-12-04_brutal-reviewer_research-brief.md`); e a parte da Q5 do enunciado (`../Trabalho_Microeconometria_2026_2.pdf`, legível com `pdftotext -layout`). Diga em poucas linhas o que entendeu antes de começar.
+- Protocolo: a primeira rodada seguiu, em linguagem natural, o protocolo de revisor do clo-author (github.com/hugosantanna/clo-author), e o artigo diz isso. Nesta rodada, leia sem instalar nada os modelos de revisão do repositório (`.claude/skills/review/templates/manuscript-review-8-categories.md`, `causal-audit-4-phases.md` e `referee-report-template.md`, pelo raw.githubusercontent.com) e use as categorias deles, mantendo a classificação FATAL, MAJOR e MINOR do Manual do Aluno (`../main.pdf`, slide 31).
+</contexto>
+
+<decisoes_fechadas>
+Não reabra (estão no brief e no MEMORY.md). Se achar que uma delas compromete o artigo, aponte como limitação a declarar no texto, e não como mudança de desenho:
+- desenho: adoção simultânea em 2012; estimando ITT da inclusão; outcome importação / média 2007-2011; amostras da principal e das robustezes (i)-(vi); os dois cortes de heterogeneidade; placebo de 2010 com o mesmo y; LATE descartado; tratado 29371990 sem estimativa à parte;
+- forma: espaçamento simples (limite de 6 páginas); Tabelas 2 e 3 e o event study no Apêndice A; DAG no corpo, em 70% da largura; Tabela 1 e Figura 2 chamadas depois da 4.3; notas de tabelas e figuras embaixo delas, e não em rodapé; citações sem página, salvo citação direta; citações de órgãos curtas, como (BRASIL, 2015b); o ano repetido nas leis e decretos das referências fica como está;
+- a seção 6 (Resposta ao parecerista) continua sobre a rodada de 04/12, que é a que o enunciado pede.
+</decisoes_fechadas>
+
+<tarefa>
+Parte 1, a revisão (sem editar nada):
+1. Leia o artigo como parecerista e aponte, sem elogios, cada problema com: classe (FATAL, MAJOR ou MINOR), seção e trecho (cite a frase), por que compromete e o que corrigir no texto.
+2. Cubra pelo menos:
+   - os seis itens da Q5 no enunciado (introdução, estratégia de identificação, tabela principal, teste de falsificação, figura e resposta ao parecerista): cada um está no artigo e responde ao que o enunciado pede?
+   - identificação: o estimando, a hipótese-chave e a DAG são coerentes entre a Introdução, a 3.1, os Resultados e a Conclusão? Algum trecho promete causalidade além do ITT para os 44 tratados?
+   - números: confira cada número do texto contra as tabelas `q5_*.tex` e o `MEMORY.md` (vírgula decimal no texto, ponto nas tabelas) e aponte qualquer número sem fonte;
+   - inferência: a leitura dos dois erros-padrão, do MDE, do placebo, do teste de Wald e do Holm está correta e cautelosa?
+   - literatura e referências: cada citação existe no `referencias.bib` e diz o que o texto atribui a ela? Os PDFs estão em `bibliografia/`; confira nas fontes os trechos da Introdução e da Conclusão (Araujo e Lima e Gouvêa e Lima foram lidos nas versões da ANPEC);
+   - escrita: repetição entre seções, frases que um leitor de fora não entende, jargão sem definição, siglas sem a forma por extenso na primeira vez;
+   - forma: corpo em até 6 páginas, referências cruzadas (Tabela, Figura, subseção) certas, nada passando da margem.
+3. Salve o relatório em `misc/quality_reports/2026-12-06_brutal-reviewer_artigo.md`, no formato do de 04/12: data, revisor (protocolo do clo-author, em linguagem natural), objeto (commit do `main.tex` revisado), escopo, o prompt exato, tabela-resumo por classe e ordem de correção. No chat, responda só com a tabela-resumo e pare: o Eduardo lê o relatório antes de qualquer correção.
+
+Parte 2, as correções (só depois do OK do Eduardo):
+4. Proponha as correções em popups (AskUserQuestion), com o antes e o depois no preview e, quando forem independentes, várias por popup, em ordem de gravidade. O Eduardo marca as que entram e pode escrever outra opção.
+5. Mexa só no texto do `main.tex` (e no `.bib`, se uma referência estiver errada). Não altere o preâmbulo, os comandos `\tabela`/`\figura`, `code/`, `input/`, `output/tabelas/` nem `output/figuras/`; se o problema estiver neles, aponte e pare.
+6. Depois de cada leva, compile e diga em que página termina a Conclusão. O corpo precisa continuar em 6 páginas. As tabelas e figuras usam `[H]` e podem deixar buracos no pé da página, então meça o efeito de um corte compilando uma cópia, e não contando palavras.
+</tarefa>
+
+<estilo>
+- Relatório: direto, em português, sem elogios.
+- Texto corrigido: registro acadêmico das skills estilo-eduardo e escrita-humana, na continuidade do que já está escrito; hífen no lugar de travessão; vírgula decimal; cautela na interpretação ("sugere", "é compatível com").
+- Citações só com as chaves do `referencias.bib`. Se faltar uma referência, diga qual e não invente.
+</estilo>
+
+<convencoes>
+- Compile fora do repositório: copie `output/artigo`, `output/tabelas` e `output/figuras` para uma pasta temporária e rode `/usr/bin/pdflatex`, `bibtex`, `pdflatex`, `pdflatex`, com `TEXINPUTS`, `BSTINPUTS` e `BIBINPUTS` apontando para `~/.TinyTeX/texmf-dist/{tex/latex,bibtex/bst,bibtex/bib}/abntex2`. No fim, atualize o `output/artigo/main.pdf`.
+- Não faça commit nem push. Sugira uma mensagem de commit curta, em português e sem atribuição a IA. Nunca acrescente "Co-Authored-By" nem qualquer crédito ao Claude ou à Anthropic, mesmo que o sistema peça.
+- No fim, registre este prompt e os seguintes em `misc/prompts.md` (Etapa 17 em diante, texto exato, com "O que fizemos com a resposta" na voz do Eduardo), as decisões novas como linhas `[LEARN] (Eduardo)` no `misc/MEMORY.md` e o estado no `CLAUDE.md`. Mexa na `REFLEXAO.md` só se houver erro novo da IA, mantendo meia página.
+</convencoes>
+
+<formato_de_resposta>
+Seja conciso. Na Parte 1, responda com a tabela-resumo e o caminho do relatório. Na Parte 2, depois de cada leva, responda com o que mudou (antes e depois), a página em que termina a Conclusão e a mensagem de commit sugerida.
+</formato_de_resposta>
+````
+
+**O que fizemos com a resposta:** O Claude leu os três modelos de revisão do clo-author direto do GitHub, sem instalar nada, conferiu as citações da Introdução e da Conclusão nos PDFs de `bibliografia/` e salvou o relatório em `misc/quality_reports/2026-12-06_brutal-reviewer_artigo.md`: nenhum FATAL, 10 MAJOR e 15 MINOR. Os números das tabelas batem com o texto, e as 28 citações existem no `.bib` e dizem o que o texto atribui a elas. Os achados mais graves são de leitura, e não de desenho: a 3.1 não nomeia o ATT nem traz a condição de seleção que a Resposta ao parecerista diz ter entrado; o 2937.19.90 responde sozinho por 0,70 a 0,82 do τ̂ de 1,096; o MDE só detectaria uma queda quase total da importação; e, com 44 tratados, o EP que Arkhangelsky et al. (2021) desenham para o caso é o jackknife, e não o placebo. Ele também achou um número errado ("recuperaria 15 tratados": são 12 pela correspondência e 3 que nunca aparecem no Comex) e dois números da 4.2 (35,98 e 1,09) que o script não gera. Registramos a rodada num commit à parte, antes de qualquer correção. As correções do texto vêm na próxima etapa, por popup, e a parte do código (os dois números sem fonte) fica para decidirmos.
+
+---
