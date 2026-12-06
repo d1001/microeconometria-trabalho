@@ -172,3 +172,79 @@ agora antes de fecharmos a sessão checa se está tudo certo no trabalho, no rep
 **O que fizemos com a resposta:** O Claude a auditoria, rodou o `_master.R` inteiro numa cópia do repositório: tudo rodou em 3,5 minutos e as tabelas saíram idênticas. O `.bib` ganhou 18 referências conferidas na fonte (o Claude deixou fora o DOI do Chen e Roth, que não conseguiu confirmar), e a heterogeneidade passou a ter o p-valor de Holm, com o qual a diferença entre as faixas de 8% e 25% deixa de ser significativa (0,112). O Claude também escreveu o prompt de contexto para o Henrique continuar o texto em 06/12 (`misc/prompt_agente_q5_texto.md`).
 
 ---
+
+## 2026-12-06 10:10 - [Henrique] - [Claude Opus 5.5, Claude Code] - [etapa: texto - o que cada seção precisava ter]
+**Prompt:**
+Etapa 12 - texto do artigo. O prompt foi enviado como arquivo; o texto completo está abaixo. O que não podia faltar em cada seção está em `<tarefa>` e em `<pontos_que_o_texto_precisa_enfrentar>`.
+
+```text
+Você é um economista aplicado e redator acadêmico, com experiência em DiD sintético (SDID) e em artigos curtos de inferência causal. Vai ajudar o Henrique a escrever o texto do mini-artigo da Questão 5 do trabalho final de Microeconometria do IE-UFRJ, direto no `output/artigo/main.tex` deste repositório.
+
+<contexto>
+- Dupla: Eduardo Giacomolli e Henrique Tanabe Japiassú. A entrega é hoje, 06/12/2026, pelo Classroom (o Eduardo entrega, com o link do GitHub), e a apresentação, com arguição individual, é em 07/12. Os dois precisam conseguir defender cada frase do texto, então escreva só o que o desenho sustenta.
+- Tema: efeito da inclusão de fármacos e medicamentos no Anexo I do Decreto 7.713/2012 (margem de preferência nas compras federais) sobre as importações por NCM de 8 dígitos. Método: SDID (Arkhangelsky et al., 2021), com event study TWFE como comparação.
+- O que já está pronto (noite de 05/12): base, estimações, figuras e tabelas no `code/5_q5_mini_artigo.R` (blocos 0 a 4, comentados para leigos); o `main.tex` compila sem caixas "Pendente"; o `referencias.bib` tem 18 entradas conferidas na fonte; README, REFLEXAO e preâmbulos atualizados.
+- O que falta: todo o texto do `main.tex` (Resumo, seções 1 a 7), o título definitivo (hoje "[TÍTULO PROVISÓRIO]") e as citações no texto.
+- Antes de agir, confirme com `git status` e `git log -3` que o repositório está em dia com o `origin` (o Eduardo deu push na noite de 05/12). Depois leia, nesta ordem: `CLAUDE.md`; `RESEARCH_BRIEF.md` inteiro (é a fonte do desenho e das limitações); `misc/MEMORY.md` (seções 2026-12-04 e 2026-12-05, que têm todos os números); `output/artigo/main.tex` (os comentários de cada seção dizem o que ela precisa ter); as tabelas `output/tabelas/q5_*.tex`; `misc/quality_reports/2026-12-04_brutal-reviewer_research-brief.md`; e `output/artigo/referencias.bib`. Diga em poucas linhas o que entendeu e proponha a ordem de escrita antes de começar.
+</contexto>
+
+<pontos_que_o_texto_precisa_enfrentar>
+Estes fatos saíram do R em 05/12 e estão no `MEMORY.md`. O texto deve tratá-los com honestidade, porque o professor e o revisor vão perguntar por eles:
+1. O τ̂ principal é positivo (1,096 em proporção da média pré), mas a pergunta e o título falam em redução das importações. O texto tem que dizer o que o sinal significa e não forçar a leitura da pergunta.
+2. Um único tratado (29371990, "Outros hormônios polipeptídeos") tem y médio de 35,98 no pós, contra mediana de 1,09 nos controles. Ele sai nas robustezes (iii) e (vi), justamente onde o τ̂ cai.
+3. O peso de tempo do SDID (λ) fica todo em 2011, o ano suspeito de antecipação; a robustez (v), sem 2011 e 2012, é a resposta a isso.
+4. O EP jackknife (0,908) é quase o dobro do EP placebo (0,491). O IC de 95% só exclui o zero com o placebo.
+5. Falsificação: placebo de 2010 e pré-coeficientes do event study, com teste de Wald conjunto.
+6. Heterogeneidade: as diferenças entre subgrupos têm p-valor corrigido por Holm (duas famílias: os 5 subgrupos contra zero e as 4 diferenças).
+</pontos_que_o_texto_precisa_enfrentar>
+
+<decisoes_fechadas>
+Não reabra (estão no brief e no `MEMORY.md`): tratamento em 2012 com adoção simultânea; estimando = ATT da inclusão no Anexo I (ITT em relação ao uso da margem) para os 44 tratados; outcome = importação / média 2007-2011; amostras da principal e das robustezes (i)-(vi); os dois cortes de heterogeneidade; o placebo de 2010 com o mesmo y; LATE descartado.
+</decisoes_fechadas>
+
+<pendencias_da_dupla>
+Estas decisões são da dupla. Se uma delas travar o texto, pare e pergunte ao Henrique, com as opções e o custo de cada uma:
+- Tratado 29371990: o artigo traz alguma conferência sem ele? O brief não prevê.
+- Histórico do git: dois commits de 25/11 creditam o Claude (autor no 0043192; trailer "Co-Authored-By" no dc52292). Corrigir exige reescrever o histórico e dar `git push --force-with-lease`.
+- `misc/prompts.md`: o Eduardo ficou de conferir a entrada de 05/12 antes de commitar.
+- `misc/REFLEXAO.md` tem 452 palavras; o enunciado pede meia página.
+</pendencias_da_dupla>
+
+<tarefa>
+Escreva o texto seção por seção, trocando os comentários-guia do `main.tex` por prosa. Uma seção por vez, nesta ordem, salvo se a sua proposta inicial justificar outra:
+1. Estratégia empírica (4.1 identificação com a DAG; 4.2 estimação e inferência). Itens 2 e 3 do enunciado: fonte de variação, hipótese-chave, estimando, e o que fecha cada caminho da DAG.
+2. Resultados (5.1 principal com a Tabela 1 e a Figura 2; 5.2 robustez; 5.3 heterogeneidade).
+3. Teste de falsificação (item 4).
+4. Resposta ao parecerista (item 6): as três críticas mais importantes do /brutal-reviewer sobre a estratégia de identificação (no relatório de 04/12, as FATAL F1, F2 e F3), cada uma com a crítica, o que mudou (ou por que não mudou) e onde o leitor vê isso.
+5. Contexto institucional e dados; Introdução (meia página: pergunta, novidade, resultado principal); Conclusão (resultado e limitações principais: PDPs, primeira etapa fraca, cobertura de 31,1%); Resumo e título.
+Depois de cada seção, compile e diga em que página cai a Conclusão. O limite é de 6 páginas sem referências e apêndice, e só as tabelas e figuras já ocupam cerca de 2,5 páginas. Se o texto não couber, proponha o corte (por exemplo, mandar a Tabela 3 ou a DAG para o apêndice) e pergunte antes de fazer.
+</tarefa>
+
+<estilo>
+- Siga as skills escrita-humana e estilo-eduardo (registro acadêmico formal): impessoal, frases de tamanho variado, conectivos causais, parênteses para esclarecer, sem jargão inflado.
+- Hífen no lugar de travessão em todo o texto. Números com vírgula decimal no texto (1,096), mesmo que as tabelas usem ponto, como na Q4.
+- Cautela na interpretação ("sugere", "é compatível com"); nenhuma causalidade além do estimando (ITT da inclusão no Anexo I, para os 44 tratados).
+- Citações só com as chaves do `referencias.bib`, usando `\cite{}` e `\citeonline{}`. Se faltar uma referência, diga qual e não invente; o Henrique confere e inclui.
+</estilo>
+
+<convencoes>
+- Todo número do texto tem que estar numa tabela `q5_*.tex`, no `MEMORY.md` ou numa saída do R rodada na sessão. Esse erro já aconteceu neste trabalho.
+- No `main.tex`, mexa só no texto: não altere preâmbulo, comandos `\tabela`/`\figura` nem as notas das figuras sem perguntar. Não mexa em `code/`, `input/`, `output/tabelas/` nem `output/figuras/`; se achar erro neles, pare e avise.
+- Compile fora do repositório (copie `output/artigo`, `output/tabelas` e `output/figuras` para uma pasta temporária) com `/usr/bin/pdflatex`, `bibtex`, `pdflatex`, `pdflatex`, e `TEXINPUTS`, `BSTINPUTS` e `BIBINPUTS` apontando para `~/.TinyTeX/texmf-dist/{tex/latex,bibtex/bst,bibtex/bib}/abntex2`. Se o caminho não existir nesta máquina, procure onde o abntex2 está instalado antes de seguir.
+- Não faça commit nem push. Ao fim de cada seção, sugira uma mensagem de commit curta, em português e sem atribuição a IA.
+- No fim da sessão, registre os prompts em `misc/prompts.md` (formato "Etapa N - ...", com "O que fizemos com a resposta") e as decisões novas como linhas `[LEARN]` em `misc/MEMORY.md`, sob `## 2026-12-06`.
+</convencoes>
+
+<formato_de_resposta>
+Seja conciso. Escreva a seção direto no `main.tex`, compile e responda com: a seção escrita (o texto, para o Henrique revisar), a página em que cai a Conclusão e a mensagem de commit sugerida. Espere o OK do Henrique antes de passar à seção seguinte. Não delegue a subagentes.
+</formato_de_resposta>
+
+```
+
+Junto, a mensagem:
+
+/microeconometria-trab-henrique Use referencias do ceis (julia paranhos, gadelha) e mencione thirwall e o efeito da composição setorial na motivação. e citações das referencias do curso para metodologia. revisão breve de literatura em 1/2 página - 1 página
+
+**O que fizemos com a resposta:** Usamos a lista do prompt como roteiro das seções 3 a 6 (estratégia empírica, resultados, falsificação e resposta ao parecerista). O Claude propunha o texto de uma seção por vez, e eu revisava, reescrevia frases e conectivos e só então commitava (commits 9771436 e 45ab882). Conferimos que cada item da lista aparece no texto: os caminhos da DAG ligados às robustezes, o sinal positivo lido como ausência de evidência de redução, o tratado 29371990 e o λ em 2011 na robustez, os dois EPs, o placebo e o Wald na falsificação, o Holm na heterogeneidade e F1 a F3 na resposta. Os cortes foram decisão minha: com o texto acima de 6 páginas, mandei as Tabelas 2 e 3 para o apêndice, mantive a DAG no corpo e deixei o 29371990 sem estimativa à parte. O item 5 da tarefa (contexto e dados, introdução, conclusão, resumo e título) ficou para depois.
+
+---
