@@ -2,27 +2,27 @@
 \centering
 \begin{talltblr}[         %% tabularray outer open
 entry=none,label=none,
-note{}={Nota: um SDID por subgrupo de tratados, sempre contra os 1.251 controles, com o outcome da Tabela 1 e erro-padrão placebo (200 repetições). Faixa de margem do Anexo I: 8\% = Grupo 1; 20\% = Grupos 2 e 3; 25\% = Grupos 5 e 6 (20\% mais 5\% adicional); os 2 tratados com produtos dos Grupos 1 e 2 ficam fora do corte por faixa. Diferença: $z = (\hat{\tau}_1 - \hat{\tau}_2)/\sqrt{EP_1^2 + EP_2^2}$, com p-valor bicaudal entre colchetes; ignora a covariância criada pelos controles comuns. IC de 95\% = $\hat{\tau}$ $\pm$ 1,96 $\times$ erro-padrão; MDE (efeito mínimo detectável) = 2,8 $\times$ erro-padrão, para 5\% de significância e 80\% de poder. Tratados e controles: número de NCMs.},
+note{}={Nota: um SDID por subgrupo de tratados, sempre contra os 1.251 controles, com o outcome da Tabela 1 e erro-padrão placebo (200 repetições). Faixa de margem do Anexo I: 8\% = Grupo 1; 20\% = Grupos 2 e 3; 25\% = Grupos 5 e 6 (20\% mais 5\% adicional); os 2 tratados com produtos dos Grupos 1 e 2 ficam fora do corte por faixa. Subgrupo: $z = \hat{\tau}/EP$. Diferença: $z = (\hat{\tau}_1 - \hat{\tau}_2)/\sqrt{EP_1^2 + EP_2^2}$, que ignora a covariância criada pelos controles comuns. Entre colchetes, p-valor bicaudal sem correção. p Holm: p-valor corrigido para testes múltiplos pelo método de Holm, em duas famílias (os 5 subgrupos contra zero; as 4 diferenças). IC de 95\% = $\hat{\tau}$ $\pm$ 1,96 $\times$ erro-padrão; MDE (efeito mínimo detectável) = 2,8 $\times$ erro-padrão, para 5\% de significância e 80\% de poder. Tratados e controles: número de NCMs.},
 note{ }={Fonte: elaborado pelos autores com dados do Comex Stat (MDIC), via Base dos Dados, e do Anexo I do Decreto nº 7.713/2012.},
 ]                     %% tabularray outer close
 {                     %% tabularray inner open
-colspec={Q[]Q[]Q[]Q[]Q[]Q[]Q[]},
-hline{2}={1-7}{solid, black, 0.05em},
-hline{1}={1-7}{solid, black, 0.08em},
-hline{13}={1-7}{solid, black, 0.08em},
-cell{2,6}{1}={c=7}{},
+colspec={Q[]Q[]Q[]Q[]Q[]Q[]Q[]Q[]},
+hline{2}={1-8}{solid, black, 0.05em},
+hline{1}={1-8}{solid, black, 0.08em},
+hline{13}={1-8}{solid, black, 0.08em},
+cell{2,6}{1}={c=8}{},
 }                     %% tabularray inner close
-Subgrupo & $\hat{\tau}$ & EP placebo & IC de 95\% & MDE & Tratados & z [p] \\
-(a) Capítulo & (a) Capítulo & (a) Capítulo & (a) Capítulo & (a) Capítulo & (a) Capítulo & (a) Capítulo \\
-Cap. 29 (fármacos) & 1.362 & 0.436 & [0.508, 2.216] & 1.220 & 22 &  \\
-Cap. 30 (medicamentos) & 0.809 & 0.436 & [-0.045, 1.662] & 1.220 & 22 &  \\
-Diferença 29 $-$ 30 & 0.553 & 0.616 & [-0.655, 1.761] &  &  & 0.90 [0.369] \\
-(b) Faixa de margem & (b) Faixa de margem & (b) Faixa de margem & (b) Faixa de margem & (b) Faixa de margem & (b) Faixa de margem & (b) Faixa de margem \\
-Faixa de 8\% & -0.434 & 1.125 & [-2.639, 1.771] & 3.149 & 4 &  \\
-Faixa de 20\% & 0.895 & 0.430 & [0.052, 1.739] & 1.205 & 29 &  \\
-Faixa de 25\% & 2.500 & 0.720 & [1.089, 3.911] & 2.016 & 9 &  \\
-Diferença 8\% $-$ 20\% & -1.329 & 1.204 & [-3.690, 1.031] &  &  & -1.10 [0.270] \\
-Diferença 8\% $-$ 25\% & -2.934 & 1.335 & [-5.551, -0.316] &  &  & -2.20 [0.028] \\
-Diferença 20\% $-$ 25\% & -1.605 & 0.839 & [-3.249, 0.040] &  &  & -1.91 [0.056] \\
+Subgrupo & $\hat{\tau}$ & EP placebo & IC de 95\% & MDE & Tratados & z [p] & p Holm \\
+(a) Capítulo & (a) Capítulo & (a) Capítulo & (a) Capítulo & (a) Capítulo & (a) Capítulo & (a) Capítulo & (a) Capítulo \\
+Cap. 29 (fármacos) & 1.362 & 0.436 & [0.508, 2.216] & 1.220 & 22 & 3.13 [0.002] & 0.007 \\
+Cap. 30 (medicamentos) & 0.809 & 0.436 & [-0.045, 1.662] & 1.220 & 22 & 1.86 [0.063] & 0.127 \\
+Diferença 29 $-$ 30 & 0.553 & 0.616 & [-0.655, 1.761] &  &  & 0.90 [0.369] & 0.539 \\
+(b) Faixa de margem & (b) Faixa de margem & (b) Faixa de margem & (b) Faixa de margem & (b) Faixa de margem & (b) Faixa de margem & (b) Faixa de margem & (b) Faixa de margem \\
+Faixa de 8\% & -0.434 & 1.125 & [-2.639, 1.771] & 3.149 & 4 & -0.39 [0.700] & 0.700 \\
+Faixa de 20\% & 0.895 & 0.430 & [0.052, 1.739] & 1.205 & 29 & 2.08 [0.038] & 0.113 \\
+Faixa de 25\% & 2.500 & 0.720 & [1.089, 3.911] & 2.016 & 9 & 3.47 [0.001] & 0.003 \\
+Diferença 8\% $-$ 20\% & -1.329 & 1.204 & [-3.690, 1.031] &  &  & -1.10 [0.270] & 0.539 \\
+Diferença 8\% $-$ 25\% & -2.934 & 1.335 & [-5.551, -0.316] &  &  & -2.20 [0.028] & 0.112 \\
+Diferença 20\% $-$ 25\% & -1.605 & 0.839 & [-3.249, 0.040] &  &  & -1.91 [0.056] & 0.167 \\
 \end{talltblr}
 \end{table}

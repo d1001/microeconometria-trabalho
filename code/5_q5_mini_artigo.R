@@ -1,8 +1,9 @@
 # =============================================================================
-# 5_q5_mini_artigo.R — Questao 5: mini-artigo com IA
+# 5_q5_mini_artigo.R - Questao 5: mini-artigo com IA
 # Objetivo : Q5 - efeito da inclusao no Anexo I do Decreto 7.713/2012 sobre as
 #            importacoes por NCM-8 (SDID; ver RESEARCH_BRIEF.md)
 # Autores  : Eduardo Giacomolli, Henrique Tanabe Japiassú
+# Data     : criado em 25/11/2026; ultima revisao em 05/12/2026
 # Inputs   : BigQuery basedosdados.br_me_comex_stat (ncm_importacao,
 #            ncm_exportacao); basedosdados.br_bd_diretorios_mundo
 #            (nomenclatura_comum_mercosul); input/ncm_completa.xlsx
@@ -395,6 +396,21 @@ res_het <- bind_rows(
   sdid_q5(filter(painel, !tratado | faixa == "8%"),  "het_f08"),
   sdid_q5(filter(painel, !tratado | faixa == "20%"), "het_f20"),
   sdid_q5(filter(painel, !tratado | faixa == "25%"), "het_f25"))
+
+# Correcao de Holm para testes multiplos. Quando se fazem varios testes, a
+# chance de pelo menos um dar "significativo" por puro acaso cresce (com 5
+# testes independentes a 5%, passa de 20%). O Holm ordena os p-valores do
+# menor para o maior, multiplica o menor pelo numero de testes (5), o
+# segundo por 4, e assim por diante, sem deixar um p corrigido ficar menor
+# que o anterior nem passar de 1. p.adjust(p, method = "holm") faz a conta.
+# Duas familias de testes, corrigidas cada uma por si:
+#   (1) cada subgrupo contra zero (5 testes): z = tau / EP placebo, o mesmo
+#       teste que esta por tras do IC de 95%;
+#   (2) as diferencas entre subgrupos (4 testes), logo abaixo.
+res_het <- res_het %>%
+  mutate(z      = tau / ep_placebo,
+         p      = 2 * pnorm(-abs(z)),
+         p_holm = p.adjust(p, method = "holm"))
 res_het
 
 # Os taus de dois subgrupos sao diferentes de verdade ou so por acaso?
@@ -415,7 +431,8 @@ dif_het <- tribble(
   mutate(dif    = tau1 - tau2,
          ep_dif = sqrt(ep1^2 + ep2^2),
          z      = dif / ep_dif,
-         p      = 2 * pnorm(-abs(z)))
+         p      = 2 * pnorm(-abs(z)),
+         p_holm = p.adjust(p, method = "holm"))   # Holm nas 4 diferencas
 dif_het
 
 # ---- 2. Teste de falsificacao ----------------------------------------------
@@ -656,7 +673,8 @@ save_tt(tt_robustez, file.path(TABDIR, "q5_robustez.tex"), overwrite = TRUE)
 
 # Tabela 3: heterogeneidade. Uma linha por subgrupo e, embaixo de cada
 # corte, as diferencas com o z. Nas linhas de diferenca, as colunas de
-# tau, EP e IC mostram a diferenca, o EP dela e o IC dela.
+# tau, EP e IC mostram a diferenca, o EP dela e o IC dela. A coluna z [p]
+# traz o teste sem correcao e a p Holm, o p-valor corrigido (bloco 1c).
 rot_het <- c(het_cap29 = "Cap. 29 (fármacos)",
              het_cap30 = "Cap. 30 (medicamentos)",
              het_f08   = "Faixa de 8\\%",
@@ -670,28 +688,31 @@ linhas_sub <- res_het %>%
             Subgrupo = rot_het[espec],
             tau = f3(tau), ep = f3(ep_placebo),
             ic  = sprintf("[%.3f, %.3f]", ic_inf, ic_sup),
-            mde = f3(mde), n = as.character(n_trat), z = "")
+            mde = f3(mde), n = as.character(n_trat),
+            z = sprintf("%.2f [%.3f]", z, p), holm = sprintf("%.3f", p_holm))
 
 linhas_dif <- dif_het %>%
   transmute(chave = paste0("dif_", g1),
             Subgrupo = paste0("Diferença ", rot_curto[g1], " $-$ ", rot_curto[g2]),
             tau = f3(dif), ep = f3(ep_dif),
             ic  = sprintf("[%.3f, %.3f]", dif - 1.96 * ep_dif, dif + 1.96 * ep_dif),
-            mde = "", n = "", z = sprintf("%.2f [%.3f]", z, p))
+            mde = "", n = "", z = sprintf("%.2f [%.3f]", z, p),
+            holm = sprintf("%.3f", p_holm))
 
 # Ordem: corte (a) = 3 linhas; corte (b) = 6 linhas
 tab_het <- bind_rows(linhas_sub[1:2, ], linhas_dif[1, ],
                      linhas_sub[3:5, ], linhas_dif[2:4, ]) %>%
   select(-chave) %>%
   rename(`$\\hat{\\tau}$` = tau, `EP placebo` = ep, `IC de 95\\%` = ic,
-         MDE = mde, Tratados = n, `z [p]` = z)
+         MDE = mde, Tratados = n, `z [p]` = z, `p Holm` = holm)
 tab_het
 
 nota_het <- paste(
   "Nota: um SDID por subgrupo de tratados, sempre contra os 1.251 controles, com o outcome da Tabela 1 e erro-padrão placebo (200 repetições).",
   "Faixa de margem do Anexo I: 8\\% = Grupo 1; 20\\% = Grupos 2 e 3; 25\\% = Grupos 5 e 6 (20\\% mais 5\\% adicional);",
   "os 2 tratados com produtos dos Grupos 1 e 2 ficam fora do corte por faixa.",
-  "Diferença: $z = (\\hat{\\tau}_1 - \\hat{\\tau}_2)/\\sqrt{EP_1^2 + EP_2^2}$, com p-valor bicaudal entre colchetes; ignora a covariância criada pelos controles comuns.",
+  "Subgrupo: $z = \\hat{\\tau}/EP$. Diferença: $z = (\\hat{\\tau}_1 - \\hat{\\tau}_2)/\\sqrt{EP_1^2 + EP_2^2}$, que ignora a covariância criada pelos controles comuns.",
+  "Entre colchetes, p-valor bicaudal sem correção. p Holm: p-valor corrigido para testes múltiplos pelo método de Holm, em duas famílias (os 5 subgrupos contra zero; as 4 diferenças).",
   nota_ic)
 
 tt_het <- tt(tab_het, notes = c(nota_het, fonte_q5)) %>%
