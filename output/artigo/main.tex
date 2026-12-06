@@ -109,6 +109,8 @@
   \end{table}}
 \newcommand{\tabelalarga}{\footnotesize\SetTblrInner[talltblr]{colsep=2pt}}
 
+% Largura padrão das figuras; para mudar só uma, redefinir \figlargura num grupo.
+\newcommand{\figlargura}{0.85\textwidth}
 % \figura[corte]{título}{rótulo}{arquivo .pdf em output/figuras}{nota}
 % [corte] = "esq. base dir. topo" em pt (tira a margem branca do R).
 % A fonte é sempre \fonteQcinco; {nota} pode ficar vazia.
@@ -117,7 +119,7 @@
     \caption{#2}\label{#3}
     \centering
     \IfFileExists{../figuras/#4}%
-      {\includegraphics[width=0.85\textwidth,trim=#1,clip]{#4}}%
+      {\includegraphics[width=\figlargura,trim=#1,clip]{#4}}%
       {\pendente{#4}}\par
     \vspace{4pt}
     {\raggedright\small \fonteQcinco\par
@@ -135,7 +137,7 @@
   {\large\bfseries Compras públicas como política industrial: a margem de preferência do Decreto 7.713/2012 e as importações de fármacos e medicamentos}\par
   \vspace{8pt}
   Eduardo Giacomolli \quad Henrique Tanabe Japiassú\par
-  {\small Instituto de Economia, Universidade Federal do Rio de Janeiro --- dezembro de 2026}
+  {\small Instituto de Economia, Universidade Federal do Rio de Janeiro, dezembro de 2026}
 \end{center}
 
 \noindent\textbf{Resumo:} Este trabalho avalia se a inclusão de fármacos e medicamentos no Anexo I do Decreto 7.713/2012, que deu margem de preferência ao produto nacional nas compras federais, reduziu as suas importações. Com dados do Comex Stat por NCM de 8 dígitos de 2007 a 2016, o DiD sintético compara 44 NCMs tratados dos caps. 29 e 30 com 1.251 controles e estima o efeito de intenção de tratar da inclusão. A estimativa é positiva (1,096 vez a média pré), mas o intervalo só exclui o zero com o erro-padrão placebo e o sinal depende de poucos produtos, de modo que não há evidência de redução. O placebo de 2010 e os coeficientes pré-2012 do \textit{event study} não detectam diferença entre tratados e controles antes do decreto.
@@ -147,11 +149,11 @@
 
 Na literatura de crescimento restrito pelo balanço de pagamentos, a composição das importações afeta o ritmo de crescimento que o equilíbrio externo permite. Segundo \citeonline{thirlwall1979}, tal ritmo, no longo prazo, se aproxima da razão entre o crescimento das exportações e a elasticidade-renda da demanda por importações. Na versão multissetorial de \citeonline{araujo2007}, essa elasticidade é uma média das elasticidades setoriais ponderada pela participação de cada setor nas importações, e \citeonline{gouvea2010} encontram evidência a favor dela em países da América Latina e da Ásia. O argumento fica aqui como motivação, já que o trabalho não mede efeito algum sobre a restrição externa.
 
-No caso da saúde, a abordagem do Complexo Econômico-Industrial da Saúde (CEIS) trata a indústria e os serviços do setor como um só complexo, em que o Estado é a figura forte da demanda. \citeonline{gadelha2003} o descreve como uma instância determinante da dinâmica industrial do complexo, graças ao seu poder de compra, de indução e de regulação, e já apontava a crescente vulnerabilidade externa da política de saúde. Entre as políticas que saíram dessa abordagem, \citeonline{gadelha2018} destacam o uso do poder de compra do Estado nas Parcerias para o Desenvolvimento Produtivo (PDPs). Os estudos mais recentes dão um quadro misto. De um lado, as grandes farmacêuticas nacionais ampliaram os esforços inovativos entre as Pintec de 2008 e 2014 \cite{paranhos2020}. De outro, os programas de financiamento da FINEP e do BNDES perderam, na implementação, o foco nas prioridades de saúde \cite{paranhos2021a}, e a indústria farmoquímica não acompanhou a farmacêutica, mesmo com a retomada da política industrial \cite{paranhos2021b}.
+No caso da saúde, a abordagem do Complexo Econômico-Industrial da Saúde (CEIS) trata a indústria e os serviços do setor como um só complexo, em que o Estado é a figura forte da demanda. \citeonline{gadelha2003} o descreve como uma instância determinante da dinâmica industrial do complexo, graças ao seu poder de compra, de indução e de regulação, e já apontava a crescente vulnerabilidade externa da política de saúde. Entre as políticas que saíram dessa abordagem, \citeonline{gadelha2018} destacam o uso do poder de compra do Estado nas Parcerias para o Desenvolvimento Produtivo (PDPs). Os estudos mais recentes dão um quadro misto. De um lado, as grandes farmacêuticas nacionais ampliaram os esforços inovativos entre as Pintec de 2008 e 2014 \cite{paranhos2020}. De outro, a indústria farmoquímica não acompanhou a farmacêutica, mesmo com a retomada da política industrial \cite{paranhos2021b}.
 
 A margem de preferência do Decreto 7.713/2012 é outro uso desse poder de compra, agora nas licitações federais de fármacos e medicamentos. As avaliações da política, contudo, olham para as próprias licitações \cite{spe2015} e esbarram na falta de dados sobre o uso efetivo da margem \cite{rauen2016}. Daí a pergunta deste trabalho: a inclusão de um fármaco ou medicamento no Anexo I do decreto reduziu as suas importações?
 
-Para responder, o trabalho troca as licitações pelo comércio exterior. Com dados de importação por NCM de 8 dígitos de 2007 a 2016, o DiD sintético (SDID) de \citeonline{arkhangelsky2021} compara os 44 NCMs tratados dos caps. 29 e 30 com uma combinação ponderada de 1.251 controles. Como não se observa o uso da margem em cada compra, estima-se o efeito da inclusão no Anexo I, ou seja, um efeito de intenção de tratar (ITT). Os resultados não trazem evidência de redução. A estimativa pontual é positiva (1,096 vez a média pré de cada produto), mas o intervalo de 95\% só exclui o zero com o erro-padrão placebo, e o sinal depende de poucos produtos. A seção 2 descreve o decreto e os dados; a 3, a estratégia empírica; a 4 e a 5, os resultados e o teste de falsificação; a 6 responde ao parecerista e a 7 conclui.
+Para responder, o trabalho troca as licitações pelo comércio exterior. Com dados de importação por NCM de 8 dígitos de 2007 a 2016, o DiD sintético (SDID) de \citeonline{arkhangelsky2021} compara os 44 NCMs tratados dos caps. 29 e 30 com uma combinação ponderada de 1.251 controles. Como não se observa o uso da margem em cada compra, estima-se o efeito da inclusão no Anexo I, ou seja, um efeito de intenção de tratar (ITT). Os resultados não trazem evidência de redução. A estimativa pontual é positiva (1,096 vez a média pré de cada produto), mas o intervalo de 95\% só exclui o zero com o erro-padrão placebo, e o sinal depende de poucos produtos.
 
 % =============================================================================
 \section{Contexto institucional e dados}
@@ -169,27 +171,28 @@ Os dados de importação vêm do Comex Stat \cite{comexstat}, em valor FOB (US\$
 
 \subsection{Estratégia de identificação}
 
-O efeito estimado neste trabalho não é o do uso da margem de preferência, mas o da inclusão do NCM no Anexo I do Decreto 7.713/2012, que passou a valer em abril de 2012 para todos os tratados ao mesmo tempo (adoção simultânea). Desse modo, com $D_i = \mathbf{1}\{\text{NCM no Anexo I}\}$, o estimando é
+A fonte de variação é a inclusão do NCM no Anexo I, que passou a valer em abril de 2012 para todos os tratados ao mesmo tempo (adoção simultânea). Assim, com $D_i = \mathbf{1}\{\text{NCM no Anexo I}\}$, o estimando é
 \begin{equation*}
   \tau = E\left[Y_{it}(1) - Y_{it}(0) \mid D_i = 1,\; t \in \{2012, \dots, 2016\}\right],
 \end{equation*}
-em que $Y_{it}(1)$ e $Y_{it}(0)$ são a importação normalizada do NCM com e sem a inclusão \cite{cunningham2021}. Como não se observa se cada compra federal usou a margem, $\tau$ é um efeito de intenção de tratar (ITT) em relação ao uso dela e vale apenas para os 44 tratados da amostra.
+em que $Y_{it}(1)$ e $Y_{it}(0)$ são a importação normalizada do NCM com e sem a inclusão \cite{cunningham2021}. Trata-se, portanto, de um ITT em relação ao uso da margem, que vale só para os 44 tratados.
 
 A hipótese-chave é a de tendências paralelas ponderadas, isto é, com os pesos de unidade e de tempo do SDID, a trajetória dos controles reproduz a que os tratados teriam seguido sem o decreto \cite{arkhangelsky2021}. Assim como no controle sintético \cite{abadie2010}, tais pesos só imitam trajetórias que alguma combinação dos controles consegue reproduzir, e por isso a Figura~\ref{fig:trajetoria} mostra o ajuste no pré-período.
 
 A Figura~\ref{fig:dag} mostra o que mais a identificação exige \cite{imbens2020}. O estimando é o efeito total de $D$ sobre $Y$, que passa pelas compras federais com a margem ($G$, não observado por NCM) e por qualquer outro canal do decreto; por isso, $G$ não entra como controle (o que seria condicionar num mediador). O caminho $D \leftarrow S \rightarrow Y$ (seleção de produtos estratégicos para o SUS e com capacidade nacional) só é fechado pelos pesos na parte em que $S$ já atua antes de 2012 (uma escolha que antecipe a queda futura da importação continua sem controle), e a robustez (ii), restrita aos NCMs com exportação brasileira positiva em 2007-2011, fecha em parte o canal da capacidade nacional. Já a antecipação ($A \rightarrow Y$, pois a Lei 12.349/2010 previa as margens) é tratada pela robustez (v), sem 2011 e 2012, e pelo placebo de 2010. Por outro lado, a ligação entre $D$ e $P$ (PDPs e PROCIS, que atingem produtos parecidos na mesma época) continua aberta e é a principal ameaça: se tais políticas reduzem a importação e se concentram nos tratados, $\hat{\tau}$ fica abaixo do efeito da inclusão; se nos controles, acima. Por fim, o transbordamento para os controles viola a SUTVA, e as robustezes (i), sem os controles do mesmo SH6 de um tratado, e (iii), só com o cap. 30 (o que tira o IFA importado pelos medicamentos do Grupo 1), tratam desse caso. Assim, entende-se que o desenho fecha em parte os caminhos da seleção e da antecipação, mas deixa aberto o das outras políticas de saúde de 2012.
 
-\figura{Grafo acíclico dirigido (DAG) da inclusão no Anexo I sobre as importações}
+{\renewcommand{\figlargura}{0.7\textwidth}%
+\figura[0 23 0 23]{Grafo acíclico dirigido (DAG) da inclusão no Anexo I sobre as importações}
        {fig:dag}{q5_dag.pdf}
-       {Nota: D = inclusão no Anexo I; G = compras federais de produto nacional com a margem (não observado); Y = importação; S = seleção dos produtos; P = outras políticas (PDPs, PROCIS); A = anúncio das margens pela Lei 12.349/2010. Linha tracejada: associação sem relação causal direta.}
+       {Nota: D = inclusão no Anexo I; G = compras federais de produto nacional com a margem (não observado); Y = importação; S = seleção dos produtos; P = outras políticas (PDPs, PROCIS); A = anúncio das margens pela Lei 12.349/2010. Linha tracejada: associação sem relação causal direta.}}
 
 \subsection{Estimação e inferência}
 
-A estimação principal usa o DiD sintético (SDID) de \citeonline{arkhangelsky2021}, por meio do pacote \texttt{synthdid}. O método combina o controle sintético e o DiD, uma vez que empresta do primeiro \cite{abadie2010} os pesos de unidade ($\omega$), que escolhem os controles cuja trajetória no pré-período mais se parece com a dos tratados, e mantém do segundo os efeitos fixos de unidade e de ano, de modo que os níveis não precisam coincidir, apenas as tendências. Ademais, os pesos de tempo ($\lambda$) escolhem os anos do pré-período que, combinados, melhor reproduzem a média dos controles no pós. Os 44 tratados e os 1.251 controles dos caps. 29 e 30 entram juntos em uma única estimação.
+A estimação principal usa o DiD sintético (SDID) de \citeonline{arkhangelsky2021}, por meio do pacote \texttt{synthdid}. O método combina o controle sintético e o DiD, uma vez que empresta do primeiro \cite{abadie2010} os pesos de unidade ($\omega$), que escolhem os controles cuja trajetória no pré-período mais se parece com a dos tratados, e mantém do segundo os efeitos fixos de unidade e de ano, de modo que os níveis não precisam coincidir, apenas as tendências. Ademais, os pesos de tempo ($\lambda$) escolhem os anos do pré-período que, combinados, melhor reproduzem a média dos controles no pós.
 
 O erro-padrão principal é o placebo do próprio pacote, com 200 repetições. Sorteiam-se pseudotratados entre os controles, e a dispersão dos efeitos placebo mede a incerteza. Tal procedimento supõe que tratados e controles tenham erros com a mesma distribuição, o que é discutível quando os tratados não foram sorteados, e por isso o EP jackknife (que retira um NCM de cada vez) entra como conferência. Como comparação, estima-se também um TWFE com efeitos fixos de NCM e de ano e erros clusterizados por NCM, tanto para o efeito médio de 2012-2016 quanto para um \textit{event study} com 2011 como referência (Apêndice A). Com adoção simultânea, o TWFE não faz as comparações entre grupos tratados em datas diferentes que o viesam no caso escalonado \cite{roth2023}. Desse modo, a diferença entre os dois estimadores está nos pesos, já que o SDID com pesos uniformes se reduz ao DiD com efeitos fixos.
 
-Finalmente, os intervalos de confiança usam $\hat{\tau} \pm 1{,}96 \times \text{EP}$, e o efeito mínimo detectável (MDE), igual a $2{,}8 \times \text{EP}$ para 5\% de significância e 80\% de poder \cite{bloom1995}, mostra o menor efeito que o desenho conseguiria distinguir de zero. Isso importa porque a margem foi pouco usada nas compras federais \cite{spe2015}, de modo que um efeito pequeno é plausível. Assim, um resultado nulo só é informativo se o MDE também for pequeno.
+Finalmente, os intervalos de confiança usam $\hat{\tau} \pm 1{,}96 \times \text{EP}$, e o efeito mínimo detectável (MDE), igual a $2{,}8 \times \text{EP}$ para 5\% de significância e 80\% de poder \cite{bloom1995}, mostra o menor efeito que o desenho conseguiria distinguir de zero. Isso importa porque, com a margem pouco usada, um efeito pequeno é plausível, e um resultado nulo só é informativo se o MDE também for pequeno.
 
 % =============================================================================
 \section{Resultados}
@@ -200,13 +203,6 @@ A Tabela~\ref{tab:principal} reúne o resultado principal (a coluna do placebo d
 
 O sinal, portanto, contraria a hipótese de redução que motivou a pergunta, dado que a estimativa pontual indica aumento das importações dos tratados. Tal aumento, contudo, exige cautela na interpretação. A Figura~\ref{fig:trajetoria} mostra que as duas trajetórias praticamente coincidem de 2007 a 2011, mas que os tratados ficam abaixo do sintético em 2012 e só se afastam dele a partir de 2013, com a distância crescendo até 2016. Dessa maneira, o efeito médio vem sobretudo dos últimos anos da janela. Ademais, todo o peso de tempo do SDID ficou em 2011 ($\lambda_{2011} = 1$), justamente o ano suspeito de antecipação, de forma que a comparação se apoia em um único ano do pré-período. As subseções seguintes testam essas fragilidades.
 
-\tabela{Efeito da inclusão no Anexo I sobre as importações: SDID, TWFE e placebo de 2010}
-       {tab:principal}{q5_principal.tex}
-
-\figura{Importação normalizada dos tratados e do controle sintético do SDID, 2007--2016}
-       {fig:trajetoria}{q5_trajetoria.pdf}
-       {Nota: importação de cada NCM dividida pela sua média de 2007--2011; a linha vertical marca 2012.}
-
 \subsection{Robustez}
 
 A Tabela~\ref{tab:robustez} (Apêndice A) repete o SDID em seis especificações. Sem os controles do mesmo SH6 de um tratado (i), $\hat{\tau}$ praticamente não muda (1,109), e sem 2011 e 2012 (v), com os pesos de tempo espalhados entre 2007 e 2010, sobe para 1,298 (intervalo de 0,248 a 2,349). Ou seja, o resultado não vem apenas da escolha de 2011 como base de comparação. As demais, entretanto, enfraquecem a leitura de aumento, visto que a estimativa cai para 0,838 só com NCMs exportados (ii), para 0,651 só com o cap. 30 (iii) e para $-0{,}158$ sem os códigos residuais (vi), todas com intervalos que incluem o zero. As duas últimas têm em comum a saída do 2937.19.90 (``Outros hormônios polipeptídeos''), cujo y médio no pós é de 35,98, contra uma mediana de 1,09 nos controles (embora mudem também outros NCMs e, portanto, não isolem o seu efeito). Já a (iv), sem o piso de US\$~10 mil, não é informativa (EP de 23,589). Logo, entende-se que o sinal positivo depende de poucos produtos, e o resultado principal é mais bem lido como ausência de evidência de redução das importações.
@@ -215,7 +211,14 @@ A Tabela~\ref{tab:robustez} (Apêndice A) repete o SDID em seis especificações
 
 \subsection{Heterogeneidade}
 
-A Tabela~\ref{tab:heterogeneidade} (Apêndice A) divide os tratados nos dois cortes fixados antes da estimação, com p-valores corrigidos pelo método de \citeonline{holm1979} em duas famílias (subgrupos e diferenças). A estimativa é positiva nos dois capítulos, mas só é significativa no cap. 29 (1,362, com p de Holm de 0,007), que contém o 2937.19.90, e a diferença entre os capítulos não o é (p de Holm de 0,539). Por faixa de margem, a de 25\% concentra o maior efeito (2,500, com p de Holm de 0,003), mas a diferença em relação à de 8\% (só 4 tratados, com MDE de 3,149) deixa de ser significativa mesmo a 10\% com o ajuste (p de Holm de 0,112). Como a faixa coincide com o tipo de produto, a heterogeneidade é apenas descritiva e não indica que margens maiores produzam efeitos maiores.
+A Tabela~\ref{tab:heterogeneidade} (Apêndice A) divide os tratados nos dois cortes fixados antes da estimação, com p-valores corrigidos por \citeonline{holm1979}. A estimativa é positiva nos dois capítulos, mas só é significativa no cap. 29 (1,362, com p de Holm de 0,007), que contém o 2937.19.90, e a diferença entre eles não o é (0,539). Por faixa, a de 25\% tem o maior efeito (2,500, com p de Holm de 0,003), mas nenhuma diferença entre faixas é significativa a 10\% depois do ajuste. Como a faixa coincide com o tipo de produto, a heterogeneidade é apenas descritiva.
+
+\tabela{Efeito da inclusão no Anexo I sobre as importações: SDID, TWFE e placebo de 2010}
+       {tab:principal}{q5_principal.tex}
+
+\figura{Importação normalizada dos tratados e do controle sintético do SDID, 2007--2016}
+       {fig:trajetoria}{q5_trajetoria.pdf}
+       {Nota: importação de cada NCM dividida pela sua média de 2007--2011; a linha vertical marca 2012.}
 
 % =============================================================================
 \section{Teste de falsificação}
@@ -225,18 +228,18 @@ O teste de falsificação principal é um placebo no tempo dentro do próprio SD
 % =============================================================================
 \section{Resposta ao parecerista}
 
-O /brutal-reviewer, rodado sobre o \textit{research brief} em 04/12/2026, antes de qualquer estimação, apontou três falhas fatais na estratégia de identificação (relatório completo em \texttt{misc/quality\_reports}).
+Antes das estimações, o \textit{research brief} passou por uma revisão adversarial feita por um agente de IA, segundo o protocolo de revisor do \textit{clo-author}, repositório de \citeonline{santanna2026} no GitHub. O revisor apontou três problemas graves na estratégia de identificação.
 
-\textbf{F1. O estimando não estava identificado.} Na primeira versão, estimava-se o efeito de um ``pacote'' formado pela margem e pelas PDPs, embora os controles também recebessem PDPs. O estimando foi redefinido como o ATT da inclusão no Anexo I (ITT em relação ao uso da margem), escrito em resultados potenciais na estratégia de identificação, e as PDPs saíram dele para entrar na DAG como confundidor ($P$). A robustez sem os NCMs com PDP não foi feita, já que exigiria mapear cada parceria para NCM, de modo que tal caminho continua aberto e o sinal do viés é discutido no texto.
+O primeiro era que o estimando não estava identificado. A versão inicial estimava o efeito de um ``pacote'' formado pela margem e pelas PDPs, embora os controles também recebessem PDPs. Por isso, o estimando passou a ser o efeito da inclusão no Anexo I (subseção 3.1), e as PDPs entraram na DAG como confundidor. A robustez sem os NCMs com PDP exigiria mapear cada parceria para NCM e não foi feita, de modo que tal caminho continua aberto.
 
-\textbf{F2. Os tratados foram escolhidos pela trajetória esperada.} O brief afirmava que o SDID resolvia a seleção, o que ele não faz. A frase saiu, a hipótese passou a dizer explicitamente que a escolha não depende de choques posteriores a 2012, e a robustez (ii), só com NCMs exportados em 2007-2011, entrou como \textit{proxy} de capacidade nacional. O controle formado pelos produtos estratégicos do SUS que ficaram fora do Anexo \cite{ms2008portaria978} ficou para depois.
+O segundo era a seleção dos tratados pela trajetória esperada. A versão inicial afirmava que o SDID resolvia a seleção, o que ele não faz. A afirmação saiu, a hipótese passou a exigir que a escolha não dependa de choques posteriores a 2012, e a robustez (ii) entrou como \textit{proxy} de capacidade nacional. O controle com os produtos estratégicos do SUS que ficaram fora do Anexo \cite{ms2008portaria978} ficou para depois.
 
-\textbf{F3. A NCM muda no ano do tratamento.} A adaptação ao SH2012 \cite{camex2011res94} vale desde janeiro de 2012. A amostra passou a usar só os códigos com correspondência um para um entre a NCM 2007 e a de 2012 \cite{rastreadorncm}, o que deixa 44 dos 59 tratados (31,1\% do valor importado em 2012 pelos 59 códigos), e a robustez (vi) tira os códigos residuais, mais sujeitos a mudar de conteúdo sem mudar de número. Agregar os códigos alterados em grupos de correspondência, o que recuperaria os 15 tratados perdidos, ficou para depois. Assim sendo, entende-se que as três críticas mudaram o desenho, mas F1 e F2 continuam sendo as principais limitações do trabalho.
+O terceiro era a mudança da NCM no ano do tratamento, já que a adaptação ao SH2012 \cite{camex2011res94} vale desde janeiro de 2012. Por isso, a amostra só usa códigos com correspondência um para um (subseção 2.2), e a robustez (vi) tira os residuais, que podem mudar de conteúdo sem mudar de número. Agregar os códigos alterados, o que recuperaria 15 tratados, ficou para depois.
 
 % =============================================================================
 \section{Conclusão}
 
-Os resultados não sugerem que a inclusão no Anexo I do Decreto 7.713/2012 tenha reduzido as importações dos 44 fármacos e medicamentos analisados. A estimativa do SDID é positiva, mas o intervalo de confiança só exclui o zero com o EP placebo, e o sinal depende de poucos produtos. Tal leitura tem três limites. O primeiro são as PDPs, que atingem produtos parecidos na mesma época e continuam como confundidor (F1). O segundo é a primeira etapa fraca: de janeiro de 2012 a julho de 2015, a margem só foi aplicada de fato em 85 de 2.337 lotes de fármacos e medicamentos (3,6\%), e os fornecedores nacionais venceram 72,0\% dos lotes, quase sempre sem precisar dela \cite{spe2015}. O terceiro é a cobertura, já que os 44 tratados somam só 31,1\% do valor importado em 2012 pelos 59 códigos do Anexo. Desse modo, não encontrar redução é compatível com uma margem que pesou em poucas compras, e o resultado nada diz, sozinho, sobre o uso do poder de compra do Estado no CEIS. Ficam para depois mapear as PDPs por NCM, usar como controle os produtos estratégicos do SUS que ficaram fora do Anexo e recuperar os códigos alterados pela NCM de 2012.
+Os resultados não sugerem que a inclusão no Anexo I do Decreto 7.713/2012 tenha reduzido as importações dos 44 fármacos e medicamentos analisados. A estimativa do SDID é positiva, mas o intervalo de confiança só exclui o zero com o EP placebo, e o sinal depende de poucos produtos. Tal leitura tem três limites. O primeiro são as PDPs, que atingem produtos parecidos na mesma época e continuam como confundidor. O segundo é a primeira etapa fraca: de janeiro de 2012 a julho de 2015, a margem só foi aplicada de fato em 85 de 2.337 lotes de fármacos e medicamentos (3,6\%), e os fornecedores nacionais venceram 72,0\% dos lotes, quase sempre sem precisar dela \cite{spe2015}. O terceiro é a cobertura, já que os 44 tratados somam só 31,1\% do valor importado em 2012 pelos 59 códigos do Anexo. Desse modo, não encontrar redução é compatível com uma margem que pesou em poucas compras, e o resultado nada diz, sozinho, sobre o uso do poder de compra do Estado no CEIS. Ficam para depois mapear as PDPs por NCM, usar como controle os produtos estratégicos do SUS que ficaram fora do Anexo e recuperar os códigos alterados pela NCM de 2012.
 
 % =============================================================================
 % REFERÊNCIAS (ABNT)

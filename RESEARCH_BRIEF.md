@@ -1,4 +1,4 @@
-# Research Brief: Compras públicas como política industrial: a inclusão de fármacos e medicamentos no Decreto 7.713/2012 e as importações brasileiras **[TÍTULO PROVISÓRIO]**
+# Research Brief: Compras públicas como política industrial: a margem de preferência do Decreto 7.713/2012 e as importações de fármacos e medicamentos
 
 ## Pergunta de pesquisa
 A inclusão de fármacos e medicamentos no Anexo I do Decreto nº 7.713, de 3/4/2012, que deu margem de preferência a produtos nacionais nas compras federais, reduziu as importações desses produtos? 
@@ -48,10 +48,10 @@ A inclusão de fármacos e medicamentos no Anexo I do Decreto nº 7.713, de 3/4/
 
 ### Tabelas e figuras
 - **Tabela 1 (principal, item 3 do enunciado):** colunas SDID principal, TWFE (`feols`, efeito médio de 2012–2016) e placebo de 2010 (SDID, item 4). Linhas: τ̂, EP placebo, EP jackknife, IC de 95%, MDE e nº de NCMs tratados e de controle; na coluna do TWFE, o EP é o clusterizado por NCM.
-- **Tabela 2 (robustez):** uma tabela com todas as robustezes (i)–(vi), uma coluna por especificação e as mesmas linhas da Tabela 1.
-- **Tabela 3 (heterogeneidade):** uma tabela com os subgrupos dos cortes (a) e (b), com τ̂, EP placebo, IC de 95%, MDE, nº de tratados e o z da diferença.
+- **Tabela 2 (robustez, Apêndice A):** uma tabela com todas as robustezes (i)–(vi), uma coluna por especificação e as mesmas linhas da Tabela 1.
+- **Tabela 3 (heterogeneidade, Apêndice A):** uma tabela com os subgrupos dos cortes (a) e (b), com τ̂, EP placebo, IC de 95%, MDE, nº de tratados e o z da diferença.
 - **Figura 1:** DAG (Estratégia de identificação). **Figura 2 (item 5 do enunciado):** trajetória tratado × sintético do SDID na especificação principal.
-- **Apêndice:** o que não fizer sentido nas Tabelas 1–3 ou não couber nas 6 páginas vai para o apêndice e é só mencionado no texto: os coeficientes e a figura do event study TWFE (pré-coeficientes da falsificação), a lista dos tratados com faixa de margem e a dos 15 códigos que saem pela NCM.
+- **Apêndice:** o que não fizer sentido na Tabela 1 ou não couber nas 6 páginas vai para o apêndice e é só mencionado no texto: as Tabelas 2 e 3 (decisão de 06/12, para caber nas 6 páginas; a DAG ficou no corpo), a figura do event study TWFE (pré-coeficientes da falsificação) e a lista dos tratados com faixa de margem e situação na correspondência da NCM.
 - **Padrão gráfico (o mesmo da Q4 no relatório):** PDF de 7 × 4,5 polegadas, sem título interno, em preto e branco (séries separadas por tipo de linha e tons de cinza), fonte serifada (Times, `base_family = "serif"`), eixos legíveis. No `.tex`, título em cima no `\caption`, e fonte e nota embaixo (ABNT).
 
 ## Limitações (honestas)
@@ -60,7 +60,7 @@ A inclusão de fármacos e medicamentos no Anexo I do Decreto nº 7.713, de 3/4/
 - **Tratamento diluído:** um mesmo NCM pode juntar produtos do Anexo com outros que não estão nele (caso comum nos códigos residuais "outros"), o que atenua o efeito; a robustez (vi) tira os códigos residuais. Os exemplos entram no texto só depois de fechada a amostra final (ver Mudança da NCM em 2012).
 - **Seleção:** os NCMs foram escolhidos por serem estratégicos para o SUS e terem capacidade nacional. A importação desses produtos poderia cair mesmo sem o decreto (produção local entrando, fim de patente, compras centralizadas do MS), o que exagera a redução estimada. O SDID casa a trajetória pré e não corrige isso; a robustez (ii) ajuda em parte. *A posteriori:* usar como controle os produtos da lista de estratégicos do SUS (Portaria GM/MS nº 978, de 16/5/2008, com o anexo alterado pela Portaria GM/MS nº 1.284, de 26/5/2010) que ficaram fora do Anexo I.
 - **Antecipação e 2012:** a Lei 12.349, de 15/12/2010, já previa as margens, então 2011 (no pré) pode ter efeito antecipado. Além disso, 2012 entra como pós, mas o decreto só vale a partir de abril. Os dois casos puxam τ̂ para zero (atenuação). A robustez (v) tira 2011 e 2012 da estimação; o denominador do outcome continua com 2011, o que só muda a escala de cada NCM. *A posteriori:* usar dados mensais, com abril de 2012 como início.
-- **Mudança da NCM em 2012:** a adaptação ao SH2012 (Res. Camex nº 94/2011) entrou em vigor no primeiro ano pós. O filtro do Rastreador NCM tira os códigos alterados, mas a amostra perde 15 dos 59 tratados, que respondiam por 68,9% do valor importado em 2012 pelos códigos do Anexo, e a tabela só cobre as revisões do SH, sem as mudanças feitas pela Camex entre uma revisão e outra. Três códigos do Anexo (2933.59.04, 2934.99.10 e 3002.90.90) não aparecem na tabela: falta conferir se saem da amostra e se são erro de digitação do Anexo (a toxina botulínica é 3002.90.92 no Grupo 5 e 3002.90.90 no Grupo 6). O Anexo usa o "Código TIPI", já na NCM de 2012. *A posteriori:* agregar os códigos alterados em grupos de correspondência (ou no SH6) em vez de tirá-los.
+- **Mudança da NCM em 2012:** a adaptação ao SH2012 (Res. Camex nº 94/2011) entrou em vigor no primeiro ano pós. O filtro do Rastreador NCM tira os códigos alterados, mas a amostra perde 15 dos 59 tratados, que respondiam por 68,9% do valor importado em 2012 pelos códigos do Anexo, e a tabela só cobre as revisões do SH, sem as mudanças feitas pela Camex entre uma revisão e outra. Três códigos do Anexo (2933.59.04, 2934.99.10 e 3002.90.90) não aparecem na tabela nem no Comex Stat de 2007 a 2016 e ficam fora da amostra; podem ser erro de digitação do Anexo (a toxina botulínica é 3002.90.92 no Grupo 5 e 3002.90.90 no Grupo 6). O Anexo usa o "Código TIPI", já na NCM de 2012. *A posteriori:* agregar os códigos alterados em grupos de correspondência (ou no SH6) em vez de tirá-los.
 - **SUTVA:** o Grupo 1 (medicamento nacional com IFA importado) pode aumentar a importação de IFA no cap. 29. Se esses IFAs estão entre os controles, a estimativa principal, que inclui o cap. 29, exagera a redução; a robustez (iii), só com o cap. 30, tira esse canal. A robustez SH6 não cobre esse caso, porque IFA e medicamento não dividem SH6.
 - **Câmbio:** a depreciação de 2012–2015 só viesa τ̂ se tratados e controles reagirem diferente ao câmbio. O pré inclui a volatilidade de 2008–2009, então a figura de ajuste mostra se os pesos reproduzem essa reação.
 - **Inferência:** o placebo do `synthdid` supõe que tratados e controles têm erros parecidos, o que é discutível com tratados escolhidos. *A posteriori:* cluster por SH4 no `feols`.
@@ -68,20 +68,23 @@ A inclusão de fármacos e medicamentos no Anexo I do Decreto nº 7.713, de 3/4/
 
 ## Organização do artigo (`output/artigo/main.tex`)
 Formato do relatório das Q1–Q4: `article` em 12 pt, Times (`newtxtext`), margens ABNT (3 cm sup./esq., 2 cm inf./dir.), títulos de seção em negrito e caixa-alta, citações `abntex2cite`, legendas em cima e fonte/nota embaixo, tabelas do `tinytable` lidas de `output/tabelas/` e figuras de `output/figuras/`. Espaçamento simples, por causa do limite de 6 páginas (sem referências e apêndice). O `.tex` só lê tabelas e figuras prontas.
-1. **Resumo** e palavras-chave.
-2. **Introdução** (item 1): pergunta, novidade e resultado principal, em meia página.
-3. **Contexto institucional e dados:** o Decreto 7.713/2012 e o Anexo I (grupos, faixas, vigência); Comex Stat, painel NCM × ano, correspondência 1:1 da NCM, cobertura dos tratados (31,1%), piso e outcome.
-4. **Estratégia empírica:** 4.1 Estratégia de identificação (item 2: fonte de variação, estimando, hipótese-chave e DAG, Figura 1); 4.2 Estimação e inferência (SDID, TWFE, EPs, MDE).
-5. **Resultados:** 5.1 efeito principal (Tabela 1, Figura 2); 5.2 robustez (Tabela 2); 5.3 heterogeneidade (Tabela 3).
-6. **Teste de falsificação** (item 4): placebo de 2010 (coluna da Tabela 1) e pré-coeficientes do event study (apêndice).
-7. **Resposta ao parecerista** (item 6): as três críticas mais importantes do /brutal-reviewer sobre a estratégia de identificação, com o que mudou ou por que não mudou.
-8. **Conclusão**, com as limitações principais (PDPs, primeira etapa fraca, cobertura).
-9. **Referências** (ABNT) e **Apêndice A** (tabelas e figuras complementares).
+Numeração das seções como no `main.tex` (texto completo em 06/12; corpo em 6 páginas):
+- **Resumo** e palavras-chave.
+- **1 Introdução** (item 1): motivação (lei de Thirlwall e sua versão multissetorial, só como motivação; CEIS e o Estado como comprador), avaliações das margens de preferência, pergunta, novidade e resultado principal. A revisão de literatura fica dentro da Introdução.
+- **2 Contexto institucional e dados:** 2.1 o Decreto 7.713/2012 e o Anexo I (grupos, faixas, vigência); 2.2 Comex Stat, painel NCM × ano, correspondência 1:1 da NCM, cobertura dos tratados (31,1%), piso e outcome.
+- **3 Estratégia empírica:** 3.1 Estratégia de identificação (item 2: fonte de variação, estimando, hipótese-chave e DAG, Figura 1); 3.2 Estimação e inferência (SDID, TWFE, EPs, MDE).
+- **4 Resultados:** 4.1 efeito principal; 4.2 robustez (Tabela 2, apêndice); 4.3 heterogeneidade (Tabela 3, apêndice). A Tabela 1 e a Figura 2 são chamadas depois da 4.3, porque a Tabela 1 (fixa no lugar) não cabia no pé da página da 4.1.
+- **5 Teste de falsificação** (item 4): placebo de 2010 (coluna da Tabela 1) e pré-coeficientes do event study (apêndice).
+- **6 Resposta ao parecerista** (item 6): as três críticas mais graves da revisão adversarial de 04/12 sobre a estratégia de identificação, com o que mudou ou por que não mudou, em texto corrido. A revisão seguiu o protocolo de revisor do clo-author (Sant'Anna, 2026).
+- **7 Conclusão**, com as limitações principais (PDPs, primeira etapa fraca, cobertura).
+- **Referências** (ABNT) e **Apêndice A** (tabelas e figuras complementares).
 
 ## Seções em revisão (TRABALHE UMA DE CADA VEZ)
 1. RESEARCH_BRIEF.md: revisado em 04/12 depois do /brutal-reviewer (rodada 1).
 2. RESEARCH_BRIEF.md: revisado em 05/12 depois da extração e limpeza da base de 
 dados.
+3. RESEARCH_BRIEF.md: atualizado em 06/12 com o título definitivo e a organização final do artigo.
+4. main.tex: texto completo em 06/12; segunda rodada do /brutal-reviewer no rascunho completo pendente.
 
 ## Seções FINAIS (não mexer)
 - (nenhuma ainda)

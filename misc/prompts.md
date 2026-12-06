@@ -1,17 +1,5 @@
 # prompts.md — Registro de prompts da Questão 5 
 
-Formato de cada entrada:
-
-```
-## AAAA-MM-DD HH:MM — [Autor] — [ferramenta/modelo] — [etapa: discover/strategy/código/texto/revisão]
-**Prompt:**
-> (texto exato enviado)
-
-**O que fizemos com a resposta:** aceitamos / editamos / descartamos, e por quê (1–2 linhas).
-```
-
----
-
 ## 2026-12-04 15:20 — [Eduardo] — [Claude Opus 5.5] — [etapa: desenho e brainstorm]
 **Prompt:**
 
@@ -241,10 +229,148 @@ Seja conciso. Escreva a seção direto no `main.tex`, compile e responda com: a 
 
 ```
 
-Junto, a mensagem:
-
-/microeconometria-trab-henrique Use referencias do ceis (julia paranhos, gadelha) e mencione thirwall e o efeito da composição setorial na motivação. e citações das referencias do curso para metodologia. revisão breve de literatura em 1/2 página - 1 página
-
 **O que fizemos com a resposta:** Usamos a lista do prompt como roteiro das seções 3 a 6 (estratégia empírica, resultados, falsificação e resposta ao parecerista). O Claude propunha o texto de uma seção por vez, e eu revisava, reescrevia frases e conectivos e só então commitava (commits 9771436 e 45ab882). Conferimos que cada item da lista aparece no texto: os caminhos da DAG ligados às robustezes, o sinal positivo lido como ausência de evidência de redução, o tratado 29371990 e o λ em 2011 na robustez, os dois EPs, o placebo e o Wald na falsificação, o Holm na heterogeneidade e F1 a F3 na resposta. Os cortes foram decisão minha: com o texto acima de 6 páginas, mandei as Tabelas 2 e 3 para o apêndice, mantive a DAG no corpo e deixei o 29371990 sem estimativa à parte. O item 5 da tarefa (contexto e dados, introdução, conclusão, resumo e título) ficou para depois.
+
+---
+
+## 2026-12-06 15:43 - [Eduardo] - [Claude Opus 5.5, Claude Code] - [etapa: texto - contexto, introdução, conclusão, resumo e título]
+**Prompt:**
+Etapa 13 - texto que faltava no artigo. O prompt foi enviado como mensagem; o texto completo está abaixo.
+
+````text
+Você é um economista aplicado e redator acadêmico, com experiência em DiD sintético (SDID) e em artigos curtos de inferência causal. Vai ajudar o Eduardo a terminar o texto do mini-artigo da Questão 5 do trabalho final de Microeconometria do IE-UFRJ, direto no `output/artigo/main.tex` deste repositório. De manhã, o Henrique escreveu parte do texto com outro agente; agora o Eduardo assume os passos que faltam.
+
+<contexto>
+- Dupla: Eduardo Giacomolli e Henrique Tanabe Japiassú. A entrega é hoje, 06/12/2026, pelo Classroom (o Eduardo entrega, com o link do GitHub), e a apresentação, com arguição individual, é em 07/12. Os dois precisam conseguir defender cada frase, então escreva só o que o desenho sustenta.
+- Tema: efeito da inclusão de fármacos e medicamentos no Anexo I do Decreto 7.713/2012 (margem de preferência nas compras federais) sobre as importações por NCM de 8 dígitos. Método: SDID (Arkhangelsky et al., 2021), com event study TWFE como comparação.
+- Antes de agir, dê `git pull` e confira com `git log --oneline -6` que o topo é `ebc9771` (REFLEXAO), seguido de `7f7b821` (memória), `45ab882` e `9771436` (texto do Henrique). Depois leia, nesta ordem: `CLAUDE.md`; `misc/MEMORY.md` (seções 2026-12-04, 2026-12-05 e 2026-12-06, que têm todos os números e as decisões de hoje); `RESEARCH_BRIEF.md`; o `output/artigo/main.tex` inteiro (as seções já escritas dão o tom e limitam o que a Introdução pode prometer); as tabelas `output/tabelas/q5_*.tex`; `misc/quality_reports/2026-12-04_brutal-reviewer_research-brief.md`; `output/artigo/referencias.bib`; e a Etapa 12 do `misc/prompts.md` (o prompt da manhã). Diga em poucas linhas o que entendeu e proponha a ordem antes de começar.
+</contexto>
+
+<estado_atual>
+- Numeração do `main.tex` (vale esta; o prompt da manhã numerava diferente): 1 Introdução; 2 Contexto institucional e dados (2.1 O Decreto 7.713/2012; 2.2 Dados e amostra); 3 Estratégia empírica (3.1 identificação, 3.2 estimação e inferência); 4 Resultados (4.1 efeito principal, 4.2 robustez, 4.3 heterogeneidade); 5 Teste de falsificação; 6 Resposta ao parecerista; 7 Conclusão; Apêndice A.
+- Escritas e commitadas pelo Henrique: seções 3 a 6 (commits 9771436 e 45ab882), no registro acadêmico do estilo-eduardo. Não reescreva essas seções, a não ser no corte final, e pergunte antes.
+- Vazias (só com comentários-guia): título (hoje "[TÍTULO PROVISÓRIO] ..."), Resumo, Introdução, 2.1, 2.2 e Conclusão.
+- Decisões de hoje (estão no `MEMORY.md`; não reabra): as Tabelas 2 (robustez) e 3 (heterogeneidade) foram para o Apêndice A para caber nas 6 páginas, e a DAG (Figura 1) fica no corpo; o tratado 29371990 fica sem estimativa à parte (o texto o discute com as robustezes (iii) e (vi)).
+- `referencias.bib`: as 18 entradas de 05/12 e mais 6 de método, já citadas na seção 3: `cunningham2021`, `angrist2009`, `imbens2020`, `abadie2010`, `roth2023` e `bloom1995`.
+- Compilação de 06/12, 13h: título da Conclusão no pé da p. 5, apêndice a partir da p. 7, 9 páginas no total. Com as seções que faltam, a projeção é passar cerca de meia página do limite.
+- Fora do artigo, já está pronto: `misc/prompts.md` (Etapa 12), `misc/MEMORY.md` (2026-12-06), `CLAUDE.md` e `misc/REFLEXAO.md` (278 palavras).
+</estado_atual>
+
+<tarefa>
+Escreva todos os capítulos que faltam. Se o tempo apertar, a prioridade é ter o texto completo (itens 1 a 5) dentro de 6 páginas (item 6).
+
+1. Contexto institucional e dados. O texto já foi redigido de manhã a partir do brief e do `MEMORY.md`, mas não chegou a ser colado. Troque os comentários-guia de cada subseção por ele, depois que o Eduardo revisar:
+   - 2.1 O Decreto 7.713/2012:
+   ```latex
+   A Lei 12.349/2010 alterou a Lei de Licitações para permitir que a administração pública dê preferência a produtos nacionais mesmo quando mais caros, até uma margem definida por decreto para cada setor \cite{brasil2010lei12349}. No caso de fármacos e medicamentos, tal margem veio com o Decreto 7.713, de 3 de abril de 2012, que a aplicou aos produtos do seu Anexo I nas compras federais \cite{brasil2012decreto7713}. Cada código do Anexo pertence a um grupo com a sua faixa: 8\% no Grupo 1, 20\% nos Grupos 2 e 3 e 25\% nos Grupos 5 e 6 (20\% de margem normal e 5\% de adicional). Depois de duas prorrogações \cite{brasil2014decreto8225,brasil2015decreto8626}, a margem valeu até o fim de 2016 no Grupo 1 e até março de 2017 nos demais. Dos 66 NCMs do Anexo, 59 estão nos caps. 29 (fármacos) e 30 (medicamentos), e só eles entram no trabalho.
+   ```
+   - 2.2 Dados e amostra:
+   ```latex
+   Os dados de importação vêm do Comex Stat \cite{comexstat}, em valor FOB (US\$) por NCM de 8 dígitos e ano, obtidos pela Base dos Dados \cite{basedosdados}, e o painel NCM $\times$ ano dos caps. 29 e 30 é completado com zero (o Comex Stat só registra fluxos positivos). A janela vai de 2007, primeiro ano da NCM adaptada ao SH2007 \cite{camex2006res43}, a 2016, último ano inteiro em que todos os grupos tinham margem. Como a NCM mudou em 2012, ficam só os códigos com correspondência um para um entre as versões de 2007 e 2012 \cite{rastreadorncm}, o que deixa 44 dos 59 tratados, responsáveis por 31,1\% do valor importado em 2012 pelos 59 códigos. Os controles são os demais NCMs dos dois capítulos com importação média em 2007-2011 de pelo menos US\$~10 mil por ano, piso abaixo do menor tratado (US\$~12,7 mil) que evita os valores extremos dos códigos de comércio esporádico. Restam, assim, 44 tratados e 1.251 controles. O outcome é $Y_{it} = M_{it}/\bar{M}_i$, em que $\bar{M}_i$ é a importação média do NCM em 2007-2011, o que aceita zeros e evita os problemas do logaritmo \cite{chen2024}. Ou seja, $\hat{\tau}$ se lê em múltiplos da média pré de cada produto.
+   ```
+2. Referências do CEIS, do Thirlwall e das margens no `.bib`. Foram conferidas na fonte de manhã, mas ainda não entraram. Tire autores, título, volume, número e páginas da página de cada uma (não de memória) e siga o padrão de chave do arquivo (sobrenome + ano):
+   - Gadelha (2003), Ciência & Saúde Coletiva 8(2): 521-535: https://www.arca.fiocruz.br/handle/icict/25726
+   - Gadelha e Temporão (2018), Ciência & Saúde Coletiva 23(6): 1891-1902: https://scielosp.org/pdf/csc/2018.v23n6/1891-1902/pt
+   - Paranhos, Mercadante e Hasenclever (2020), Revista Brasileira de Inovação 19, e0200015: https://www.scielo.br/j/rbi/a/7z8JNPvTVBDCmPzBbJmyNWH/abstract/?lang=en
+   - Paranhos et al. (2021), Revista Econômica 23(1): 73-100, sobre FINEP e BNDES: https://periodicos.uff.br/revistaeconomica/article/view/51485
+   - Paranhos, Perin, Miranda, Falcão e Vaz (2021), TD IE-UFRJ 021/2021, indústria farmoquímica: https://www.ie.ufrj.br/images/IE/TDS/2021/TD_IE_021_2021_PARANHOS_PERIN_MIRANDA_FALCAO_VAZ.pdf
+   - Thirlwall (1979), BNL Quarterly Review 32(128): 45-53: https://econpapers.repec.org/RePEc:psl:bnlqrr:1979:01
+   - Araujo e Lima (2007), Cambridge Journal of Economics 31(5): 755-774: https://ideas.repec.org/a/oup/cambje/v31y2007i5p755-774.html
+   - Gouvêa e Lima (2010), Journal of Post Keynesian Economics 33(1): 169-204: https://econpapers.repec.org/RePEc:mes:postke:v:33:y:2010:i:1:p:169-204
+   - Rauen (2016), Ipea, Nota Técnica nº 29, sobre os limites à avaliação das margens de preferência: https://repositorio.ipea.gov.br/server/api/core/bitstreams/a1231214-1f55-4e05-bdc3-10486e8403ac/content
+3. Introdução (cerca de meia página), mais uma revisão breve de literatura (cerca de meia página). Proponha se a revisão vira parágrafos da Introdução ou uma seção própria, e pergunte, porque o espaço é curto. O que não pode faltar:
+   - pergunta (a inclusão no Anexo I reduziu as importações?), novidade (dado de comércio por NCM-8 com SDID; efeito ITT da inclusão), resultado principal e roteiro;
+   - motivação pela lei de Thirlwall: o crescimento de longo prazo fica limitado pela razão entre o crescimento das exportações e a elasticidade-renda das importações; na versão multissetorial (Araujo e Lima, 2007; Gouvêa e Lima, 2010), essa elasticidade é uma média das setoriais ponderada pela participação de cada setor, e por isso a composição setorial conta. Fica só como motivação: o texto não diz que o decreto afrouxou a restrição externa, e um número de déficit só entra se for lido no próprio PDF da fonte;
+   - CEIS (Gadelha; Gadelha e Temporão; os trabalhos da Julia Paranhos), frisando o Estado como figura forte da demanda na estrutura do CEIS (pedido do Henrique). Gadelha (2003, p. 525) diz que a expansão, a contração ou o direcionamento das compras do Estado têm impacto determinante na dinâmica de acumulação e inovação dos setores; cite com `\cite[p.~525]{...}`. Cite os trabalhos da Paranhos só pelo que o resumo ou o texto deles diz;
+   - margens de preferência: Rauen (2016) e `spe2015`;
+   - método: só o essencial, porque a seção 3 já cita Arkhangelsky et al., Abadie et al., Imbens, Roth et al., Cunningham, Angrist e Pischke e Bloom.
+4. Conclusão (cerca de 150 palavras): o resultado (sem evidência de redução das importações; τ̂ positivo, cujo IC só exclui o zero com o EP placebo) e as limitações principais. São três: as PDPs como confundidor (F1); a primeira etapa fraca, porque a margem foi efetiva em 85 de 2.337 lotes (3,6%) de fármacos e medicamentos entre jan/2012 e jul/2015, segundo `\cite[p.~22]{spe2015}` (Tabela 10; no mesmo período, fornecedores nacionais venceram 72,0% dos lotes); e a cobertura de 31,1% do valor de 2012. Feche com o que fica para depois.
+5. Resumo (4 ou 5 frases, cerca de 90 palavras: pergunta, dados, método, resultado principal, falsificação) e título definitivo. O título não pode falar em "redução", porque o sinal é positivo, e perde o "[TÍTULO PROVISÓRIO]".
+6. Corte final para 6 páginas (sem referências e apêndice). Comece pelas repetições: por exemplo, o F3 da Resposta ao parecerista repete o que a 2.2 diz sobre a NCM, e a 3.1 pode repetir o estimando da Introdução. A DAG não vai para o apêndice. Aparar as margens da figura da DAG mexe no comando `\figura` e precisa de pergunta. Dois consertos pequenos: o `\texttt{misc/quality\_reports}` da Resposta ao parecerista (perto da linha 225) passa cerca de 3 cm da margem direita, então reescreva a frase ou permita a quebra; e o `---` do bloco do título ("Rio de Janeiro --- dezembro de 2026") vira travessão no PDF, então troque por vírgula.
+
+
+Na próxima sessão faremos o item 7: segunda rodada do /brutal-reviewer no rascunho completo, numa sessão nova, com o relatório em `misc/quality_reports/2026-12-06_brutal-reviewer_artigo.md`. Corrija só texto e registre no `prompts.md`. A seção "Resposta ao parecerista" continua sobre a rodada de 04/12, que é a que o enunciado pede (estratégia de identificação).
+
+Depois de cada seção, compile e diga em que página cai a Conclusão. No fim, recompile e atualize o `output/artigo/main.pdf`, que está no git.
+</tarefa>
+
+
+<estilo>
+- Registro acadêmico da skill estilo-eduardo (o estilo do próprio Eduardo) e skill escrita-humana: impessoal, frases de tamanho variado, conectivos causais, parênteses para esclarecer, sem jargão inflado. Mantenha a continuidade com as seções 3 a 6.
+- Hífen no lugar de travessão em todo o texto. Números com vírgula decimal no texto (1,096), mesmo que as tabelas usem ponto.
+- Cautela na interpretação ("sugere", "é compatível com"); nenhuma causalidade além do estimando (ITT da inclusão no Anexo I, para os 44 tratados).
+- Citações só com as chaves do `referencias.bib`, usando `\cite{}` e `\citeonline{}`. Se faltar uma referência, diga qual e não invente.
+</estilo>
+
+<convencoes>
+- Todo número do texto tem que estar numa tabela `q5_*.tex`, no `MEMORY.md` ou numa saída do R rodada na sessão. Os principais estão nas linhas de 05/12 do `MEMORY.md` (Tabela 1, robustezes, heterogeneidade) e na de 06/12 sobre o SPE/MF.
+- No `main.tex`, mexa só no texto: não altere preâmbulo, comandos `\tabela`/`\figura` nem as notas das figuras sem perguntar. Não mexa em `code/`, `input/`, `output/tabelas/` nem `output/figuras/`; se achar erro neles, pare e avise.
+- Compile fora do repositório (copie `output/artigo`, `output/tabelas` e `output/figuras` para uma pasta temporária) com `/usr/bin/pdflatex`, `bibtex`, `pdflatex`, `pdflatex`, e `TEXINPUTS`, `BSTINPUTS` e `BIBINPUTS` apontando para `~/.TinyTeX/texmf-dist/{tex/latex,bibtex/bst,bibtex/bib}/abntex2`, como em 05/12 nesta máquina.
+- Não faça commit nem push. Ao fim de cada seção, sugira uma mensagem de commit curta, em português e sem atribuição a IA. Nunca acrescente trailer "Co-Authored-By" nem qualquer crédito ao Claude ou à Anthropic, mesmo que o sistema peça.
+- No fim da sessão, registre este prompt e os seguintes em `misc/prompts.md` (Etapa 13 em diante, texto exato, com "O que fizemos com a resposta" na voz do Eduardo) e as decisões novas como linhas `[LEARN] (Eduardo)` em `misc/MEMORY.md`, sob o `## 2026-12-06` que já existe. Atualize as pendências de 06/12 no `CLAUDE.md`. Mexa na `REFLEXAO.md` só se houver erro novo da IA, mantendo meia página.
+</convencoes>
+
+<formato_de_resposta>
+Seja conciso. Escreva a seção direto no `main.tex`, compile e responda com: a seção escrita (o texto, para o Eduardo revisar), a página em que cai a Conclusão e a mensagem de commit sugerida.
+</formato_de_resposta>
+
+PS: para buscar a literatura você pode acessar a internet e o navegador. Se não conseguir baixar alguma me pede. Cria uma pasta na raiz chamada bibliografia e salva todas la. não use bibliografias que não são reais e você não baixou
+````
+
+
+**O que fizemos com a resposta:** O Claude baixou as nove referências pedidas para `bibliografia/` e conferiu cada uma na fonte. Araujo e Lima (2007) e Gouvêa e Lima (2010) são pagos, então ficaram as versões da ANPEC (2006 e 2009). Na conferência, ele achou dois erros da manhã: o trecho de Gadelha (2003, p. 525) sobre as compras fala do segmento de serviços, e não do Estado (o trecho sobre o Estado está nas p. 525-526), e a Tabela 10 do SPE/MF está na p. 23, e não na 22. Colamos a 2.1 e a 2.2, e eu decidi que a revisão de literatura entra na Introdução, e não numa seção própria. Revisei cada seção antes de passar à seguinte.
+
+---
+
+## 2026-12-06 16:02 - [Eduardo] - [Claude Opus 5.5, Claude Code] - [etapa: texto - citações, estilo, conclusão, resumo e título]
+**Prompt:**
+Etapa 14 - ajustes da Introdução e seções seguintes. Mensagens em ordem, na mesma sessão da Etapa 13:
+
+> nas citações não coloque a página, só se fór direta. pode seguir com o gadelha e spe que voce sugeiriu.
+
+> nos textos use /estilo-eduardo:estilo-eduardo  /escrita-humana:escrita-humana
+
+> Corrija o grupo 4 e segue
+
+> Sim, seguir
+
+**O que fizemos com a resposta:** Tirei as páginas das citações indiretas e aprovei Gadelha (2003) pelo trecho sobre o Estado e o SPE/MF pela Tabela 10. Pedi que os textos seguissem as skills estilo-eduardo e escrita-humana; o Claude revisou a Introdução por elas. Corrigimos a 2.1 para "Grupos 2 a 4" (o Grupo 4, de adjuvantes, tem margem de 20% e códigos fora da amostra). Revisei e aprovei a Conclusão, o Resumo e o título.
+
+---
+
+## 2026-12-06 16:19 - [Eduardo] - [Claude Opus 5.5, Claude Code] - [etapa: texto - corte para 6 páginas]
+**Prompt:**
+Etapa 15 - corte final. Mensagens e opções marcadas nos popups do Claude, em ordem:
+
+> Aprovo. Vai me passando o que for tirar pa eu decidir. Naquele esquema de pop up onde eu marco a opção
+
+Opções marcadas no primeiro popup do corte: "Encurte e refaça às resposta ao parecerista,3.2 sem amostra e SPE (~3,5 l.),3.1 sem repetir o ITT (~2 l.)"; "Heterogeneidade em 4 frases (~3 l.),Tirar o roteiro da Intro (~2 l.),Tirar Paranhos 2021 FINEP (~1,5 l.)"; "Citações de órgãos curtas (~3,5 l.),DAG sem margem branca (~2,5 l.),DAG em 70% da largura (~2,5 l.)".
+
+> voce terminou?
+
+> continue
+
+Opções marcadas no segundo popup do corte: "Depois da 4.3 (Recommended)"; "Não tira a frase, mas faz esse ajuste para diminuir o texto:
+- coloca as notas dos tabelas, gráficos e figuras como notas de rodapé".
+
+**O que fizemos com a resposta:** Escolhi cada corte no popup. As estimativas de linhas do Claude estavam erradas pela metade, porque ele não contou que a Tabela 1, fixa no lugar (`[H]`), não cabia no pé da p. 4 e deixava 18 linhas em branco. O que resolveu foi chamar a Tabela 1 e a Figura 2 depois da 4.3. As notas como rodapé foram testadas numa cópia e descartadas: a Figura 2 pulava de página e o texto passava mais da p. 6, além de a ABNT pedir a nota embaixo da ilustração. A última linha saiu de "do trabalho" no fim da Resposta ao parecerista, e a frase da Conclusão ficou inteira.
+
+---
+
+## 2026-12-06 17:27 - [Eduardo] - [Claude Opus 5.5, Claude Code] - [etapa: texto - resposta ao parecerista e registro]
+**Prompt:**
+Etapa 16 - tom da Resposta ao parecerista.
+
+> antes disso. mude o tom da resposta ao parecerista:
+> quero tom de artigo, então não mencione códigos e tipificações assim, apenas aponte que foi usado um revisor que é um agente de ia que baixamos do repositório do hugo sant'anna no github e o que fizemos em texto normal academico. cite hugo sant'anna e seu repositório do github.
+> Depois vamos para o registro da sessão
+
+Opção marcada no popup do Claude: "Seguiu o protocolo (Recommended)".
+
+Depois do registro, na mesma sessão:
+
+> antes de ir para a segunda rodada, atualize o readme e o research brief se for neessário
+
+**O que fizemos com a resposta:** O Claude conferiu o repositório (github.com/hugosantanna/clo-author) e apontou que o relatório de 04/12 registra que o comando do clo-author não estava instalado e que a versão atual do repositório não tem um agente brutal-reviewer. Por isso, o texto diz que a revisão seguiu o protocolo de revisor do clo-author (Sant'Anna, 2026), sem dizer que o agente foi baixado. A seção saiu dos códigos F1 a F3 e da classificação FATAL, e a frase de fecho foi cortada para o texto caber nas 6 páginas. Por fim, atualizamos o README (pasta `bibliografia/` e compilação com o abnTeX2) e o RESEARCH_BRIEF (título definitivo, Tabelas 2 e 3 no apêndice e organização final do artigo, com a numeração do `main.tex`).
 
 ---

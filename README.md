@@ -62,7 +62,7 @@ Com as tabelas e figuras prontas:
 - compilação de `output/relatorio/trabalho_q1_q4.tex`, que gera o PDF das Q1 a Q4;
 - compilação de `output/artigo/main.tex`, que gera o PDF do mini-artigo da Q5.
 
-Os dois textos só leem o que já está em `output/tabelas/` e `output/figuras/`; nenhuma estimação roda dentro deles.
+Os dois textos só leem o que já está em `output/tabelas/` e `output/figuras/`; nenhuma estimação roda dentro deles. Ambos usam o pacote abnTeX2 para as citações no padrão ABNT e compilam com `pdflatex`, `bibtex`, `pdflatex` e `pdflatex`.
 
 ## Organização
 
@@ -74,12 +74,13 @@ output/
   tabelas/   tabelas em .tex
   figuras/   figuras em .pdf
   relatorio/ texto das Q1 a Q4 (LaTeX)
-  artigo/    mini-artigo da Q5 (LaTeX) e a bibliografia
+  artigo/    mini-artigo da Q5 (LaTeX) e as referências (referencias.bib)
 misc/        registro do uso de IA na Q5
+bibliografia/ textos das referências da Introdução e do contexto da Q5
 ```
 
 
-Na raiz também ficam `CLAUDE.md` e `RESEARCH_BRIEF.md`, que fazem parte do fluxo da Q5 descrito no Manual do Aluno (regras do projeto e resumo da pesquisa). Em `misc/` estão os entregáveis de IA da Q5: `prompts.md` (todos os prompts, em ordem), `REFLEXAO.md` (onde a IA errou e o que corrigimos), `MEMORY.md` (decisões tomadas ao longo do trabalho) e `quality_reports/` (saídas das revisões adversariais).
+Na raiz também ficam `CLAUDE.md` e `RESEARCH_BRIEF.md`, que fazem parte do fluxo da Q5 descrito no Manual do Aluno (regras do projeto e resumo da pesquisa). Em `misc/` estão os entregáveis de IA da Q5: `prompts.md` (todos os prompts, em ordem), `REFLEXAO.md` (onde a IA errou e o que corrigimos), `MEMORY.md` (decisões tomadas ao longo do trabalho) e `quality_reports/` (saídas das revisões adversariais). A pasta `bibliografia/` guarda os textos das referências usadas na Introdução e no contexto institucional do mini-artigo (artigos, notas técnicas, o relatório da SPE/MF, as normas do Planalto e o README do clo-author), salvos para conferência; Araujo e Lima (2007) e Gouvêa e Lima (2010) estão nas versões abertas da ANPEC (2006 e 2009), porque as versões de revista são pagas.
 
 ## Pacotes
 

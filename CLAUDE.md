@@ -7,7 +7,7 @@ Trabalho em dupla com cinco questões. A IA participa de forma diferente em cada
 - **Q5:** mini-artigo de inferência causal com fluxo assistido por IA. Tema (04/12): margem de preferência a medicamentos do Decreto 7.713/2012 e importações por NCM, com SDID. Desenho em `RESEARCH_BRIEF.md`.
 
 ## Estrutura de pastas
-Só as cinco pastas do enunciado na raiz: `code/` `input/` `tmp/` `output/` `misc/`. Os textos ficam em `output/relatorio/` (Q1–Q4) e `output/artigo/` (Q5). Os scripts seguem a ordem de `code/_master.R`.
+As cinco pastas do enunciado na raiz (`code/` `input/` `tmp/` `output/` `misc/`), mais `bibliografia/`, com os PDFs das referências da Q5 (decisão do Eduardo em 06/12). Os textos ficam em `output/relatorio/` (Q1–Q4) e `output/artigo/` (Q5). Os scripts seguem a ordem de `code/_master.R`.
 
 ## Regras (NÃO faça)
 - Não modifique nada em `input/`.
@@ -44,4 +44,5 @@ As saídas do /brutal-reviewer e do "Revisor 2 do inferno" vão para `misc/quali
 - [05/12] Holm na heterogeneidade (coluna "p Holm" na Tabela 3); `referencias.bib` com 18 entradas conferidas; Data nos preâmbulos; README e REFLEXAO atualizados. O `_master.R` inteiro roda numa cópia limpa (com `tmp/`) em 3,5 min.
 - [05/12] Pendências da Q5: texto do `main.tex` com o Henrique em 06/12 (prompt em `misc/prompt_agente_q5_texto.md`); decidir o tratado 29371990; decidir se reescrevem os 2 commits de 25/11 que creditam o Claude; conferir a entrada de 05/12 do `misc/prompts.md`; enxugar a REFLEXAO para meia página.
 - [06/12] Texto do artigo: seções 3 a 6 prontas (commits 9771436 e 45ab882); Tabelas 2 e 3 no Apêndice A e DAG no corpo; 6 referências de método no `.bib`; prompt registrado na Etapa 12 do `prompts.md`. Compilação: Conclusão na p. 5, 9 páginas com o apêndice.
-- [06/12] Pendências da Q5: fazer Contexto e dados (texto pronto); referências do CEIS e do Thirlwall no `.bib`; Introdução com revisão de literatura, Conclusão, Resumo e título; corte final para 6 páginas; caminho em `\texttt` na linha 225 do `main.tex` passando da margem; segunda rodada do /brutal-reviewer; REFLEXAO com meia página; decidir os 2 commits de 25/11. Tratado 29371990 decidido (sem estimativa à parte).
+- [06/12] Texto do artigo completo (tarde, Eduardo): Contexto e dados, Introdução com a revisão de literatura, Conclusão, Resumo e título; 10 referências novas no `.bib`, com os arquivos em `bibliografia/`. Corpo em 6 páginas (Conclusão termina na p. 6; 12 páginas no total); Tabela 1 e Figura 2 chamadas depois da 4.3; Resposta ao parecerista em tom de artigo, citando o clo-author (Sant'Anna, 2026). Decisões em `misc/MEMORY.md`; prompts nas Etapas 13 a 16 do `prompts.md`.
+- [06/12] Pendências da Q5: segunda rodada do /brutal-reviewer no rascunho completo (sessão nova, relatório em `misc/quality_reports/2026-12-06_brutal-reviewer_artigo.md`, correções só no texto); commit do texto, da `bibliografia/` e dos registros; decidir os 2 commits de 25/11.
