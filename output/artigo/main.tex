@@ -152,14 +152,12 @@
 \section{Contexto institucional e dados}
 
 \subsection{O Decreto 7.713/2012}
-% Margem de preferência nas compras federais; Grupos 1-6 e faixas (8%, 20%,
-% 20% + 5%); vigência (Decretos 8.225/2014 e 8.626/2015); só caps. 29 e 30.
+
+A Lei 12.349/2010 alterou a Lei de Licitações para permitir que a administração pública dê preferência a produtos nacionais mesmo quando mais caros, até uma margem definida por decreto para cada setor \cite{brasil2010lei12349}. No caso de fármacos e medicamentos, tal margem veio com o Decreto 7.713, de 3 de abril de 2012, que a aplicou aos produtos do seu Anexo I nas compras federais \cite{brasil2012decreto7713}. Cada código do Anexo pertence a um grupo com a sua faixa: 8\% no Grupo 1, 20\% nos Grupos 2 e 3 e 25\% nos Grupos 5 e 6 (20\% de margem normal e 5\% de adicional). Depois de duas prorrogações \cite{brasil2014decreto8225,brasil2015decreto8626}, a margem valeu até o fim de 2016 no Grupo 1 e até março de 2017 nos demais. Dos 66 NCMs do Anexo, 59 estão nos caps. 29 (fármacos) e 30 (medicamentos), e só eles entram no trabalho.
 
 \subsection{Dados e amostra}
-% Comex Stat (importação FOB por NCM-8 e ano, 2007-2016); painel completado
-% com zero; correspondência 1:1 NCM 2007 -> 2012 (Rastreador NCM): 44 de 59
-% tratados, 31,1% do valor de 2012; piso de US$ 10 mil na média pré; outcome
-% y = importação / média 2007-2011; 44 tratados e 1.251 controles.
+
+Os dados de importação vêm do Comex Stat \cite{comexstat}, em valor FOB (US\$) por NCM de 8 dígitos e ano, obtidos pela Base dos Dados \cite{basedosdados}, e o painel NCM $\times$ ano dos caps. 29 e 30 é completado com zero (o Comex Stat só registra fluxos positivos). A janela vai de 2007, primeiro ano da NCM adaptada ao SH2007 \cite{camex2006res43}, a 2016, último ano inteiro em que todos os grupos tinham margem. Como a NCM mudou em 2012, ficam só os códigos com correspondência um para um entre as versões de 2007 e 2012 \cite{rastreadorncm}, o que deixa 44 dos 59 tratados, responsáveis por 31,1\% do valor importado em 2012 pelos 59 códigos. Os controles são os demais NCMs dos dois capítulos com importação média em 2007-2011 de pelo menos US\$~10 mil por ano, piso abaixo do menor tratado (US\$~12,7 mil) que evita os valores extremos dos códigos de comércio esporádico. Restam, assim, 44 tratados e 1.251 controles. O outcome é $Y_{it} = M_{it}/\bar{M}_i$, em que $\bar{M}_i$ é a importação média do NCM em 2007-2011, o que aceita zeros e evita os problemas do logaritmo \cite{chen2024}. Ou seja, $\hat{\tau}$ se lê em múltiplos da média pré de cada produto.
 
 % =============================================================================
 \section{Estratégia empírica}
