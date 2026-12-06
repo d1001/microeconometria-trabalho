@@ -159,6 +159,6 @@ Etapa 9 — organização do artigo. Atualize o brief e o main.tex juntos:
 Etapa 10 - modelos. O prompt foi enviado como arquivo e está inteiro em `misc/prompt_agente_q5_modelos.md`: papel (econometrista e programador R), contexto da base, decisões fechadas que não podem ser reabertas, a regra de parar e perguntar antes de mexer nos blocos 0-0e ou em escolha de método que mude resultado, a tarefa em sete passos (bloco 1 SDID e TWFE; 1b robustezes; 1c heterogeneidade; 2 falsificação; 3 figuras; 4 tabelas; compilação do main.tex), convenções e formato de resposta.
 
 
-**O que fizemos com a resposta:** O Claude rodou os blocos 0-0e (a base bateu: 12.950 linhas, 44 tratados, 1.251 controles e cobertura de 31,1%) e organizou o arquivo .tex. Nós revisamos e escrevemos.
+**O que fizemos com a resposta:** O Claude rodou os blocos 0-0e (a base bateu: 12.950 linhas, 44 tratados, 1.251 controles e cobertura de 31,1%), os modelos no R e organizou o arquivo .tex. Eu revisei o código e a estrutura do TeX.
 
 ---
