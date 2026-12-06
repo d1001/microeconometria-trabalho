@@ -165,17 +165,28 @@
 \section{Estratégia empírica}
 
 \subsection{Estratégia de identificação}
-% Item 2: fonte de variação, estimando (ATT da inclusão no Anexo I; ITT em
-% relação ao uso da margem), hipótese-chave e DAG (Figura 1), com o teste
-% que trata cada caminho. 1a rodada do /brutal-reviewer SÓ nesta subseção.
+
+O efeito estimado neste trabalho não é o do uso da margem de preferência, mas o da inclusão do NCM no Anexo I do Decreto 7.713/2012, que passou a valer em abril de 2012 para todos os tratados ao mesmo tempo (adoção simultânea). Desse modo, com $D_i = \mathbf{1}\{\text{NCM no Anexo I}\}$, o estimando é
+\begin{equation*}
+  \tau = E\left[Y_{it}(1) - Y_{it}(0) \mid D_i = 1,\; t \in \{2012, \dots, 2016\}\right],
+\end{equation*}
+em que $Y_{it}(1)$ e $Y_{it}(0)$ são a importação normalizada do NCM com e sem a inclusão \cite{cunningham2021}. Como não se observa se cada compra federal usou a margem, $\tau$ é um efeito de intenção de tratar (ITT) em relação ao uso dela e vale apenas para os 44 tratados da amostra.
+
+A hipótese-chave é a de tendências paralelas ponderadas, isto é, com os pesos de unidade e de tempo do SDID, a trajetória dos controles reproduz a que os tratados teriam seguido sem o decreto \cite{arkhangelsky2021}. Assim como no controle sintético \cite{abadie2010}, tais pesos só imitam trajetórias que alguma combinação dos controles consegue reproduzir, e por isso a Figura~\ref{fig:trajetoria} mostra o ajuste no pré-período.
+
+A Figura~\ref{fig:dag} mostra o que mais a identificação exige \cite{imbens2020}. O estimando é o efeito total de $D$ sobre $Y$, que passa pelas compras federais com a margem ($G$, não observado por NCM) e por qualquer outro canal do decreto; por isso, $G$ não entra como controle (o que seria condicionar num mediador). O caminho $D \leftarrow S \rightarrow Y$ (seleção de produtos estratégicos para o SUS e com capacidade nacional) só é fechado pelos pesos na parte em que $S$ já atua antes de 2012 (uma escolha que antecipe a queda futura da importação continua sem controle), e a robustez (ii), restrita aos NCMs com exportação brasileira positiva em 2007-2011, fecha em parte o canal da capacidade nacional. Já a antecipação ($A \rightarrow Y$, pois a Lei 12.349/2010 previa as margens) é tratada pela robustez (v), sem 2011 e 2012, e pelo placebo de 2010. Por outro lado, a ligação entre $D$ e $P$ (PDPs e PROCIS, que atingem produtos parecidos na mesma época) continua aberta e é a principal ameaça: se tais políticas reduzem a importação e se concentram nos tratados, $\hat{\tau}$ fica abaixo do efeito da inclusão; se nos controles, acima. Por fim, o transbordamento para os controles viola a SUTVA, e as robustezes (i), sem os controles do mesmo SH6 de um tratado, e (iii), só com o cap. 30 (o que tira o IFA importado pelos medicamentos do Grupo 1), tratam desse caso. Assim, entende-se que o desenho fecha em parte os caminhos da seleção e da antecipação, mas deixa aberto o das outras políticas de saúde de 2012.
 
 \figura{Grafo acíclico dirigido (DAG) da inclusão no Anexo I sobre as importações}
        {fig:dag}{q5_dag.pdf}
        {Nota: D = inclusão no Anexo I; G = compras federais de produto nacional com a margem (não observado); Y = importação; S = seleção dos produtos; P = outras políticas (PDPs, PROCIS); A = anúncio das margens pela Lei 12.349/2010. Linha tracejada: associação sem relação causal direta.}
 
 \subsection{Estimação e inferência}
-% SDID (Arkhangelsky et al., 2021) com synthdid; TWFE como comparação;
-% EP placebo (principal) e jackknife; cluster por NCM no TWFE; IC 95% e MDE.
+
+A estimação principal usa o DiD sintético (SDID) de \citeonline{arkhangelsky2021}, por meio do pacote \texttt{synthdid}. O método combina o controle sintético e o DiD, uma vez que empresta do primeiro \cite{abadie2010} os pesos de unidade ($\omega$), que escolhem os controles cuja trajetória no pré-período mais se parece com a dos tratados, e mantém do segundo os efeitos fixos de unidade e de ano, de modo que os níveis não precisam coincidir, apenas as tendências. Ademais, os pesos de tempo ($\lambda$) escolhem os anos do pré-período que, combinados, melhor reproduzem a média dos controles no pós. Os 44 tratados e os 1.251 controles dos caps. 29 e 30 entram juntos em uma única estimação.
+
+O erro-padrão principal é o placebo do próprio pacote, com 200 repetições. Sorteiam-se pseudotratados entre os controles, e a dispersão dos efeitos placebo mede a incerteza. Tal procedimento supõe que tratados e controles tenham erros com a mesma distribuição, o que é discutível quando os tratados não foram sorteados, e por isso o EP jackknife (que retira um NCM de cada vez) entra como conferência. Como comparação, estima-se também um TWFE com efeitos fixos de NCM e de ano e erros clusterizados por NCM, tanto para o efeito médio de 2012-2016 quanto para um \textit{event study} com 2011 como referência (Apêndice A). Com adoção simultânea, o TWFE não faz as comparações entre grupos tratados em datas diferentes que o viesam no caso escalonado \cite{roth2023}. Desse modo, a diferença entre os dois estimadores está nos pesos, já que o SDID com pesos uniformes se reduz ao DiD com efeitos fixos.
+
+Finalmente, os intervalos de confiança usam $\hat{\tau} \pm 1{,}96 \times \text{EP}$, e o efeito mínimo detectável (MDE), igual a $2{,}8 \times \text{EP}$ para 5\% de significância e 80\% de poder \cite{bloom1995}, mostra o menor efeito que o desenho conseguiria distinguir de zero. Isso importa porque a margem foi pouco usada nas compras federais \cite{spe2015}, de modo que um efeito pequeno é plausível. Assim, um resultado nulo só é informativo se o MDE também for pequeno.
 
 % =============================================================================
 \section{Resultados}
