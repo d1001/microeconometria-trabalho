@@ -590,3 +590,154 @@ fig_es
 pdf(file.path(FIGDIR, "q5_es_twfe.pdf"), width = 7, height = 4.5)
 print(fig_es)
 dev.off()
+
+# ---- 4. Tabelas -------------------------------------------------------------
+# Tabelas montadas como data frames de texto e gravadas com tinytable
+# (tt() + save_tt()), como na Q4. O main.tex le as notas: a que comeca com
+# "Nota:" aparece embaixo da tabela, e a que comeca com "Fonte:" e trocada
+# pela fonte padrao do artigo.
+# Detalhe de LaTeX: % e $ sao caracteres especiais, por isso aparecem como
+# \\% e \\$ nos textos; "$\\hat{\\tau}$" vira o simbolo tau com chapeu.
+fonte_q5 <- "Fonte: elaborado pelos autores com dados do Comex Stat (MDIC), via Base dos Dados, e do Anexo I do Decreto nº 7.713/2012."
+
+# f3(): numero com 3 casas decimais; NA vira "-" (sem valor)
+f3 <- function(x) if_else(is.na(x), "-", sprintf("%.3f", x))
+
+# coluna_q5(): transforma uma linha de resultado (da sdid_q5() ou do TWFE)
+# numa coluna de texto, na ordem das linhas da tabela (linhas_q5)
+linhas_q5 <- c("$\\hat{\\tau}$", "Erro-padrão", "EP jackknife", "IC de 95\\%",
+               "MDE", "Tratados", "Controles")
+coluna_q5 <- function(res) {
+  c(f3(res$tau), f3(res$ep_placebo), f3(res$ep_jack),
+    sprintf("[%.3f, %.3f]", res$ic_inf, res$ic_sup), f3(res$mde),
+    as.character(res$n_trat), as.character(res$n_ctrl))
+}
+nota_ic <- "IC de 95\\% = $\\hat{\\tau}$ $\\pm$ 1,96 $\\times$ erro-padrão; MDE (efeito mínimo detectável) = 2,8 $\\times$ erro-padrão, para 5\\% de significância e 80\\% de poder. Tratados e controles: número de NCMs."
+
+# Tabela 1: SDID principal, TWFE e placebo de 2010
+tab_principal <- tibble(` `            = linhas_q5,
+                        `SDID`         = coluna_q5(res_principal),
+                        `TWFE`         = coluna_q5(res_twfe),
+                        `Placebo 2010` = coluna_q5(res_placebo10))
+tab_principal
+
+nota_principal <- paste(
+  "Nota: variável dependente = importação FOB do NCM-8 no ano dividida pela sua média de 2007-2011.",
+  "SDID = DiD sintético com os caps. 29 e 30 juntos, pré 2007-2011 e pós 2012-2016;",
+  "TWFE = efeito médio de 2012-2016 com efeitos fixos de NCM e de ano;",
+  "placebo 2010 = SDID só com 2007-2011 e pseudotratamento a partir de 2010.",
+  "Erro-padrão: placebo do \\texttt{synthdid} (200 repetições) no SDID e no placebo 2010; clusterizado por NCM no TWFE.",
+  "EP jackknife: conferência do erro-padrão do SDID.", nota_ic)
+
+tt_principal <- tt(tab_principal, notes = c(nota_principal, fonte_q5))
+tt_principal
+save_tt(tt_principal, file.path(TABDIR, "q5_principal.tex"), overwrite = TRUE)
+
+# Tabela 2: robustezes (i)-(vi), uma coluna por especificacao. map() aplica
+# coluna_q5() em cada linha de res_robustez; setNames() da o nome da coluna.
+cols_rob <- map(seq_len(nrow(res_robustez)), ~ coluna_q5(res_robustez[.x, ])) %>%
+  setNames(c("(i)", "(ii)", "(iii)", "(iv)", "(v)", "(vi)"))
+tab_robustez <- bind_cols(tibble(` ` = linhas_q5), as_tibble(cols_rob))
+tab_robustez
+
+nota_robustez <- paste(
+  "Nota: SDID com o mesmo outcome da Tabela 1 e erro-padrão placebo (200 repetições).",
+  "(i) sem os controles que dividem o SH6 com algum código do Anexo I;",
+  "(ii) só NCMs com exportação brasileira positiva em 2007-2011;",
+  "(iii) só o cap. 30;",
+  "(iv) sem o piso de US\\$ 10 mil na média pré (só média pré positiva);",
+  "(v) sem 2011 e 2012 (pré 2007-2010, pós 2013-2016);",
+  "(vi) sem os códigos residuais (descrição começa com ``Outros'' ou ``Outras'').",
+  nota_ic)
+
+tt_robustez <- tt(tab_robustez, notes = c(nota_robustez, fonte_q5))
+tt_robustez
+save_tt(tt_robustez, file.path(TABDIR, "q5_robustez.tex"), overwrite = TRUE)
+
+# Tabela 3: heterogeneidade. Uma linha por subgrupo e, embaixo de cada
+# corte, as diferencas com o z. Nas linhas de diferenca, as colunas de
+# tau, EP e IC mostram a diferenca, o EP dela e o IC dela.
+rot_het <- c(het_cap29 = "Cap. 29 (fármacos)",
+             het_cap30 = "Cap. 30 (medicamentos)",
+             het_f08   = "Faixa de 8\\%",
+             het_f20   = "Faixa de 20\\%",
+             het_f25   = "Faixa de 25\\%")
+rot_curto <- c(het_cap29 = "29", het_cap30 = "30", het_f08 = "8\\%",
+               het_f20 = "20\\%", het_f25 = "25\\%")
+
+linhas_sub <- res_het %>%
+  transmute(chave = espec,
+            Subgrupo = rot_het[espec],
+            tau = f3(tau), ep = f3(ep_placebo),
+            ic  = sprintf("[%.3f, %.3f]", ic_inf, ic_sup),
+            mde = f3(mde), n = as.character(n_trat), z = "")
+
+linhas_dif <- dif_het %>%
+  transmute(chave = paste0("dif_", g1),
+            Subgrupo = paste0("Diferença ", rot_curto[g1], " $-$ ", rot_curto[g2]),
+            tau = f3(dif), ep = f3(ep_dif),
+            ic  = sprintf("[%.3f, %.3f]", dif - 1.96 * ep_dif, dif + 1.96 * ep_dif),
+            mde = "", n = "", z = sprintf("%.2f [%.3f]", z, p))
+
+# Ordem: corte (a) = 3 linhas; corte (b) = 6 linhas
+tab_het <- bind_rows(linhas_sub[1:2, ], linhas_dif[1, ],
+                     linhas_sub[3:5, ], linhas_dif[2:4, ]) %>%
+  select(-chave) %>%
+  rename(`$\\hat{\\tau}$` = tau, `EP placebo` = ep, `IC de 95\\%` = ic,
+         MDE = mde, Tratados = n, `z [p]` = z)
+tab_het
+
+nota_het <- paste(
+  "Nota: um SDID por subgrupo de tratados, sempre contra os 1.251 controles, com o outcome da Tabela 1 e erro-padrão placebo (200 repetições).",
+  "Faixa de margem do Anexo I: 8\\% = Grupo 1; 20\\% = Grupos 2 e 3; 25\\% = Grupos 5 e 6 (20\\% mais 5\\% adicional);",
+  "os 2 tratados com produtos dos Grupos 1 e 2 ficam fora do corte por faixa.",
+  "Diferença: $z = (\\hat{\\tau}_1 - \\hat{\\tau}_2)/\\sqrt{EP_1^2 + EP_2^2}$, com p-valor bicaudal entre colchetes; ignora a covariância criada pelos controles comuns.",
+  nota_ic)
+
+tt_het <- tt(tab_het, notes = c(nota_het, fonte_q5)) %>%
+  group_tt(i = list("(a) Capítulo" = 1, "(b) Faixa de margem" = 4))
+tt_het
+save_tt(tt_het, file.path(TABDIR, "q5_heterogeneidade.tex"), overwrite = TRUE)
+
+# Tabela do apendice: os 59 codigos do Anexo nos caps. 29 e 30, com
+# capitulo, faixa e o que aconteceu com cada um. case_when() testa as
+# condicoes em ordem e para na primeira verdadeira:
+#   no painel -> entra na estimacao;
+#   nunca aparece nas importacoes de 2007-2016 -> "Nunca aparece no Comex";
+#   sem par 1:1 na correspondencia da NCM -> "Sai pela correspondência".
+# O stopifnot garante que nenhum codigo caiu fora das tres situacoes.
+situacao <- margem %>%
+  mutate(cap = str_sub(ncm, 1, 2),
+         situacao = case_when(
+           ncm %in% painel$ncm      ~ "No painel",
+           !ncm %in% imp$id_ncm     ~ "Nunca aparece no Comex",
+           !ncm %in% corresp$ncm12  ~ "Sai pela correspondência",
+           TRUE                     ~ "Outro"))
+stopifnot(nrow(situacao) == 59, !any(situacao$situacao == "Outro"))
+glimpse(situacao)
+count(situacao, situacao)
+
+# 59 linhas nao cabem numa pagina: a tabela vai em duas metades lado a lado
+# (30 + 29 codigos; a ultima linha da direita fica em branco). O codigo
+# ganha os pontos (29335904 -> 2933.59.04) e a faixa ganha o \\%.
+tab_trat <- situacao %>%
+  transmute(`Código` = str_replace(ncm, "(\\d{4})(\\d{2})(\\d{2})", "\\1.\\2.\\3"),
+            `Cap.`   = cap,
+            Faixa    = str_replace_all(faixa, "%", "\\\\%"),
+            `Situação` = situacao)
+metade_1 <- tab_trat[1:30, ]
+metade_2 <- bind_rows(tab_trat[31:59, ],
+                      tibble(`Código` = "", `Cap.` = "", Faixa = "", `Situação` = ""))
+tab_tratados <- bind_cols(metade_1, metade_2, .name_repair = "minimal")
+tab_tratados
+
+nota_trat <- paste(
+  "Nota: códigos únicos do Anexo I do Decreto 7.713/2012 nos caps. 29 e 30, na NCM 2012.",
+  "Faixa de margem: 8\\% = Grupo 1; 20\\% = Grupos 2 e 3; 25\\% = Grupos 5 e 6 (20\\% mais 5\\% adicional);",
+  "``8\\% e 20\\%'' = código com produtos dos Grupos 1 e 2.",
+  "Situação: no painel = entra na estimação; sai pela correspondência = sem par 1:1 entre a NCM 2007 e a NCM 2012 no Rastreador NCM;",
+  "nunca aparece no Comex = sem importação registrada no Comex Stat em 2007-2016.")
+
+tt_tratados <- tt(tab_tratados, notes = c(nota_trat, fonte_q5))
+tt_tratados
+save_tt(tt_tratados, file.path(TABDIR, "q5_tratados.tex"), overwrite = TRUE)

@@ -1,0 +1,23 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={Nota: variável dependente = importação FOB do NCM-8 no ano dividida pela sua média de 2007-2011. SDID = DiD sintético com os caps. 29 e 30 juntos, pré 2007-2011 e pós 2012-2016; TWFE = efeito médio de 2012-2016 com efeitos fixos de NCM e de ano; placebo 2010 = SDID só com 2007-2011 e pseudotratamento a partir de 2010. Erro-padrão: placebo do \texttt{synthdid} (200 repetições) no SDID e no placebo 2010; clusterizado por NCM no TWFE. EP jackknife: conferência do erro-padrão do SDID. IC de 95\% = $\hat{\tau}$ $\pm$ 1,96 $\times$ erro-padrão; MDE (efeito mínimo detectável) = 2,8 $\times$ erro-padrão, para 5\% de significância e 80\% de poder. Tratados e controles: número de NCMs.},
+note{ }={Fonte: elaborado pelos autores com dados do Comex Stat (MDIC), via Base dos Dados, e do Anexo I do Decreto nº 7.713/2012.},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+hline{2}={1-4}{solid, black, 0.05em},
+hline{1}={1-4}{solid, black, 0.08em},
+hline{9}={1-4}{solid, black, 0.08em},
+}                     %% tabularray inner close
+& SDID & TWFE & Placebo 2010 \\
+$\hat{\tau}$ & 1.096 & 0.963 & -0.177 \\
+Erro-padrão & 0.491 & 0.873 & 0.108 \\
+EP jackknife & 0.908 & - & 0.095 \\
+IC de 95\% & [0.133, 2.059] & [-0.747, 2.673] & [-0.389, 0.034] \\
+MDE & 1.376 & 2.443 & 0.302 \\
+Tratados & 44 & 44 & 44 \\
+Controles & 1251 & 1251 & 1251 \\
+\end{talltblr}
+\end{table}
