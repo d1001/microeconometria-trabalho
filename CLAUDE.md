@@ -41,4 +41,5 @@ As saídas do /brutal-reviewer e do "Revisor 2 do inferno" vão para `misc/quali
 - [05/12] Placebo 2010 com o mesmo y da principal (sem renormalizar pela média 2007–2009).
 - [05/12] Brief com a organização do artigo; `main.tex` no formato do relatório (Times 12, ABNT, espaçamento simples), compilando com caixas "Pendente".
 - [05/12] Blocos 1-4 da Q5 prontos: SDID principal e TWFE, robustezes (i)-(vi), heterogeneidade, placebo 2010 e pré-coeficientes, DAG, trajetória, event study e quatro tabelas. O `main.tex` compila sem caixas "Pendente" (Conclusão na p. 4, ainda sem texto).
-- [05/12] Pendências da Q5: decidir o que fazer com o tratado 29371990 (pesa muito no τ̂; ver `misc/MEMORY.md`), texto do `main.tex`, Resposta ao parecerista, `referencias.bib`.
+- [05/12] Holm na heterogeneidade (coluna "p Holm" na Tabela 3); `referencias.bib` com 18 entradas conferidas; Data nos preâmbulos; README e REFLEXAO atualizados. O `_master.R` inteiro roda numa cópia limpa (com `tmp/`) em 3,5 min.
+- [05/12] Pendências da Q5: texto do `main.tex` com o Henrique em 06/12 (prompt em `misc/prompt_agente_q5_texto.md`); decidir o tratado 29371990; decidir se reescrevem os 2 commits de 25/11 que creditam o Claude; conferir a entrada de 05/12 do `misc/prompts.md`; enxugar a REFLEXAO para meia página.
