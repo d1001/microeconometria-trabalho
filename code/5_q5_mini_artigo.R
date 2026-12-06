@@ -417,3 +417,37 @@ dif_het <- tribble(
          z      = dif / ep_dif,
          p      = 2 * pnorm(-abs(z)))
 dif_het
+
+# ---- 2. Teste de falsificacao ----------------------------------------------
+# Falsificacao = procurar "efeito" onde nao deveria haver nenhum. Se aparecer,
+# o metodo esta captando outra coisa (tendencia previa, antecipacao).
+#
+# (1) Placebo no tempo: usa so 2007-2011 (antes do decreto) e finge que o
+#     tratamento comecou em 2010. Pre falso = 2007-2009; pos falso =
+#     2010-2011. O y e o mesmo da principal (dividido pela media 2007-2011).
+#     Como o decreto so veio em 2012, o tau deveria ser ~0. Um tau diferente
+#     de zero pode vir de antecipacao em 2011 (Lei 12.349/2010).
+res_placebo10 <- sdid_q5(filter(painel, ano <= 2011), "placebo2010",
+                         ano_trat = 2010)
+res_placebo10
+
+# (2) Coeficientes pre do event study TWFE (2007-2010, todos contra 2011).
+#   coef() pega as estimativas e se() os EPs. parse_number() tira o ano do
+#   nome do coeficiente ("ano::2007:tratado" -> 2007). add_row() poe 2011
+#   com valor 0, porque e a referencia (nao tem coeficiente proprio). IC de
+#   95% = coef +- 1,96 x EP, como nas tabelas. coef_es tambem vai para a
+#   figura do apendice.
+coef_es <- tibble(ano  = parse_number(names(coef(es_twfe))),
+                  coef = unname(coef(es_twfe)),
+                  ep   = unname(se(es_twfe))) %>%
+  add_row(ano = 2011, coef = 0, ep = 0) %>%
+  arrange(ano) %>%
+  mutate(ic_inf = coef - 1.96 * ep,
+         ic_sup = coef + 1.96 * ep)
+coef_es %>% filter(ano <= 2011)
+
+# Teste de Wald conjunto: os quatro coeficientes pre (2007-2010) sao todos
+# zero ao mesmo tempo? Um p-valor baixo indicaria diferenca de tendencia
+# entre tratados e controles antes do decreto. keep escolhe os coeficientes
+# pelo nome (expressao regular: anos 2007, 2008, 2009 e 2010).
+wald(es_twfe, keep = "^ano::20(07|08|09|10):")
