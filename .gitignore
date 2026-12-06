@@ -7,6 +7,8 @@ tmp/
 .RData
 .Rproj.user/
 *.Rproj.user
+# grafico que o Rscript grava ao mostrar figuras na tela
+Rplots.pdf
 
 # LaTeX auxiliares
 *.aux
