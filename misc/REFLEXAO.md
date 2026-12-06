@@ -1,9 +1,4 @@
-# REFLEXAO.md — Onde a IA errou e o que corrigimos 
-
-> Escrever no fim, a partir de `MEMORY.md` e `quality_reports/`. Pontos a cobrir:
-> 1. Erros concretos da IA (código, identificação, interpretação, referências) e como foram detectados.
-> 2. O que os revisores adversariais pegaram que nós não tínhamos visto.
-> 3. Como escolhemos entre sugestões conflitantes.
+# REFLEXAO.md - Onde a IA errou e o que corrigimos
 
 ## Brief e instalação do synthdid (04/12)
 
@@ -12,3 +7,7 @@ O primeiro rascunho do `RESEARCH_BRIEF.md`, montado a partir das sugestões do C
 ## Base de dados (05/12)
 
 Quando perguntamos para o Claude sobre os 44 tratados, ele disse que ocupavam "34 SH6", número que não estava na saída do R; ao rodar de novo, o certo era 23. Desde então conferimos no Console todo número antes de usá-lo. Decidimos entre as opções levantadas pelo CLaude para atacar o problema dos outliers no grupo de controle (sem piso, piso na média pré, winsorizar), escolhemos o piso de US$ 10 mil porque usa só dado pré e não tira tratados; a versão sem piso ficou como robustez.
+
+## Modelos, tabelas e figuras (05/12)
+
+O código dos blocos 1 a 4 rodou sem erro, mas a revisão achou três falhas. As tabelas da robustez, da heterogeneidade e dos tratados passavam da margem da página, e o Claude encurtou os rótulos e reduziu a fonte. A heterogeneidade trazia quatro testes de diferença sem correção para testes múltiplos; incluímos o p-valor de Holm. Os comentários do código estavam técnicos demais para quem vai defendê-lo na arguição, e os textos vinham cheios de travessões (vício comum de texto de IA); pedimos comentários para leigos e hífen no lugar. Na auditoria final, o Claude achou ainda dois commits de 25/11 que o creditam (um como autor e outro com a linha "Co-Authored-By"), erro dele no começo do trabalho que ainda vamos decidir como corrigir.
