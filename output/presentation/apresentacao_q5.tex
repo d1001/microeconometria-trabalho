@@ -1,0 +1,432 @@
+% =============================================================================
+% apresentacao_q5.tex - Apresentação do mini-artigo (Questão 5), 07/12/2026
+% Microeconometria (Graduação), IE-UFRJ 2026.2
+% Autores: Eduardo Giacomolli e Henrique Tanabe Japiassú
+% Segue a ordem do output/artigo/main.tex. Só lê tabelas (output/tabelas/q5_*.tex)
+% e figuras (output/figuras/q5_*.pdf) prontas; nenhuma estimação roda aqui.
+% Visual: capa com caixa azul e slides no padrão Madrid índigo (blocos com
+% título e rodapé em quatro caixas), com Palatino no texto e na matemática.
+% Título de cada slide = número e título da seção (ou subseção) da apresentação.
+% Slides de tabela ou figura: só título da ilustração, ilustração, fonte e nota.
+% Compilar nesta pasta, duas vezes (o rodapé e o sumário usam o .aux/.toc):
+%   pdflatex apresentacao_q5.tex
+% =============================================================================
+\documentclass[aspectratio=169,11pt,t]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}   % fonte mono vetorial (aparece em \texttt nas notas)
+\usepackage{graphicx}
+\usepackage{tabularray}
+
+\usetheme{Madrid}
+\usefonttheme{serif}
+
+% ---- Cores ------------------------------------------------------------------
+\definecolor{indigo}{RGB}{47,49,146}
+\definecolor{lavanda}{RGB}{238,240,249}
+\definecolor{vinho}{RGB}{150,30,45}
+\definecolor{cinza}{RGB}{95,105,120}
+\definecolor{cinzaclaro}{RGB}{238,241,245}
+
+\setbeamercolor{structure}{fg=indigo}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{frametitle}{fg=indigo,bg=white}
+\setbeamercolor{block title}{fg=white,bg=indigo}
+\setbeamercolor{block body}{fg=black,bg=lavanda}
+\setbeamercolor{block title alerted}{fg=white,bg=vinho}
+\setbeamercolor{block body alerted}{fg=black,bg=vinho!7}
+\setbeamercolor{alerted text}{fg=vinho}
+\setbeamercolor{item}{fg=indigo}
+\setbeamercolor{rodape}{fg=white,bg=indigo}
+\setbeamercolor{rodape capa}{fg=cinza,bg=cinzaclaro}
+
+% ---- Fontes -----------------------------------------------------------------
+\setbeamerfont{frametitle}{size=\large}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large,series=\mdseries}
+\setbeamerfont{author}{size=\large}
+\setbeamerfont{institute}{size=\normalsize}
+\setbeamerfont{date}{size=\normalsize}
+\setbeamerfont{block title}{size=\normalsize}
+\setbeamerfont{rodape}{size=\footnotesize}
+\setbeamerfont{rodape capa}{size=\scriptsize}
+
+% ---- Moldes -----------------------------------------------------------------
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+\setbeamersize{text margin left=0.8cm,text margin right=0.8cm}
+
+% Sumário: número em índigo e negrito, como a lista da imagem de modelo
+\setbeamertemplate{section in toc}{%
+  {\color{indigo}\bfseries\inserttocsectionnumber}~\inserttocsection}
+\setbeamertemplate{subsection in toc}{%
+  \leavevmode\leftskip=1.6em%
+  {\color{indigo}\bfseries\inserttocsectionnumber.\inserttocsubsectionnumber}~\inserttocsubsection\par\vskip2pt}
+\setbeamerfont{section in toc}{size=\normalsize}
+\setbeamerfont{subsection in toc}{size=\small}
+\setbeamercolor{section in toc}{fg=black}
+\setbeamercolor{subsection in toc}{fg=black}
+
+% Título do slide em índigo, sem barra (como na imagem de modelo)
+\setbeamertemplate{frametitle}{%
+  \vskip0.3cm%
+  \begin{beamercolorbox}[wd=\textwidth,left]{frametitle}%
+    \usebeamerfont{frametitle}\strut\insertframetitle\strut
+  \end{beamercolorbox}%
+  \vskip-0.3cm}
+
+% Rodapé dos slides: autores | título curto | data | página
+\newcommand{\caixarodape}[2]{%
+  \begin{beamercolorbox}[wd=#1,ht=3.4ex,dp=1.5ex,center]{rodape}%
+    \usebeamerfont{rodape}#2%
+  \end{beamercolorbox}}
+\newcommand{\separador}{{\color{white}\vrule width 0.8pt}}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \caixarodape{.25\paperwidth}{\insertshortauthor}\separador
+    \caixarodape{.35\paperwidth}{\insertshorttitle}\separador
+    \caixarodape{.24\paperwidth}{\insertshortdate}\separador
+    \caixarodape{\dimexpr.16\paperwidth-2.4pt\relax}{\insertframenumber/\inserttotalframenumber}}%
+  \vskip0pt}
+
+% Rodapé da capa: faixa clara, como na capa de modelo
+\defbeamertemplate{footline}{capa}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.34\paperwidth,ht=3.2ex,dp=1.4ex,left,leftskip=0.4cm]{rodape capa}%
+      \usebeamerfont{rodape capa}\insertshortauthor\ (\insertshortinstitute)%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.32\paperwidth,ht=3.2ex,dp=1.4ex,center]{rodape capa}%
+      \usebeamerfont{rodape capa}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.34\paperwidth,ht=3.2ex,dp=1.4ex,right,rightskip=0.4cm]{rodape capa}%
+      \usebeamerfont{rodape capa}\insertshortdate\qquad\insertframenumber\,/\,\inserttotalframenumber
+    \end{beamercolorbox}}%
+  \vskip0pt}
+
+% Capa: caixa azul com título e subtítulo, autores e instituição embaixo
+\setbeamertemplate{title page}{%
+  \vfill
+  \centering
+  {\setlength{\fboxsep}{0pt}%
+   \colorbox{indigo}{%
+     \parbox[c][3.4cm][c]{0.76\paperwidth}{\centering
+       \parbox{0.66\paperwidth}{\centering\color{white}%
+         {\usebeamerfont{title}\inserttitle\par}%
+         \vskip0.3cm
+         {\usebeamerfont{subtitle}\insertsubtitle\par}}}}}\par
+  \vskip0.7cm
+  {\usebeamerfont{author}\insertauthor\par}
+  \vskip0.4cm
+  {\usebeamerfont{institute}\color{cinza}\insertinstitute\par}
+  \vskip0.45cm
+  {\usebeamerfont{date}\insertdate\par}
+  \vfill}
+
+% ---- Tabelas e figuras do R -------------------------------------------------
+% Como no artigo: título da ilustração em cima; fonte e nota embaixo.
+\newcommand{\TABDIR}{../tabelas}
+\graphicspath{{../figuras/}}
+
+% Fonte das tabelas e figuras (a mesma do artigo)
+\newcommand{\fonteQcinco}{Fonte: elaborado pelos autores com dados do Comex Stat (MDIC), via Base dos Dados, e do Anexo I do Decreto nº 7.713/2012.}
+
+% Título da ilustração, no padrão "Tabela 1 - Título"
+\newcommand{\tituloilustracao}[1]{{\centering\small #1\par}\vskip0.12cm}
+
+% Tamanho da fonte e da nota em todas as tabelas e figuras
+\newcommand{\tamanhonota}{\tiny}
+
+% Fonte e nota embaixo das figuras
+\newcommand{\fontenota}[1]{%
+  \vskip0.1cm
+  {\tamanhonota\raggedright\fonteQcinco\par
+   \if\relax\detokenize{#1}\relax\else #1\par\fi}}
+
+% Notas das tabelas do tinytable (mesmo ajuste do artigo): o tinytable grava
+% as notas com rótulos vazios ({} e { }), que o tabularray de 2022 confunde;
+% aqui cada nota recebe uma chave única.
+\ExplSyntaxOn
+\int_new:N \g_slides_nota_int
+\cs_set_protected:Npn \__tblr_outer_gput_note:nn #1 #2
+  {
+    \int_gincr:N \g_slides_nota_int
+    \tl_set:Nx \l_tmpa_tl { #1 - \int_use:N \g_slides_nota_int }
+    \exp_args:NnV \__tblr_prop_gput:nnn { note } \l_tmpa_tl {#2}
+  }
+\cs_new_protected:Npn \NotaContem #1 #2 #3
+  { \tl_if_in:NnTF \InsertTblrNoteText {#1} {#2} {#3} }
+\ExplSyntaxOff
+
+% Rodapé das tabelas: fonte primeiro, depois a nota, na largura do slide
+\DefTblrTemplate{note}{slide}{%
+  \noindent\makebox[\linewidth][c]{%
+    \parbox[t]{\textwidth}{\raggedright\tamanhonota
+      \MapTblrNotes{\NotaContem{Fonte}{\fonteQcinco\par}{}}%
+      \MapTblrNotes{\NotaContem{Nota}{\InsertTblrNoteText\par}{}}%
+    }}\par}
+\SetTblrTemplate{note}{slide}
+
+% \tabelaR[ajuste]{arquivo .tex em output/tabelas}
+\newcommand{\tabelaR}[2][]{%
+  \begingroup
+    \renewenvironment{table}[1][]{}{}%
+    \centering #1%
+    \input{\TABDIR/#2}\par
+  \endgroup}
+% Ajustes de tamanho das tabelas
+\newcommand{\tabprincipal}{\small\SetTblrInner[talltblr]{colsep=5pt,rowsep=1pt}}
+\newcommand{\tabapertada}{\footnotesize\SetTblrInner[talltblr]{colsep=2pt,rowsep=2pt}}
+\newcommand{\tabmuitoapertada}{\scriptsize\SetTblrInner[talltblr]{colsep=3pt,rowsep=0.4pt}}
+
+% Referências copiadas do main.bbl do artigo (mesmo formato ABNT)
+\newenvironment{referencias}{\tiny\raggedright\urlstyle{same}%
+  \setlength{\parindent}{0pt}\setlength{\parskip}{2pt}}{\par}
+
+% ---- Capa -------------------------------------------------------------------
+\title[Margem de preferência e importações]{Compras públicas como\\política industrial}
+\subtitle{A margem de preferência do Decreto 7.713/2012 e as importações de fármacos e medicamentos}
+\author[Giacomolli e Japiassú]{Eduardo Giacomolli \qquad Henrique Tanabe Japiassú}
+\institute[IE-UFRJ]{Instituto de Economia, Universidade Federal do Rio de Janeiro\\
+  Microeconometria, 2026.2}
+\date[7/12/2026]{7 de dezembro de 2026}
+\hypersetup{pdftitle={Compras públicas como política industrial},
+  pdfauthor={Eduardo Giacomolli e Henrique Tanabe Japiassú}}
+
+% =============================================================================
+\begin{document}
+
+{\setbeamertemplate{footline}[capa]
+\begin{frame}
+  \titlepage
+\end{frame}}
+
+\begin{frame}{Sumário}
+  \vskip0.4cm
+  \tableofcontents
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\section{Introdução}
+\begin{frame}{1 Introdução}
+\begin{columns}[T,onlytextwidth]
+\column{0.53\textwidth}
+  \begin{block}{Motivação}
+  \small
+  \begin{itemize}
+    \item Crescimento restrito pelo balanço de pagamentos: a elasticidade-renda das importações limita o crescimento (THIRLWALL, 1979; ARAUJO; LIMA, 2007).
+    \item No Complexo Econômico-Industrial da Saúde (CEIS), o Estado pesa sobre a indústria porque compra em grande volume (GADELHA, 2003; GADELHA; TEMPORÃO, 2018).
+    \item A farmoquímica nacional não acompanhou a farmacêutica (PARANHOS et al., 2021).
+  \end{itemize}
+  \end{block}
+\column{0.43\textwidth}
+  \begin{alertblock}{Pergunta}
+  A inclusão de um fármaco ou medicamento no Anexo I do Decreto 7.713/2012 reduziu as suas importações?
+  \end{alertblock}
+  \begin{block}{Novidade}
+  \small Até onde se sabe, é a primeira avaliação da margem com importações por produto (NCM de 8 dígitos) e um desenho de diferenças em diferenças sintético (SDID).
+  \end{block}
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\section{Contexto institucional e dados}
+\begin{frame}{2 Contexto institucional e dados}
+\begin{columns}[T,onlytextwidth]
+\column{0.44\textwidth}
+  \begin{block}{O Decreto 7.713/2012}
+  \small
+  \begin{itemize}
+    \item A Lei 12.349/2010 deixou as compras públicas preferirem o produto nacional, até uma margem fixada por decreto (BRASIL, 2010).
+    \item Desde abril de 2012, a margem vale nas compras federais dos produtos do Anexo I (BRASIL, 2012a).
+    \item Faixas: 8\% (Grupo 1), 20\% (Grupos 2 a 4) e 25\% (Grupos 5 e 6).
+    \item Vigência até o fim de 2016 no Grupo 1 e até março de 2017 nos demais.
+  \end{itemize}
+  \end{block}
+\column{0.53\textwidth}
+  \begin{block}{Dados e amostra}
+  \small
+  \begin{itemize}
+    \item Comex Stat (BRASIL, 2026b), via Base dos Dados (2026): US\$ FOB por NCM de 8 dígitos e ano, 2007-2016.
+    \item Tratados: 44 dos 59 códigos dos caps. 29 e 30, com 31,1\% do valor de 2012 (12 sem correspondência 1:1 entre a NCM 2007 e a 2012; 3 fora do Comex).
+    \item Controles: 1.251 NCMs fora do Anexo, com média pré de pelo menos US\$ 10 mil.
+    \item Outcome: $Y_{it} = M_{it}/\bar{M}_i$, com $\bar{M}_i$ a média de 2007-2011; aceita zeros (CHEN; ROTH, 2024).
+  \end{itemize}
+  \end{block}
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\section{Estratégia empírica}
+\begin{frame}{3 Estratégia empírica}
+  \tituloilustracao{Figura 1 - Grafo acíclico dirigido (DAG) da inclusão no Anexo I sobre as importações}
+  \begin{center}
+    \includegraphics[height=5.4cm,trim=0 23 0 23,clip]{q5_dag.pdf}
+  \end{center}
+  \vskip-0.3cm
+  \fontenota{Nota: D = inclusão no Anexo I; G = compras federais de produto nacional com a margem (não observado); Y = importação; S = seleção dos produtos; P = outras políticas (PDPs, PROCIS); A = anúncio das margens pela Lei 12.349/2010. Linha tracejada: associação sem relação causal direta.}
+\end{frame}
+
+\begin{frame}{3 Estratégia empírica}
+\begin{columns}[T,onlytextwidth]
+\column{0.51\textwidth}
+  \begin{block}{Estimando}
+  \small
+  \vspace{-0.6em}
+  \[ \tau = E\left[Y_{it}(1) - Y_{it}(0) \mid D_i = 1,\ t \ge 2012\right] \]
+  ATT da inclusão no Anexo I (ITT em relação ao uso da margem), para os 44 tratados; adoção simultânea em abril de 2012.
+  \end{block}
+  \begin{block}{Hipótese-chave}
+  \small Com os pesos do SDID, a variação dos controles reproduz a que os tratados teriam sem o decreto. Exige seleção sem choques a partir de 2012, sem antecipação e SUTVA.
+  \end{block}
+\column{0.45\textwidth}
+  \begin{block}{Modelos}
+  \small
+  \begin{enumerate}
+    \item SDID (ARKHANGELSKY et al., 2021): pesos de unidade ($\omega$) e de tempo ($\lambda$) e efeitos fixos de NCM e de ano.
+    \item EP placebo (200 repetições) e jackknife; com 44 tratados, vale o jackknife.
+    \item TWFE com cluster por NCM e \textit{event study} com base em 2011.
+    \item MDE $= 2{,}8 \times$ EP (5\% de significância e 80\% de poder).
+  \end{enumerate}
+  \end{block}
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\section{Resultados}
+\subsection{Efeito principal}
+\begin{frame}{4.1 Efeito principal}
+  \tituloilustracao{Tabela 1 - Efeito da inclusão no Anexo I sobre as importações: SDID, TWFE e placebo de 2010}
+  \tabelaR[\tabprincipal]{q5_principal.tex}
+\end{frame}
+
+\begin{frame}{4.1 Efeito principal}
+  \tituloilustracao{Figura 2 - Importação normalizada dos tratados e do controle sintético do SDID, 2007-2016}
+  \begin{center}
+    \includegraphics[height=5.5cm]{q5_trajetoria.pdf}
+  \end{center}
+  \vskip-0.3cm
+  \fontenota{Nota: importação de cada NCM dividida pela sua média de 2007-2011; a linha vertical marca 2012.}
+\end{frame}
+
+\subsection{Robustez}
+\begin{frame}{4.2 Robustez}
+  \tituloilustracao{Tabela 2 - Robustez: SDID em seis especificações alternativas}
+  \tabelaR[\tabapertada]{q5_robustez.tex}
+\end{frame}
+
+\subsection{Heterogeneidade}
+\begin{frame}{4.3 Heterogeneidade}
+  \tituloilustracao{Tabela 3 - Heterogeneidade: SDID por capítulo e por faixa de margem}
+  \tabelaR[\tabmuitoapertada]{q5_heterogeneidade.tex}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\section{Teste de falsificação}
+\begin{frame}{5 Teste de falsificação}
+  \tituloilustracao{Figura 3 - \textit{Event study} por TWFE da importação normalizada}
+  \begin{center}
+    \includegraphics[height=5.5cm]{q5_es_twfe.pdf}
+  \end{center}
+  \vskip-0.3cm
+  \fontenota{Nota: coeficientes com intervalos de confiança de 95\% e erros clusterizados por NCM; efeitos fixos de NCM e de ano; referência: 2011.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\section{Conclusão}
+\begin{frame}{6 Conclusão}
+  \vskip0.1cm
+  \begin{block}{O que o artigo mostra}
+  \small
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item Nenhuma estimativa negativa é significativa: sem evidência de redução.
+    \item O $\hat{\tau}$ positivo (1,096) é frágil e inclui o zero com o EP jackknife.
+    \item Sem 2011 e 2012, $\hat{\tau}$ sobe para 1,298: a antecipação não explica o sinal.
+  \end{itemize}
+  \end{block}
+  \begin{block}{Limitações}
+  \small
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item Um único NCM (2937.19.90) responde por 0,70 a 0,82 do $\hat{\tau}$.
+    \item Pouco poder: o MDE de 1,376 (2,54 com o jackknife) é uma queda quase total.
+    \item Placebo de 2010 negativo (p perto de 10\%) e ajuste pré em parte mecânico.
+    \item PDPs e PROCIS ficam como confundidores.
+    \item Primeira etapa fraca: margem aplicada em 3,6\% dos lotes (BRASIL, 2015b).
+    \item Os 44 tratados somam só 31,1\% do valor de 2012.
+  \end{itemize}
+  \end{block}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}
+  \centering
+  \vfill
+  {\usebeamercolor[fg]{frametitle}\Huge Agradecemos a atenção!\par}
+  \vskip0.7cm
+  {\large Eduardo Giacomolli \qquad Henrique Tanabe Japiassú\par}
+  \vskip0.3cm
+  {\color{cinza}Instituto de Economia, Universidade Federal do Rio de Janeiro\par}
+  \vskip0.7cm
+  Perguntas e comentários são bem-vindos.
+  \vfill
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Referências: título centralizado (como no artigo) e bloco centrado na página
+\begin{frame}[c]
+\begingroup\centering\usebeamercolor[fg]{frametitle}\usebeamerfont{frametitle}Referências\par\endgroup
+\vskip0.2cm
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.49\textwidth}
+\begin{referencias}
+ARAUJO, R.~A.; LIMA, G.~T. A structural economic dynamics approach to balance-of-payments-constrained growth.
+\textbf{Cambridge Journal of Economics}, v.~31, n.~5, p. 755--774, 2007.
+
+ARKHANGELSKY, D. et al. Synthetic difference-in-differences.
+\textbf{American Economic Review}, v.~111, n.~12, p. 4088--4118, 2021.
+
+BASE DOS DADOS. \textbf{Comércio exterior: Comex Stat (br\_me\_comex\_stat)}. 2026. Conjunto de dados no BigQuery.
+Disponível em: <\url{https://basedosdados.org}>. Acesso em: 5 dez. 2026.
+
+BRASIL. \textbf{Lei nº 12.349, de 15 de dezembro de 2010}. 2010. Altera as Leis nos 8.666, de 21 de junho de 1993, 8.958, de 20 de dezembro de 1994, e 10.973, de 2 de dezembro de 2004; e revoga o § 1º do art. 2º da Lei nº 11.273, de 6 de fevereiro de 2006. \textbf{Diário Oficial da União}, Brasília, DF, 16 dez. 2010.
+Disponível em: <\url{https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12349.htm}>. Acesso em: 5 dez. 2026.
+
+BRASIL. \textbf{Decreto nº 7.713, de 3 de abril de 2012}. 2012a. Estabelece a aplicação de margem de preferência nas licitações realizadas no âmbito da Administração Pública Federal para aquisição de fármacos e medicamentos descritos no Anexo I, para fins do disposto no art. 3º da Lei nº 8.666, de 21 de junho de 1993. \textbf{Diário Oficial da União}, Brasília, DF, 4 abr. 2012.
+Disponível em: <\url{https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/decreto/d7713.htm}>. Acesso em: 5 dez. 2026.
+
+BRASIL. Ministério da Fazenda. Secretaria de Política Econômica. \textbf{Avaliação de impacto das margens de preferência nas compras governamentais}.
+Brasília, DF, 2015b. 15 dez. 2015. Disponível em: <\url{https://www.conjur.com.br/wp-content/uploads/2023/09/avaliacao-impacto-compras-governamentais.pdf}>. Acesso em: 5 dez. 2026.
+\end{referencias}
+\column{0.49\textwidth}
+\begin{referencias}
+BRASIL. Ministério do Desenvolvimento, Indústria, Comércio e Serviços. \textbf{Comex Stat: estatísticas de comércio exterior}. Brasília, DF, 2026b. Base de dados de importação e exportação por NCM.
+Disponível em: <\url{https://comexstat.mdic.gov.br}>. Acesso em: 5 dez. 2026.
+
+CHEN, J.; ROTH, J. Logs with zeros? Some problems and solutions.
+\textbf{The Quarterly Journal of Economics}, v.~139, n.~2, p. 891--936, 2024.
+
+GADELHA, C. A.~G. O complexo industrial da saúde e a necessidade de um enfoque dinâmico na economia da saúde.
+\textbf{Ciência \& Saúde Coletiva}, v.~8, n.~2, p. 521--535, 2003.
+
+GADELHA, C. A.~G.; TEMPORÃO, J.~G. Desenvolvimento, inovação e saúde: a perspectiva teórica e política do Complexo Econômico-Industrial da Saúde.
+\textbf{Ciência \& Saúde Coletiva}, v.~23, n.~6, p. 1891--1902, 2018.
+
+HOLM, S. A simple sequentially rejective multiple test procedure.
+\textbf{Scandinavian Journal of Statistics}, v.~6, n.~2, p. 65--70, 1979.
+
+PARANHOS, J. et al. \textbf{Desenvolvimento da indústria farmoquímica no Brasil e na Argentina: diagnóstico, desafios e oportunidades}. Rio de Janeiro: IE-UFRJ, 2021. (Texto para Discussão IE-UFRJ, 021). Disponível em: <\url{https://www.ie.ufrj.br/images/IE/TDS/2021/TD_IE_021_2021_PARANHOS_PERIN_MIRANDA_FALCAO_VAZ.pdf}>. Acesso em: 6 dez. 2026.
+
+THIRLWALL, A.~P. The balance of payments constraint as an explanation of international growth rate differences.
+\textbf{Banca Nazionale del Lavoro Quarterly Review}, v.~32, n.~128, p. 45--53, 1979.
+\end{referencias}
+\end{columns}
+\end{frame}
+
+\end{document}
